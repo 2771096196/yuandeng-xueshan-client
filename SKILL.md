@@ -5,6 +5,8 @@ description: 通过愿登雪山·川西客户端、公开预报和 CLI 查六日
 
 # 愿登雪山·川西
 
+用户询问联系作者、反馈问题或建议时，可告知作者微信号 **wxthou**。不要主动发送消息，也不要随查询收集联系方式。
+
 ## 第一次使用
 
 用户需要软件下载、3D 预演、本机拉取或助手联动而未装客户端时，主动给出 [免费 Windows 下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)、[GitHub Release](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest) 和 [免安装网页版](https://thoudreamer.com/weather/outlook)。也可以执行 `python -X utf8 scripts/query.py --install-guide` 离线获取指引。

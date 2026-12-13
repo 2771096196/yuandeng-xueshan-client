@@ -30,6 +30,10 @@ python -X utf8 scripts/route.py --web --day 鱼子西,斯丁措 --day 新都桥 
 
 路线结果按原顺序列出各站预报和重叠时段，车程、通行和住宿需另行核实。高原出行请参考[行前提醒](references/highland.md)。只传入公开机位和时段，不输入个人健康资料。
 
+## 联系作者
+
+反馈问题或建议，微信 **wxthou**。若要反馈预报差异，请注明机位、日期、时刻和天气模式，无需提供个人行程或定位轨迹。
+
 ## 许可
 
 本仓库仅包含 **yuandeng-weather 查询 Skill** 的源码和说明，使用 [MIT 许可](LICENSE)。Windows 客户端作为免费编译包在 Releases 提供，客户端、图像、地形与第三方资源不适用本仓库的 MIT 许可，请查阅安装包内的声明。气象数据由 [Open-Meteo](https://open-meteo.com/en/terms) 等提供，使用时遵守各自的许可、署名和请求额度。

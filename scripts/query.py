@@ -31,6 +31,7 @@ def install_guide():
         "release": RELEASE,
         "windows": RELEASE + "/download/" + WINDOWS_ZIP,
         "web": BASE + "outlook",
+        "wechat": "wxthou",
         "steps": [
             "Windows 10/11 x64 用户从 GitHub Release 的 Assets 下载 " + WINDOWS_ZIP + "。",
             "完整解压 ZIP，保留 data 和 site 文件夹，双击 ChuanxiWeather.exe。",

@@ -139,7 +139,9 @@ def client_edition(path, stops, today):
     for _, name in stops:
         site = resolve(listing["stations"], name)
         selected[site["id"]] = dict(site, days=[])
-    edition = {"dates": dates, "regions": [{"sites": list(selected.values())}]}
+    edition = {"dates": dates, "regions": [{"sites": list(selected.values())}],
+               "region_valid_until": listing.get("region_valid_until"),
+               "local_forecast": listing.get("local_forecast")}
     for site in selected.values():
         for day in dates[:6]:
             if day < str(today):
@@ -149,7 +151,11 @@ def client_edition(path, stops, today):
                 raise Problem("客户端没有返回对应的机位和日期。")
             if edition.setdefault("generated", data.get("issued")) != data.get("issued"):
                 raise Problem("查询过程中预报已更新，请重新查询。")
-            edition["region_valid_until"] = data.get("region_valid_until")
+            for field in ("region_valid_until", "local_forecast"):
+                value = data.get(field, edition[field])
+                if edition[field] is not None and value != edition[field]:
+                    raise Problem("查询过程中预报已更新，请重新查询。")
+                edition[field] = value
             edition["source_time"] = data.get("fetched")
             site["z"] = data.get("z", site.get("z"))
             site["days"].append({"date": day, "brief": data.get("brief") or {}})
@@ -316,23 +322,65 @@ def overlapping_windows(stops, now):
     return conflicts
 
 
-def plan(edition, stops, kind, model, now):
+def local_window(brief, day, kind, model, now, site_id, local):
+    """Only the locally sampled model can outlive the regional forecast."""
+    def missing(reason):
+        result = window({}, day, kind, model, now, None)
+        result.update(status="missing", score=None, start=None, end=None, hourly=[], reason=reason)
+        return result
+
+    if not local or site_id != local["site"] or local["model"] != model or day not in local["dates"]:
+        return missing("全区资料未覆盖此日，请在客户端拉取该机位和模式的本机逐时天气。")
+    if kind not in ("weather", "sunrise", "sunset"):
+        return missing("本机逐时天气不能推算这项综合判断，请更新全区预报。")
+    packet = ((brief.get("weather") or {}).get("hourly_models") or {}).get(model) or {}
+    if (packet.get("local") is not True or not packet.get("fetched")
+            or query.instant(packet["fetched"]) != query.instant(local["fetched"])):
+        return missing("该机位缺少同一次本机取数，请重新拉取。")
+    solar = kind != "weather"
+    if solar and (brief.get(kind) or {}).get("localSolar") is not True:
+        return missing("缺少本机估算的日出日落时间。")
+    result = window({day: brief}, day, kind, model, now, query.instant(local["valid_until"]))
+    result.update(local=True, valid_until=local["valid_until"])
+    if solar:
+        result["reason"] += "。日出日落为本机天文估算，未计山脊遮挡。"
+    return result
+
+
+def plan(edition, stops, kind, model, now, *, client=False):
     dates = edition["dates"]
     today = str(now.date())
     expiry = edition.get("region_valid_until")
     cutoff = query.instant(expiry) if expiry else None
-    if not dates or dates[-1] < today or (cutoff and cutoff < now):
+    local = edition.get("local_forecast") if client else None
+    if local and not (query.instant(local["fetched"]) <= now <= query.instant(local["valid_until"])):
+        local = None
+    if not dates or dates[-1] < today or (cutoff and cutoff < now and not local):
+        if client:
+            raise Problem("本机预报已过期。请更新全区预报，或在新版客户端重新拉取机位逐时天气。")
         raise Problem("本期预报已过期，请先更新。")
     if len(dates) > 6 or dates != sorted(set(dates)):
         raise Problem("预报日期异常。")
     if any(day not in dates for day, _ in stops):
+        if client:
+            raise Problem(f"客户端当前可查 {max(today,dates[0])} 至 {dates[-1]}，请调整日期或更新客户端预报。")
         raise Problem(f"行程超出当前预报范围，可查 {max(today,dates[0])} 至 {dates[-1]}。")
     stations = [s for r in edition["regions"] for s in r["sites"]]
     result = []
     for order, (day, name) in enumerate(stops, 1):
         site = resolve(stations, name)
         briefs = {d["date"]: d.get("brief") or {} for d in site["days"]}
-        choices = [window(briefs, d, kind, model, now, cutoff) for d in dates if d >= today]
+        choices = []
+        for d in dates:
+            if d < today:
+                continue
+            brief = briefs.get(d, {})
+            extension = any((brief.get(k) or {}).get("localSolar") is True for k in ("sunrise", "sunset"))
+            if client and (extension or (cutoff and (cutoff < now or d > str(cutoff.date())))):
+                value = local_window(brief, d, kind, model, now, site["id"], local)
+            else:
+                value = window(briefs, d, kind, model, now, cutoff)
+            choices.append(value)
         chosen = next(c for c in choices if c["date"] == day)
         others = [
             c
@@ -358,14 +406,20 @@ def plan(edition, stops, kind, model, now):
     note = "同日各站仅作天气对比。" if comparison else "日期按拍摄日归类，跨夜窗口请看完整起止时间。推荐时刻来自综合简报。"
     if conflicts:
         note += "有重叠时段，建议在冲突机位中二选一。"
+    if client and not expiry:
+        note += "客户端未提供全区有效期，请更新客户端后核对。"
+    if any(s.get("local") for s in result):
+        note += "本机延伸数据仅适用于已拉取机位和模式，不能更新全区综合判断。"
+    local_only = bool(local and result and all(s.get("local") for s in result))
     return {
         "ok": True,
         "timezone": "Asia/Shanghai",
         "model": model,
         "kind": kind,
         "issued": edition.get("generated"),
-        "fetched": edition.get("source_time"),
-        "valid_until": expiry,
+        "fetched": local["fetched"] if local_only else edition.get("source_time"),
+        "valid_until": local["valid_until"] if local_only else expiry,
+        "region_valid_until": expiry,
         "stops": result,
         "overlaps": conflicts,
         "travel_verified": False,
@@ -389,10 +443,12 @@ def run(args, now):
                 cli = query.find_cli(args.client)
                 if cli:
                     edition, source = client_edition(cli, stops, now.date()), "client"
-            except (OSError, ValueError, subprocess.TimeoutExpired, KeyError, TypeError):
+            except (OSError, ValueError, subprocess.TimeoutExpired, KeyError, TypeError) as exc:
+                if args.local_only and isinstance(exc, Problem):
+                    raise
                 edition = None
             if not edition and args.local_only:
-                raise Problem("无法从本机读取指定行程，请核对机位，并打开客户端的拍摄预报页。")
+                raise Problem("请先打开客户端的拍摄预报页。安装方法请运行 query.py --install-guide。")
             if not edition:
                 meta["fallback"] = "本机预报不可用，使用官网公开数据。"
         if edition is None:
@@ -401,7 +457,7 @@ def run(args, now):
             meta["updates"] = updates
             if not edition:
                 return {"ok": False, "error": updates["error"], "source": source, **meta}
-    return {"source": source, **meta, **plan(edition, stops, args.kind, args.model, now)}
+    return {"source": source, **meta, **plan(edition, stops, args.kind, args.model, now, client=source == "client")}
 
 
 def main(argv=None):
