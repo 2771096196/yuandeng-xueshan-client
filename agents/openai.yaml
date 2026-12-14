@@ -1,4 +1,4 @@
 interface:
   display_name: "愿登雪山·川西"
-  short_description: "查六日拍摄窗口、比较机位和天气，按天安排行程，核对高原出发准备"
+  short_description: "对比川西六日天气与机位，安排延时、人像和 COS 旅拍，核对高原行前准备"
   default_prompt: "用 $yuandeng-weather 查鱼子西和斯丁措的银河窗口，再排新都桥，标出跨日冲突和待核的车程。"
