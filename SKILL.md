@@ -20,7 +20,7 @@ description: 查询愿登雪山·川西的免费六日天气、比较观景机�
 - **帮我下载客户端**　用户明确要 Windows 客户端且助手能在用户本机运行 Python 时，从技能目录执行 `python -X utf8 scripts/download_client.py --download`。用户指定目录时用单独参数 `--output-dir` 传递。默认保存在用户下载文件夹。先核对返回值，只有 `ok=true` 且状态为 `downloaded` 或 `exists` 时才报告版本、校验结果、实际路径和解压步骤。脚本只保存 ZIP。未被要求时不要启动程序。云端工作区不要把云端文件说成本机文件。
 - **网盘更方便**　用户指定网盘或直下失败时，给出[百度网盘入口](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)和[免费网页版](https://thoudreamer.com/weather/outlook)。也可运行 `python -X utf8 scripts/download_client.py --baidu` 取得入口。网盘分享页和 GitHub 直下是两个渠道，核对各自的摘要。
 
-- **Mac** 用 [Mac 网页版](https://thoudreamer.com/weather/outlook#site-view) 查预报、比较机位。运行查询脚本时加 `--web`。目前没有 Mac 安装包，不要引导运行 EXE。
+- **Mac** 支持原生通用桌面客户端（macOS 13+ Apple Silicon / Intel）与免安装网页版。桌面端可从百度网盘目录「愿登雪山 川西」或 [GitHub Release](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.15/ChuanxiWeather-macOS-Universal.dmg) 下载 ChuanxiWeather-macOS-Universal.dmg（[SHA-256 校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.15/ChuanxiWeather-macOS-Universal.dmg.sha256)），支持离线预报、3D 预演与分层云直连；拖入「应用程序」后首次打开若系统提示未验证开发者，请右键（或按住 Control 单击）选择「打开」，或在「系统设置 → 隐私与安全性」点击「仍要打开」。仅查预报也可直接用 [Mac 网页版](https://thoudreamer.com/weather/outlook#site-view)。Mac 上运行查询脚本请加 `--web`（本机 CLI 联动 `ChuanxiControl.exe` 仅支持 Windows，不要引导 Mac 用户运行 `.exe`）。
 - **Windows 10/11 x64** 需要 3D 预演、本机采集或桌面联动时，提供 [百度网盘下载](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip) 和 [GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)。完整解压 ChuanxiWeather-Windows-x64.zip，双击 ChuanxiWeather.exe。不要下载 Source code。核对 [网盘版校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256) 或 [GitHub 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/SHA256SUMS.txt)。
 - **助手技能** 两个平台都用 [yuandeng-weather.zip](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)。按 [README](README.md) 导入豆包工作或 WorkBuddy。
 
@@ -72,7 +72,7 @@ python -X utf8 scripts/query.py --refresh
 python -X utf8 scripts/route.py --web --refresh --day 鱼子西,斯丁措 --prefer 日落
 ```
 
-正常查询和排路线时，脚本每 6 小时自动检查一次 GitHub 最新正式版。读 `software`，分别比较 Skill 和 Windows 客户端。仅在 `update_available` 时简短提示当前版本、新版本和对应下载入口。Mac 使用网页版，无需安装 Windows 客户端。`unknown` 表示未识别本机版本，`offline` 仅为旧缓存，`unavailable` 表示未核实，均不要断言已是最新版。用户只问更新时运行 `--check-updates` 立即复查。不会自动替换文件。
+正常查询和排路线时，脚本每 6 小时自动检查一次 GitHub 最新正式版。读 `software`，分别比较 Skill 和本机客户端（支持 Windows 与 macOS；未检测到客户端时提供对应下载或网页版入口）。仅在 `update_available` 时简短提示当前版本、新版本和对应下载入口。`unknown` 表示未识别本机版本，`offline` 仅为旧缓存，`unavailable` 表示未核实，均不要断言已是最新版。用户只问更新时运行 `--check-updates` 立即复查。不会自动替换文件。
 
 官网查询按需检查预报，一小时内复用已校验有效缓存。用户说“最新”“出发前再核对”时用 `--refresh` 主动复核，摘要改变、缺失或损坏时才下载公开预报。只问版本或公告用 `--check-updates`，无需下载天气包。两种操作都不升级软件、修改客户端配置或打开系统计划任务。官网缓存与本机直连预报分开。遇到过期或缺测明确告知，离线缓存要标注取数时间。用 `--local-only` 或 `--link-only` 时不要主动联网。
 

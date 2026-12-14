@@ -10,6 +10,7 @@ import json
 import math
 import os
 from pathlib import Path
+import plistlib
 import re
 import sqlite3
 import subprocess
@@ -24,6 +25,10 @@ import zlib
 BASE = "https://thoudreamer.com/weather/"
 RELEASE = "https://github.com/2771096196/yuandeng-xueshan-client/releases/latest"
 WINDOWS_ZIP = "ChuanxiWeather-Windows-x64.zip"
+MACOS_DMG = "ChuanxiWeather-macOS-Universal.dmg"
+# Desktop releases may be asynchronous. Keep a working DMG until the next is published.
+MACOS_RELEASE = "1.2.15"
+MACOS_DOWNLOAD = RELEASE.removesuffix("/latest") + "/download/v" + MACOS_RELEASE + "/" + MACOS_DMG
 
 
 def install_guide():
@@ -31,21 +36,26 @@ def install_guide():
     mac = sys.platform == "darwin"
     web = BASE + "outlook#site-view"
     windows = BASE + "windows/" + WINDOWS_ZIP
+    mac_github = MACOS_DOWNLOAD
     return {
         "release": RELEASE,
         "windows": windows,
         "windows_github": RELEASE + "/download/" + WINDOWS_ZIP,
+        "macos": mac_github,
+        "macos_github": mac_github,
+        "macos_sha256": mac_github + ".sha256",
         "mac_web": web,
         "skill": BASE + "skills/yuandeng-weather.zip",
         "skill_current": BASE + "skills/current/yuandeng-weather.zip",
         "download_command": "python -X utf8 scripts/download_client.py --download",
-        "recommended": windows if sys.platform == "win32" else web,
+        "recommended": windows if sys.platform == "win32" else mac_github if mac else web,
         "windows_baidu": windows,
         "web": BASE + "outlook",
         "wechat": "wxthou",
         "steps": [
-            "Mac 直接打开网页版，无需安装。查询脚本加 --web。",
-            "3D 预演和本机采集仅支持 Windows。",
+            "macOS 13+（Apple Silicon / Intel 通用版）用户可从百度网盘「愿登雪山 川西」或 GitHub Release Assets 下载 " + MACOS_DMG + "。",
+            "打开 DMG 将「愿登雪山·川西」拖入 Applications；首次打开若提示未验证开发者，请右键「打开」或在「系统设置 → 隐私与安全性」点击「仍要打开」。",
+            "也可直接使用 Mac 网页版或命令行加 --web；支持 3D 预演、分层云直连与离线预报。",
         ] if mac else [
             "Windows 10/11 x64 用户可从官网百度网盘入口或 GitHub Release 的 Assets 下载 " + WINDOWS_ZIP + "。",
             "完整解压 ZIP，保留 data 和 site 文件夹，双击 ChuanxiWeather.exe。",
@@ -125,6 +135,39 @@ def installed_client(explicit):
     return None
 
 
+def installed_macos_client():
+    """Read the installed macOS bundle Info.plist without launching the app."""
+    candidates = (
+        Path("/Applications/愿登雪山·川西.app/Contents/Info.plist"),
+        Path.home() / "Applications" / "愿登雪山·川西.app" / "Contents" / "Info.plist",
+    )
+    for plist_path in candidates:
+        if plist_path.is_file():
+            info = plistlib.loads(plist_path.read_bytes())
+            version = str(info.get("CFBundleShortVersionString", "")).strip()
+            if version:
+                version_tuple(version)
+                return version
+    return None
+
+
+def available_mac_release(version, previous):
+    # Never follow the signed attachment URL or store it in the query cache.
+    version_tuple(version)
+    asset = RELEASE.removesuffix("/latest") + "/download/v" + version + "/" + MACOS_DMG
+    try:
+        with build_opener(NoRedirect).open(Request(asset, method="HEAD"), timeout=4) as resp:
+            if resp.status == 200:
+                return version
+    except HTTPError as exc:
+        with closing(exc):
+            if exc.code in (301, 302, 303, 307, 308) and exc.headers.get("Location", "").startswith("https://release-assets.githubusercontent.com/"):
+                return version
+    except (OSError, HTTPException):
+        pass
+    return previous[1].get("mac_version", MACOS_RELEASE) if previous else MACOS_RELEASE
+
+
 def software_updates(client=None, *, force=False):
     now = datetime.now(BEIJING)
     entry = cached("github", now)
@@ -139,7 +182,10 @@ def software_updates(client=None, *, force=False):
     else:
         try:
             version = github_release()
-            entry, _ = save_cache("github", (now.isoformat(), {"version": version}, None, None), now)
+            metadata = {"version": version}
+            if sys.platform == "darwin":
+                metadata["mac_version"] = available_mac_release(version, entry)
+            entry, _ = save_cache("github", (now.isoformat(), metadata, None, None), now)
             status = "checked"
         except INVALID:
             save_cache("github_retry", (now.isoformat(), {}, None, None), now)
@@ -148,13 +194,13 @@ def software_updates(client=None, *, force=False):
             status = "offline"
     latest = entry[1]["version"]
 
-    def compare(local, name):
+    def compare(local, name, available=latest, download=None):
         state = "unknown"
         if local:
-            a, b = version_tuple(local), version_tuple(latest)
+            a, b = version_tuple(local), version_tuple(available)
             state = "update_available" if a < b else "current" if a == b else "ahead"
-        return {"installed": local, "latest": latest, "status": state,
-                "download": RELEASE + "/download/" + name}
+        return {"installed": local, "latest": available, "status": state,
+                "download": download or RELEASE + "/download/" + name}
 
     result = {"status": status, "checked_at": entry[0], "release": RELEASE,
               "skill": compare(SKILL_VERSION, SKILL_ZIP)}
@@ -164,6 +210,14 @@ def software_updates(client=None, *, force=False):
         except INVALID:
             installed = None
         result["client"] = compare(installed, WINDOWS_ZIP)
+    elif sys.platform == "darwin":
+        try:
+            installed = installed_macos_client()
+        except INVALID:
+            installed = None
+        mac_version = entry[1].get("mac_version", MACOS_RELEASE)
+        url = RELEASE.removesuffix("/latest") + "/download/v" + mac_version + "/" + MACOS_DMG
+        result["client"] = {**compare(installed, MACOS_DMG, mac_version, url), "web": BASE + "outlook#site-view"}
     else:
         result["client"] = {"status": "web_only", "web": BASE + "outlook#site-view"}
     return result

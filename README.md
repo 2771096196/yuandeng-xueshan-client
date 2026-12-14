@@ -1,6 +1,6 @@
 # 愿登雪山·川西
 
-**[免费查官网 · 不用安装](https://thoudreamer.com/weather/outlook)　·　[下载开源 Skill](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)　·　[Windows 客户端 · 百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)　·　[GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)**
+**[macOS 通用版](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.15/ChuanxiWeather-macOS-Universal.dmg)　·　[免费查官网 · 不用安装](https://thoudreamer.com/weather/outlook)　·　[下载开源 Skill](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)　·　[Windows 客户端 · 百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)　·　[GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)**
 
 ## 给助手发一句话
 
@@ -22,13 +22,17 @@
 
 程序可在本地运行，完全永久免费。配套 Skill 已开源，后续会继续更新川西出行自查。完整程序的自有源码即将开放，欢迎一起提 PR。讨论预报与实拍、反馈建议，可加入 QQ 群 **1137815535**。
 
-网盘链接附带提取码。若需要手动填写，请在官网「数据与更新」中查看。请用对应渠道的校验值核对文件。[网盘版参考校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256)　·　[GitHub 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/SHA256SUMS.txt)
+网盘链接附带提取码。若需要手动填写，请在官网「数据与更新」中查看。请用对应渠道的校验值核对文件。[网盘版参考校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256)　·　[macOS 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.15/ChuanxiWeather-macOS-Universal.dmg.sha256)　·　[GitHub 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/SHA256SUMS.txt)
 
 第一次去川西，想知道站在哪儿、朝哪儿拍、要等到几点？在[全域窗口](https://thoudreamer.com/weather/#windows)选几个机位，对照多天的逐时云量。再打开机位日历，查看山脊遮挡、蓝调、金山、月亮和银河的候选时段。山地预报有误差，请结合现场情况。
 
 ## 按设备开始使用
 
-**Mac** 直接打开[网页版](https://thoudreamer.com/weather/outlook#site-view)查看六日预报和拍摄窗口。助手查询可加 `--web`。3D 预演和本机采集仅支持 Windows。
+**Mac（macOS 13+ · Apple Silicon / Intel 通用版）**
+
+1. 从百度网盘目录「愿登雪山 川西」或 [GitHub Mac 发行页](https://github.com/2771096196/yuandeng-xueshan-client/releases/tag/v1.2.15) 的 Assets 下载 **ChuanxiWeather-macOS-Universal.dmg**（内含离线预报、3D 现场与分层云直连）。
+2. 双击打开 DMG，将「愿登雪山·川西」拖入 `Applications`（应用程序）。因未做苹果商业开发者签名，首次打开若提示拦截，请**右键（或按住 Control 单击）应用 → 选择「打开」**，或在 **系统设置 → 隐私与安全性** 点击 **「仍要打开」**（DMG 内附 `首次打开说明.txt`）。
+3. 仅查六日预报或手机/网页使用，可直接打开[网页版](https://thoudreamer.com/weather/outlook#site-view)。Mac 上运行查询脚本请加 `--web`。
 
 **Windows**
 
@@ -73,4 +77,4 @@ python -X utf8 scripts/route.py --web --day 鱼子西,斯丁措 --day 新都桥 
 
 ## 许可
 
-本仓库仅包含 **yuandeng-weather 查询 Skill** 的源码和说明，使用 [MIT 许可](LICENSE)。Windows 客户端作为免费编译包在 Releases 提供，客户端、图像、地形与第三方资源不适用本仓库的 MIT 许可，请查阅安装包内的声明。气象数据由 [Open-Meteo](https://open-meteo.com/en/terms) 等提供，使用时遵守各自的许可、署名和请求额度。
+本仓库仅包含 **yuandeng-weather 查询 Skill** 的源码和说明，使用 [MIT 许可](LICENSE)。Windows 与 macOS 客户端均作为免费编译包在 Releases 提供，客户端、图像、地形与第三方资源不适用本仓库的 MIT 许可，请查阅安装包内的声明。气象数据由 [Open-Meteo](https://open-meteo.com/en/terms) 等提供，使用时遵守各自的许可、署名和请求额度。
