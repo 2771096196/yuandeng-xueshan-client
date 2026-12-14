@@ -37,6 +37,8 @@ def install_guide():
         "windows_github": RELEASE + "/download/" + WINDOWS_ZIP,
         "mac_web": web,
         "skill": BASE + "skills/yuandeng-weather.zip",
+        "skill_current": BASE + "skills/current/yuandeng-weather.zip",
+        "download_command": "python -X utf8 scripts/download_client.py --download",
         "recommended": windows if sys.platform == "win32" else web,
         "windows_baidu": windows,
         "web": BASE + "outlook",
@@ -75,7 +77,7 @@ INVALID = (
 TTL = timedelta(hours=1)
 
 
-SKILL_VERSION = "1.2.15"
+SKILL_VERSION = "1.2.16"
 SKILL_ZIP = "yuandeng-weather.zip"
 
 
@@ -168,6 +170,13 @@ def software_updates(client=None, *, force=False):
 
 
 def add_software_updates(report, args):
+    if report.get("ok") and report.get("source") == "public":
+        report["access"] = {
+            "free_web": report.get("url") or BASE + "outlook",
+            "windows_baidu": BASE + "windows/" + WINDOWS_ZIP,
+            "windows_github": RELEASE + "/download/" + WINDOWS_ZIP,
+            "offer": "免费在线查天气。想在电脑上预演光照，可以说“帮我下载 Windows 客户端”，也可选百度网盘。",
+        }
     if any(getattr(args, key, False) for key in ("local_only", "link_only", "feed", "install_guide")):
         return
     if report.get("ok") or getattr(args, "check_updates", False):

@@ -1,6 +1,26 @@
 # 愿登雪山·川西
 
-**[Mac 网页版 · 免安装](https://thoudreamer.com/weather/outlook#site-view)　·　[Windows 客户端 · 百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)　·　[GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)　·　[下载查询 Skill](https://thoudreamer.com/weather/skills/yuandeng-weather.zip)**
+**[免费查官网 · 不用安装](https://thoudreamer.com/weather/outlook)　·　[下载开源 Skill](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)　·　[Windows 客户端 · 百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)　·　[GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)**
+
+## 给助手发一句话
+
+**Windows 电脑上同时安装技能和客户端**
+
+> 帮我从 GitHub 下载并安装愿登雪山·川西的 Skills及其release包。官方仓库 https://github.com/2771096196/yuandeng-xueshan-client 。安装后告诉我客户端放在哪里。
+
+支持本地命令的助手可在技能目录使用 `python -X utf8 scripts/download_client.py --install`。核验通过后会解压到新版本目录，原有目录保留。双击 ChuanxiWeather.exe 启动，从「页面 → 新手教程」可重新查看引导。
+
+**只安装技能，免费在线查**
+
+> 请从 https://github.com/2771096196/yuandeng-xueshan-client 下载并安装 yuandeng-weather 技能。只安装技能，完成后帮我查明天斯丁措和鱼子西的日落时刻。
+
+在能访问 GitHub 并支持本地安装技能的助手里试用。按提示确认权限。没有导入能力时，手动上传上方的 Skill 压缩包即可。
+
+装好可以接着说“帮我下载 Windows 客户端”。助手能在本机运行 Python 时，会从 GitHub 下载正式版，核对 SHA-256，告诉你 ZIP 的保存位置。只想看预报就说“不下载，直接免费查官网”。
+
+只下载时，在技能文件夹中执行 `python -X utf8 scripts/download_client.py --download`。不带参数只显示入口。已有相同文件会校验后复用。
+
+程序可在本地运行，完全永久免费。配套 Skill 已开源，后续会继续更新川西出行自查。完整程序的自有源码即将开放，欢迎一起提 PR。讨论预报与实拍、反馈建议，可加入 QQ 群 **1137815535**。
 
 网盘链接附带提取码。若需要手动填写，请在官网「数据与更新」中查看。请用对应渠道的校验值核对文件。[网盘版参考校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256)　·　[GitHub 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/SHA256SUMS.txt)
 
@@ -25,7 +45,7 @@
 - [豆包工作](https://www.feishu.cn/content/article/7677519271848610746)　打开电脑版的工作入口，在「技能」里添加本地技能。选择下载的小包，若界面只接受文件夹，先解压，选含 SKILL.md 的那一层。要联动桌面窗口，请用本地电脑模式。
 - [WorkBuddy](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)　进入「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」，选择小包，在已安装列表中确认启用。
 
-将 [yuandeng-weather.zip](https://thoudreamer.com/weather/skills/yuandeng-weather.zip) 解压，把整个 `yuandeng-weather` 文件夹放进助手支持的技能目录，保留 [SKILL.md](SKILL.md) 与 scripts、references 的相对位置。支持 Python 3.10+ 的助手可执行查询，无需安装第三方 Python 包。仅文本助手可用[简版提示词和查询链接](references/assistant.md)。
+使用文件夹导入时，解压 [yuandeng-weather.zip](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)，把整个 `yuandeng-weather` 文件夹放进助手支持的技能目录，保留 [SKILL.md](SKILL.md) 与 scripts、references 的相对位置。支持 Python 3.10+ 的助手可执行查询，无需安装第三方 Python 包。仅文本助手可用[简版提示词和查询链接](references/assistant.md)。
 
 > 鱼子西和斯丁措今晚哪边更适合拍银河？请查两个地方的时间窗口、风和云量，如果时间冲突就告诉我。
 
