@@ -1,6 +1,8 @@
 # 愿登雪山·川西
 
-**[在线查看](https://thoudreamer.com/weather/outlook)　·　[免费下载 Windows 客户端](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)　·　[下载查询 Skill](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/yuandeng-weather.zip)　·　[查看最新发布和校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest)**
+**[在线查看](https://thoudreamer.com/weather/outlook)　·　[Windows 客户端 · 百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)　·　[GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)　·　[下载查询 Skill](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/yuandeng-weather.zip)**
+
+网盘链接附带提取码。若需要手动填写，请在官网「数据与更新」中查看。请用对应渠道的校验值核对文件。[网盘版参考校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256)　·　[GitHub 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/SHA256SUMS.txt)
 
 第一次去川西，想知道站在哪儿、朝哪儿拍、要等到几点？在[全域窗口](https://thoudreamer.com/weather/#windows)选几个机位，对照多天的逐时云量。再打开机位日历，查看山脊遮挡、蓝调、金山、月亮和银河的候选时段。山地预报有误差，请结合现场情况。
 
@@ -13,6 +15,11 @@
 客户端可以独立启动，无需 AI 账号、Skill 或公告服务。随包资料可离线浏览。新的天气需要联网，本机逐时天气和 3D 云层可以直接访问气象服务。区域综合简报由官网更新。关闭「页面 → 自动同步官网六日预报」仍可手动检查。请留意取数时间和有效期。
 
 ## 把它交给你的助手
+
+只导入 **yuandeng-weather.zip**。Windows 大包留给电脑解压。
+
+- [豆包工作](https://www.feishu.cn/content/article/7677519271848610746)　打开电脑版的工作入口，在「技能」里添加本地技能。选择下载的小包，若界面只接受文件夹，先解压，选含 SKILL.md 的那一层。要联动桌面窗口，请用本地电脑模式。
+- [WorkBuddy](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)　进入「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」，选择小包，在已安装列表中确认启用。
 
 将 [yuandeng-weather.zip](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/yuandeng-weather.zip) 解压，把整个 `yuandeng-weather` 文件夹放进助手支持的技能目录，保留 [SKILL.md](SKILL.md) 与 scripts、references 的相对位置。支持 Python 3.10+ 的助手可执行查询，无需安装第三方 Python 包。仅文本助手可用[简版提示词和查询链接](references/assistant.md)。
 

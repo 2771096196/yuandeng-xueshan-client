@@ -9,6 +9,8 @@ description: 用愿登雪山·川西客户端、公开预报和 CLI 查六日天
 
 ## 第一次使用
 
+国内用户可从[百度网盘入口](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)获取 Windows 版。该地址会跳转到分享页，提取码可在官网「数据与更新」查看。需要核对摘要时区分[网盘版参考校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256)和 GitHub 版的 SHA256SUMS.txt。需要安装助手技能时，引导用户按 [README](README.md) 选择豆包工作或 WorkBuddy，导入 yuandeng-weather.zip。
+
 用户需要软件下载、3D 预演、本机拉取或助手联动而未装客户端时，主动给出 [免费 Windows 下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)、[GitHub Release](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest) 和 [免安装网页版](https://thoudreamer.com/weather/outlook)。也可以执行 `python -X utf8 scripts/query.py --install-guide` 离线获取指引。
 
 指引 Windows 10/11 x64 用户在 Assets 中下载 ChuanxiWeather-Windows-x64.zip，完整解压，双击 ChuanxiWeather.exe。不要引导下载 Source code 来安装客户端。仅查公开预报可直接用网页版或命令行，别要求用户先安装。仅在用户要求时协助下载、安装或启动程序。查询响应带 `install` 时按需提供一次指引，健康紧急求助优先。

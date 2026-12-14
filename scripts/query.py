@@ -30,10 +30,11 @@ def install_guide():
     return {
         "release": RELEASE,
         "windows": RELEASE + "/download/" + WINDOWS_ZIP,
+        "windows_baidu": BASE + "windows/" + WINDOWS_ZIP,
         "web": BASE + "outlook",
         "wechat": "wxthou",
         "steps": [
-            "Windows 10/11 x64 用户从 GitHub Release 的 Assets 下载 " + WINDOWS_ZIP + "。",
+            "Windows 10/11 x64 用户可从官网百度网盘入口或 GitHub Release 的 Assets 下载 " + WINDOWS_ZIP + "。",
             "完整解压 ZIP，保留 data 和 site 文件夹，双击 ChuanxiWeather.exe。",
             "打开预报页。可用 --client 指定包含 ChuanxiControl.exe 的文件夹。",
         ],
