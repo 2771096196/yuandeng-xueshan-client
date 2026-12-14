@@ -1,14 +1,18 @@
 # 愿登雪山·川西
 
-**[在线查看](https://thoudreamer.com/weather/outlook)　·　[Windows 客户端 · 百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)　·　[GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)　·　[下载查询 Skill](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/yuandeng-weather.zip)**
+**[Mac 网页版 · 免安装](https://thoudreamer.com/weather/outlook#site-view)　·　[Windows 客户端 · 百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)　·　[GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)　·　[下载查询 Skill](https://thoudreamer.com/weather/skills/yuandeng-weather.zip)**
 
 网盘链接附带提取码。若需要手动填写，请在官网「数据与更新」中查看。请用对应渠道的校验值核对文件。[网盘版参考校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256)　·　[GitHub 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/SHA256SUMS.txt)
 
 第一次去川西，想知道站在哪儿、朝哪儿拍、要等到几点？在[全域窗口](https://thoudreamer.com/weather/#windows)选几个机位，对照多天的逐时云量。再打开机位日历，查看山脊遮挡、蓝调、金山、月亮和银河的候选时段。山地预报有误差，请结合现场情况。
 
-## 电脑上预演光照和星空
+## 按设备开始使用
 
-1. 在 [Releases](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest) 的 Assets 中选择 **ChuanxiWeather-Windows-x64.zip**。GitHub 自动列出的 Source code 只有 Skill，不能启动桌面程序。
+**Mac** 直接打开[网页版](https://thoudreamer.com/weather/outlook#site-view)查看六日预报和拍摄窗口。助手查询可加 `--web`。3D 预演和本机采集仅支持 Windows。
+
+**Windows**
+
+1. 从[百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip) 下载 **ChuanxiWeather-Windows-x64.zip**。GitHub 自动列出的 Source code 只有 Skill，不能启动桌面程序。
 2. 将 ZIP 完整解压至独立文件夹，保留 data、site 和其他随包文件。双击 **ChuanxiWeather.exe**。升级前退出旧程序，新版单独解压。
 3. 使用 Windows 10/11 x64，需 .NET Framework 4.8 与 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。可在底部「页面」进入 3D 取景，用时间轴找出太阳和银河相对雪山的方向。
 
@@ -21,7 +25,7 @@
 - [豆包工作](https://www.feishu.cn/content/article/7677519271848610746)　打开电脑版的工作入口，在「技能」里添加本地技能。选择下载的小包，若界面只接受文件夹，先解压，选含 SKILL.md 的那一层。要联动桌面窗口，请用本地电脑模式。
 - [WorkBuddy](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)　进入「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」，选择小包，在已安装列表中确认启用。
 
-将 [yuandeng-weather.zip](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/yuandeng-weather.zip) 解压，把整个 `yuandeng-weather` 文件夹放进助手支持的技能目录，保留 [SKILL.md](SKILL.md) 与 scripts、references 的相对位置。支持 Python 3.10+ 的助手可执行查询，无需安装第三方 Python 包。仅文本助手可用[简版提示词和查询链接](references/assistant.md)。
+将 [yuandeng-weather.zip](https://thoudreamer.com/weather/skills/yuandeng-weather.zip) 解压，把整个 `yuandeng-weather` 文件夹放进助手支持的技能目录，保留 [SKILL.md](SKILL.md) 与 scripts、references 的相对位置。支持 Python 3.10+ 的助手可执行查询，无需安装第三方 Python 包。仅文本助手可用[简版提示词和查询链接](references/assistant.md)。
 
 > 鱼子西和斯丁措今晚哪边更适合拍银河？请查两个地方的时间窗口、风和云量，如果时间冲突就告诉我。
 
@@ -39,7 +43,7 @@ python -X utf8 scripts/query.py "明天鱼子西几点日落" --web
 python -X utf8 scripts/route.py --web --day 鱼子西,斯丁措 --day 新都桥 --prefer 银河 --model icon
 ```
 
-要在桌面端侧栏看结果，打开客户端的拍摄预报页，给查询命令加上 `--client "客户端解压后的绝对目录"`，去掉 `--web`。只使用本机数据时加 `--local-only`。普通查询按需检查官网公开预报，`--check-updates` 查看版本与公告，`--refresh` 复核天气缓存。命令不会静默安装软件。
+要在桌面端侧栏看结果，打开客户端的拍摄预报页，给查询命令加上 `--client "客户端解压后的绝对目录"`，去掉 `--web`。只使用本机数据时加 `--local-only`。普通查询按需检查官网公开预报，`--check-updates` 查看版本与公告，`--refresh` 复核天气缓存。联网查询和排路线时，每 6 小时自动检查一次 GitHub 正式版。Skill 和 Windows 客户端分别显示更新状态。用 `--check-updates` 可立即复查。离线模式不联网，检查不会安装软件。
 
 路线结果按原顺序列出各站预报和重叠时段，车程、通行和住宿需另行核实。高原出行请参考[行前提醒](references/highland.md)。只传入公开机位和时段，不输入个人健康资料。
 

@@ -14,6 +14,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zipfile import BadZipFile, ZipFile
@@ -27,13 +28,23 @@ WINDOWS_ZIP = "ChuanxiWeather-Windows-x64.zip"
 
 def install_guide():
     """Return public links only. Do not download, execute, or alter settings."""
+    mac = sys.platform == "darwin"
+    web = BASE + "outlook#site-view"
+    windows = BASE + "windows/" + WINDOWS_ZIP
     return {
         "release": RELEASE,
-        "windows": RELEASE + "/download/" + WINDOWS_ZIP,
-        "windows_baidu": BASE + "windows/" + WINDOWS_ZIP,
+        "windows": windows,
+        "windows_github": RELEASE + "/download/" + WINDOWS_ZIP,
+        "mac_web": web,
+        "skill": BASE + "skills/yuandeng-weather.zip",
+        "recommended": windows if sys.platform == "win32" else web,
+        "windows_baidu": windows,
         "web": BASE + "outlook",
         "wechat": "wxthou",
         "steps": [
+            "Mac 直接打开网页版，无需安装。查询脚本加 --web。",
+            "3D 预演和本机采集仅支持 Windows。",
+        ] if mac else [
             "Windows 10/11 x64 用户可从官网百度网盘入口或 GitHub Release 的 Assets 下载 " + WINDOWS_ZIP + "。",
             "完整解压 ZIP，保留 data 和 site 文件夹，双击 ChuanxiWeather.exe。",
             "打开预报页。可用 --client 指定包含 ChuanxiControl.exe 的文件夹。",
@@ -64,6 +75,105 @@ INVALID = (
 TTL = timedelta(hours=1)
 
 
+SKILL_VERSION = "1.2.15"
+SKILL_ZIP = "yuandeng-weather.zip"
+
+
+def version_tuple(version):
+    if not re.fullmatch(r"[0-9]{1,5}(?:\.[0-9]{1,5}){2}", version):
+        raise ValueError("版本号无效")
+    return tuple(map(int, version.split(".")))
+
+
+def github_release():
+    # Both ZIPs share the release tag. Inspect the redirect without downloading either.
+    req = Request(RELEASE, method="HEAD", headers={"User-Agent": "yuandeng-weather",
+                                                    "Cache-Control": "no-cache"})
+    try:
+        with build_opener(NoRedirect).open(req, timeout=3):
+            raise ValueError("未返回正式版标签")
+    except HTTPError as exc:
+        with exc:
+            prefix = RELEASE.removesuffix("latest") + "tag/v"
+            location = exc.headers.get("Location", "")
+            if exc.code not in (301, 302, 307, 308) or not location.startswith(prefix):
+                raise ValueError("正式版地址无效") from exc
+            version = location[len(prefix):]
+            version_tuple(version)
+            return version
+
+
+def installed_client(explicit):
+    """Read the local product version resource without launching the executable."""
+    import ctypes as c
+    control_cli = find_cli(explicit)
+    if not control_cli:
+        return None
+    exe = str(control_cli.with_name("ChuanxiWeather.exe"))
+    lib = c.WinDLL("version.dll")
+    length = lib.GetFileVersionInfoSizeW(exe, None)
+    if not 0 < length <= 1024 * 1024:
+        return None
+    data = c.create_string_buffer(length)
+    ptr, size = c.POINTER(c.c_uint32)(), c.c_uint()
+    if (lib.GetFileVersionInfoW(exe, 0, length, data)
+            and lib.VerQueryValueW(data, "\\", c.byref(ptr), c.byref(size))
+            and size.value >= 16 and ptr[0] == 0xFEEF04BD):
+        return f"{ptr[2] >> 16}.{ptr[2] & 65535}.{ptr[3] >> 16}"
+    return None
+
+
+def software_updates(client=None, *, force=False):
+    now = datetime.now(BEIJING)
+    entry = cached("github", now)
+    if not force and entry and now - instant(entry[0]) < timedelta(hours=6):
+        status = "cached"
+    elif (not force and (retry := cached("github_retry", now))
+          and now - instant(retry[0]) < timedelta(minutes=15)
+          and (not entry or instant(retry[0]) > instant(entry[0]))):
+        if not entry:
+            return {"status": "unavailable", "release": RELEASE}
+        status = "offline"
+    else:
+        try:
+            version = github_release()
+            entry, _ = save_cache("github", (now.isoformat(), {"version": version}, None, None), now)
+            status = "checked"
+        except INVALID:
+            save_cache("github_retry", (now.isoformat(), {}, None, None), now)
+            if not entry:
+                return {"status": "unavailable", "release": RELEASE}
+            status = "offline"
+    latest = entry[1]["version"]
+
+    def compare(local, name):
+        state = "unknown"
+        if local:
+            a, b = version_tuple(local), version_tuple(latest)
+            state = "update_available" if a < b else "current" if a == b else "ahead"
+        return {"installed": local, "latest": latest, "status": state,
+                "download": RELEASE + "/download/" + name}
+
+    result = {"status": status, "checked_at": entry[0], "release": RELEASE,
+              "skill": compare(SKILL_VERSION, SKILL_ZIP)}
+    if sys.platform == "win32":
+        try:
+            installed = installed_client(client)
+        except INVALID:
+            installed = None
+        result["client"] = compare(installed, WINDOWS_ZIP)
+    else:
+        result["client"] = {"status": "web_only", "web": BASE + "outlook#site-view"}
+    return result
+
+
+def add_software_updates(report, args):
+    if any(getattr(args, key, False) for key in ("local_only", "link_only", "feed", "install_guide")):
+        return
+    if report.get("ok") or getattr(args, "check_updates", False):
+        report["software"] = software_updates(args.client, force=getattr(args, "check_updates", False))
+
+
 def question(text):
     text = text.strip()
     if not text or len(text.encode("utf-16-le")) > 360 or not text.isprintable():
@@ -79,6 +189,8 @@ def link(text):
 
 def find_cli(explicit=None):
     """Prefer the user's configured path. Never search or run a random CLI on PATH."""
+    if sys.platform == "darwin":
+        return None
     configured = explicit or os.environ.get("YUANDENG_CLIENT")
     if not configured and os.environ.get("LOCALAPPDATA"):
         config = Path(os.environ["LOCALAPPDATA"]) / "ChuanxiWeatherDesktop" / "skill-client.json"
@@ -283,6 +395,11 @@ def cached(key, now, conn=None):
         if instant(checked) > now + timedelta(minutes=5):
             return None
         doc = json.loads(metadata)
+        if key == "github_retry":
+            return checked, {}, None, None
+        if key == "github":
+            version_tuple(doc["version"])
+            return checked, doc, None, None
         if key == "notice":
             return checked, validate_notice(doc), None, None
         validate_manifest(doc, now)
@@ -292,6 +409,10 @@ def cached(key, now, conn=None):
 
 
 def older(key, new, old):
+    if key == "github_retry":
+        return False
+    if key == "github":
+        return version_tuple(new[1]["version"]) < version_tuple(old[1]["version"])
     if key == "notice":
         return new[1]["version"] < old[1]["version"]
     return any(
@@ -670,7 +791,7 @@ def main():
     mode.add_argument("--link-only", action="store_true", help="离线生成侧栏链接")
     mode.add_argument("--local-only", action="store_true", help="只用本机客户端，不回退官网")
     update = parser.add_mutually_exclusive_group()
-    update.add_argument("--check-updates", action="store_true", help="检查官网预报清单及发布公告，不下载预报包")
+    update.add_argument("--check-updates", action="store_true", help="立即检查 GitHub 上的 Skill 和客户端版本、官网预报及公告，不下载程序或预报包")
     update.add_argument("--refresh", action="store_true", help="复核官网并按需更新公开预报缓存，可附查询问题")
     args = parser.parse_args()
     if args.check_updates and args.query is not None:
@@ -679,6 +800,7 @@ def main():
         response = run(args)
     except ValueError:
         response = {"ok": False, "error": "请用 1 到 180 个字提问，仅保留公开地名、时间和拍摄需求。"}
+    add_software_updates(response, args)
     output = json.dumps(response, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     sys.stdout.buffer.write((output + "\n").encode("utf-8"))
     return 0 if response["ok"] else 1

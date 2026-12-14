@@ -463,7 +463,9 @@ def run(args, now):
 def main(argv=None):
     success = False
     try:
-        report = run(parse(argv), datetime.now(query.BEIJING))
+        args = parse(argv)
+        report = run(args, datetime.now(query.BEIJING))
+        query.add_software_updates(report, args)
         output = json.dumps(report, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         success = report["ok"]
     except Problem as exc:
