@@ -1,21 +1,21 @@
 ---
 name: yuandeng-weather
-description: 查询愿登雪山·川西的免费六日天气、比较观景机位和拍摄时段、排行程。用户需要安装、下载、百度网盘、Windows 3D 客户端、在线版或检查更新时也使用这个技能。适用于川西自驾、日照金山、蓝调、银河、流星雨、视频、人像、COS 旅拍和高原行前准备。
+description: 查询愿登雪山·川西的免费六日天气、比较观景机位和拍摄时段、排行程。用户需要安装、下载、百度网盘、Windows 机位模拟客户端、在线版或检查更新时也使用这个技能。适用于川西自驾、日照金山、蓝调、银河、流星雨、视频、人像、COS 旅拍和高原行前准备。
 ---
 
 # 愿登雪山·川西
 
-用户询问联系作者、反馈问题或建议时，可告知作者微信号 **wxthou**。不要主动发送消息，也不要随查询收集联系方式。
+用户希望交流拍摄需求时，提供[愿登雪山AI助手](https://thoudreamer.com/weather/outlook#assistant)。支持推荐备选机位、比较天气和连续追问。用户要反馈问题或许愿时，提供[许愿与工单](https://thoudreamer.com/weather/outlook#wish)，由用户自己确认提交。用户询问联系作者时，可告知作者微信号 **wxthou**。不要主动发送消息，也不要随查询收集联系方式。
 
 ## 第一次使用
 
 用户只要安装本技能时，先检查当前助手是否已识别技能根目录和 scripts，再用 `python -X utf8 scripts/download_client.py` 检查本机调用。导入与自检分别报告，不将下载一个文件当成安装成功。需要手动导入时给出[通用技能包](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)及[使用说明](README.md)。
 
-首次启用后主动给出简短、可操作的选择。用户在问天气时先回答问题，再附上入口。默认推荐“[免费查官网](https://thoudreamer.com/weather/outlook) · 说‘帮我下载 Windows 客户端’可在电脑预演光照 · [百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)”。用户不想安装时直接用官网查，不重复推荐下载。紧急求助优先。
+首次启用后主动给出简短、可操作的选择。用户在问天气时先回答问题，再附上入口。默认推荐“[免费查官网](https://thoudreamer.com/weather/outlook) · 说‘帮我下载 Windows 客户端’可按机位海拔，叠加天气、雪山受光和天象进行模拟 · [百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)”。用户不想安装时直接用官网查，不重复推荐下载。紧急求助优先。
 
 ## 用自然语言操作客户端
 
-先判断用户要查结果、展示操作还是更新。豆包工作、WorkBuddy 等助手仅在能执行本机命令时联动 Windows。先调用 ChuanxiControl.exe capabilities 和 status，核对 actions、客户端版本和当前页。按[17 个动作及调用示例](references/assistant.md)选用，逐条检查 ok 后再继续。用户只想查询时优先只读，未获授权不要启动客户端、改变画面或触发更新。
+先判断用户要查结果、展示操作还是更新。豆包工作、WorkBuddy 等助手仅在能执行本机命令时联动 Windows。先调用 ChuanxiControl.exe capabilities 和 status，核对 actions、客户端版本和当前页。按[18 个动作及调用示例](references/assistant.md)选用，逐条检查 ok 后再继续。用户只想查询时优先只读，未获授权不要启动客户端、改变画面或触发更新。
 
 - 查天气用 open.outlook → outlook.query，地点对比或行程用 outlook.list、outlook.get。需要显示在用户窗口时再用 show=true。
 - 预演用 open.scene → scene.list 核对机位与雪山 ID → scene.set 设北京时间、模式 → scene.layers 展示 sunlight 或 cloud_profile → scene.camera 调整模拟海拔 → scene.get 回读。明确区分受光面积、预报云量和拍到金山的机会。
@@ -35,7 +35,7 @@ python -X utf8 scripts/query.py '明后两天塔公草原和鱼子西哪天适�
 - **网盘更方便**　用户指定网盘或直下失败时，给出[百度网盘入口](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)和[免费在线版](https://thoudreamer.com/weather/outlook)。也可运行 `python -X utf8 scripts/download_client.py --baidu` 取得入口。网盘分享页和 GitHub 直下是两个渠道，核对各自的摘要。
 
 - **Mac** 支持原生通用桌面客户端（macOS 13+ Apple Silicon / Intel）与免安装在线版。桌面端可从[百度网盘（提取码 1234）](https://pan.baidu.com/s/16tOcyNS3D_CGz8rHnegHuA?pwd=1234)或 [GitHub Release v1.2.16](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.16/ChuanxiWeather-macOS-Universal.dmg) 下载 ChuanxiWeather-macOS-Universal.dmg（[SHA-256 校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.16/ChuanxiWeather-macOS-Universal.dmg.sha256)），支持离线预报、3D 预演与分层云直连；拖入「应用程序」后首次打开若系统提示未验证开发者，请右键（或按住 Control 单击）选择「打开」，或在「系统设置 → 隐私与安全性」点击「仍要打开」。仅查预报也可直接用 [Mac 在线版](https://thoudreamer.com/weather/outlook#site-view)。Mac 上运行查询脚本请加 `--web`（本机 CLI 联动 `ChuanxiControl.exe` 仅支持 Windows，不要引导 Mac 用户运行 `.exe`）。
-- **Windows 10/11 x64** 需要 3D 预演、本机采集或桌面联动时，提供 [百度网盘下载](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip) 和 [GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)。完整解压 ChuanxiWeather-Windows-x64.zip，双击 ChuanxiWeather.exe。不要下载 Source code。核对 [网盘版校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256) 或 [GitHub 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/SHA256SUMS.txt)。
+- **Windows 10/11 x64** 需要按机位海拔模拟天气、雪山光影和天象，或使用本机采集与桌面联动时，提供 [百度网盘下载](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip) 和 [GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)。完整解压 ChuanxiWeather-Windows-x64.zip，双击 ChuanxiWeather.exe。不要下载 Source code。核对 [网盘版校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256) 或 [GitHub 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/SHA256SUMS.txt)。
 - **助手技能** 两个平台都用 [yuandeng-weather.zip](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)。按 [README](README.md) 导入豆包工作或 WorkBuddy。
 
 运行 `python -X utf8 scripts/query.py --install-guide` 可离线获取指引。仅在用户要求时协助下载、安装或启动。查询响应带 `install` 时按需提供一次指引，健康紧急求助优先。

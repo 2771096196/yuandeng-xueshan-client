@@ -20,7 +20,9 @@
 
 只下载时，在技能文件夹中执行 `python -X utf8 scripts/download_client.py --download`。不带参数只显示入口。已有相同文件会校验后复用。
 
-程序可在本地运行，完全永久免费。配套 Skill 已开源，后续会继续更新川西出行自查。完整程序的自有源码即将开放，欢迎一起提 PR。讨论预报与实拍、反馈建议，可加入 QQ 群 **1137815535**。
+[愿登雪山AI助手](https://thoudreamer.com/weather/outlook#assistant) · [许愿与工单](https://thoudreamer.com/weather/outlook#wish)
+
+客户端可在本地运行，完全永久免费。选好机位和海拔，就能把天气、雪山、日照和天象叠在一起模拟。配套 Skill 已开源，可在「愿登雪山AI助手」里打开行前自查。完整程序的自有源码即将开放，欢迎一起提 PR。讨论预报与实拍、反馈建议，可加入 QQ 群 **1137815535**。
 
 网盘链接附带提取码。若需要手动填写，macOS 通用版提取码为 `1234`，Windows 与 Skill 提取码请在官网「数据与更新」中查看。请用对应渠道的校验值核对文件。[网盘版参考校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256)　·　[macOS 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.16/ChuanxiWeather-macOS-Universal.dmg.sha256)　·　[GitHub 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/SHA256SUMS.txt)
 
@@ -77,7 +79,7 @@ python -X utf8 scripts/route.py --web --day 鱼子西,斯丁措 --day 新都桥 
 
 > 请先检查愿登雪山客户端能做什么，帮我比较明后两天塔公草原和鱼子西的云量。再打开塔公看雅拉的 3D 现场，对比晨光和夕照，告诉我峰顶有没有被挡。
 
-客户端提供 [17 个命令与完整调用示例](references/assistant.md)。助手会先用 capabilities 确认当前版本能做什么，再读取 status。也可以说“打开云层视角，模拟飞到海拔 6000 米，读出实际视点高度，再回机位”。机位直连更新和全区预报更新应分开查询进度。已受理、更新成功、仍在用旧数据是三种不同状态。
+客户端提供 [18 个命令与完整调用示例](references/assistant.md)。助手会先用 capabilities 确认当前版本能做什么，再读取 status。也可以说“打开云层视角，模拟飞到海拔 6000 米，读出实际视点高度，再回机位”。机位直连更新和全区预报更新应分开查询进度。已受理、更新成功、仍在用旧数据是三种不同状态。
 
 **可选的 AI 在线解析** 支持在同一个问题中指定多个地点和日期。它会把问题与公开机位信息发送给第三方模型。只在你明确选择后使用。请勿输入私人行程、联系方式、精确定位、健康信息或凭据。
 

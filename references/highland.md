@@ -49,6 +49,6 @@
 - [ ] 知道什么时候撤离。皮肤发白、麻木、变硬要尽快避寒和就医，不揉搓、不直接烤火。异常嗜睡、意识混乱或口齿不清需紧急求助。
 - [ ] 同行者知道返程安排、求助方式和最近可到的救援点。已有人不适时，先按上文处理，停止打卡。
 
-勾完仅代表做了准备，不能据此判定是否适合上高原。在线版和 Windows 的「观景查询 → 行前自查」可逐项核对。助手不代用户勾选。
+勾完仅代表做了准备，不能据此判定是否适合上高原。在线版和 Windows 的「愿登雪山AI助手 → 行前自查」可逐项核对。助手不代用户勾选。
 
 资料见 [美国皮肤科学会冬季防晒](https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/cold-weather)、[CDC 失温预防](https://www.cdc.gov/winter-weather/prevention/index.html)及 [CDC 冻伤预防](https://www.cdc.gov/winter-weather/prevention/preventing-frostbite.html)。

@@ -90,7 +90,7 @@ INVALID = (
 TTL = timedelta(hours=1)
 
 
-SKILL_VERSION = "1.2.18"
+SKILL_VERSION = "1.2.19"
 SKILL_ZIP = "yuandeng-weather.zip"
 
 
@@ -794,13 +794,16 @@ def summarize(edition, text, model, now):
     return info
 
 
-def ask_agent(text, model):
+def ask_agent(text, model, *, site=None):
     """Opt-in online planning. Do not upload local files or workstation details."""
     if re.search(r"高反|高原反应|高原病|头痛|头晕|气短|胸闷|不舒服|血氧|病史|病历|发烧|吸氧|氧气瓶|恶心|心脏病|呼吸困难|走不稳|意识混乱|说话含糊|嗜睡|昏迷|急救|就医|医院|用药|吃药|失温|冻伤|体温|防晒|防嗮|防风衣|防冻|自查|身份证|住址|电话|微信|护照|(?:\d[ -]?){11,}", text):
         return {"ok": False, "source": "local", "error": "行前自查和健康信息请在本机查看，不会发给在线助手。",
                 "reference": "references/highland.md"}
+    payload = {"question": text, "model": model or "icon"}
+    if site is not None:
+        payload["site"] = site
     request = Request(BASE + "agent/ask", data=json.dumps(
-        {"question": text, "model": model or "icon"}, ensure_ascii=False
+        payload, ensure_ascii=False
     ).encode(), headers={"Content-Type": "application/json", "Accept": "application/json"})
     try:
         with build_opener(NoRedirect).open(request, timeout=22) as r:
@@ -820,7 +823,403 @@ def ask_agent(text, model):
         return {"source": "assistant", "ok": False, "error": "在线助手暂不可用。可改用 --web 查询公开预报。"}
 
 
+# Structured requests resolve names against the catalogue before contacting
+# any assistant. The only coordinates in the response belong to public sites.
+KINDS = {
+    "weather": "天气", "sunrise": "日出", "sunset": "日落",
+    "morning": "日出金山", "evening": "日落金山", "afterglow": "晚霞",
+    "blue_am": "清晨蓝调", "blue_pm": "晚蓝调", "moon": "赏月",
+    "galaxy": "银河", "meteor": "流星雨", "comet": "彗星", "peak": "雪山遮挡",
+}
+KIND_ALIASES = {
+    "白天天气": "weather", "逐时天气": "weather", "云量": "weather",
+    "早蓝调": "blue_am", "日出蓝调": "blue_am", "日落蓝调": "blue_pm",
+    "月相": "moon", "月亮": "moon", "星空": "galaxy",
+    "雪山": "peak", "山峰": "peak", "遮挡": "peak",
+    **{label: key for key, label in KINDS.items()},
+}
+SITE_ALIASES = {
+    "塔公": "塔公草原", "康定": "康定 · 情歌广场", "康定城区": "康定 · 情歌广场",
+    "康定机场": "康定机场观景台", "猫鼻梁": "四姑娘山猫鼻梁", "折多山": "折多山口",
+    "斯丁错": "斯丁措", "冷嘎错": "冷嘎措", "五花海": "九寨沟-五花海",
+}
+DAY_OFFSETS = {"今天": 0, "明天": 1, "后天": 2, "大后天": 3, "today": 0, "tomorrow": 1}
+
+
+class StructuredError(ValueError):
+    """A user-facing message, never the untrusted command line."""
+
+
+def requested_days(value, count, today):
+    value = (value if value is not None else "今天").strip().lower()
+    if type(count) is not int or not 1 <= count <= 6:
+        raise StructuredError("--days 请选择 1 到 6 天。")
+    try:
+        if value in DAY_OFFSETS:
+            start = today + timedelta(days=DAY_OFFSETS[value])
+        elif re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            start = date.fromisoformat(value)
+        else:
+            raise ValueError
+        return [(start + timedelta(days=i)).isoformat() for i in range(count)]
+    except (ValueError, OverflowError):
+        raise StructuredError("--date 请使用有效的 YYYY-MM-DD、今天、明天或后天。") from None
+
+
+def requested_kinds(value):
+    result = []
+    for key in re.split("[,，、]", value.lower()):
+        key = key.strip()
+        key = KIND_ALIASES.get(key, key)
+        items = {"金山": ("morning", "evening"), "日照金山": ("morning", "evening"),
+                 "蓝调": ("blue_am", "blue_pm"), "all": tuple(KINDS), "全部": tuple(KINDS)}
+        for kind in items.get(key, (key,)):
+            if kind not in KINDS:
+                raise StructuredError("--kind 支持 " + "、".join(KINDS.values()) + " 或 all。")
+            if kind not in result:
+                result.append(kind)
+    return result
+
+
+def site_key(name):
+    return re.sub(r"[\s·•.－_-]", "", name).casefold()
+
+
+def site_match(place, term, include_area=False):
+    keys = ("id", "name", "region", "location", "address") if include_area else ("id", "name")
+    return any(term in site_key(place.get(field) or "") for field in keys)
+
+
+def site_info(site, dates):
+    return {"id": site["id"], "name": site["name"], "region": site.get("region"),
+            "address": site.get("address") or site.get("location"), "location": site.get("location"),
+            "lat": site.get("lat"), "lon": site.get("lon"), "altitude_m": site.get("z"),
+            "dates": dates}
+
+
+def select_site(sites, value):
+    key = site_key(value)
+    name = site_key(SITE_ALIASES.get(value.strip(), value))
+    exact = [s for s in sites if key == s["id"].casefold()]
+    exact = exact or [s for s in sites if site_key(s["name"]) == name]
+    hits = exact or [s for s in sites if len(key) >= 2 and site_match(s, key)]
+    if len(hits) != 1:
+        options = "、".join(f'{s["name"]}({s["id"]})' for s in hits[:8])
+        raise StructuredError("请用 ID 区分机位。" + options if hits else "未匹配到机位，请用 --list-sites 先查登记名或 ID。")
+    return hits[0]
+
+
+def selected_weather(weather, model, day):
+    packet = (weather.get("hourly_models") or {}).get(model) or {}
+    samples = {r[0]: r for r in packet.get("samples", []) if isinstance(r, list) and len(r) == 5
+               and type(r[0]) is int and 0 <= r[0] < 24}
+    fields = ("cloud_pct", "temp_c", "wind_m_s", "precip_mm")
+    limits = ((0, 100), (-100, 100), (0, 200), (0, 1000))
+    rows = []
+    for hour, row in sorted(samples.items()):
+        entry = {"time": f"{day}T{hour:02}:00+08:00"}
+        for key, value, (lo, hi) in zip(fields, row[1:], limits):
+            entry[key] = value if type(value) in (float, int) and lo <= value <= hi else None
+        rows.append(entry)
+    complete = len(rows) == 24 and all(r[field] is not None for r in rows for field in fields)
+    return {"model": model, "fetched": packet.get("fetched"), "hourly": rows,
+            "status": "complete" if complete else "partial" if rows else "missing"}
+
+
+def structured_day(site, row, windows, kinds, model):
+    day = row["date"]
+    result = {"date": day}
+    brief = row.get("brief") or {}
+    for kind in kinds:
+        item = brief.get(kind) or {}
+        if kind == "weather":
+            result[kind] = selected_weather(item, model, day)
+        elif kind == "peak":
+            peaks = (site.get("peaks") or []) + (site.get("other_peaks") or [])
+            result[kind] = [compact(p, ("id", "name", "z", "distance_km", "bearing", "altitude_deg",
+                                        "status", "outside_standard_range", "critical_km")) for p in peaks]
+        elif kind in ("blue_am", "blue_pm"):
+            sun = brief.get("sunrise" if kind == "blue_am" else "sunset") or {}
+            result[kind] = {"start": sun.get("blue_start"), "end": sun.get("blue_end")}
+        elif kind in ("sunrise", "sunset"):
+            result[kind] = compact(item, ("at", "ridge_at", "ridge_status", "az", "ridge_az",
+                                          "blue_start", "blue_end", "sample_at"))
+            result[kind]["cloud_pct"] = (item.get("cloud") or {}).get(model.upper())
+            result[kind]["model"] = model
+        else:
+            result[kind] = compact(item, ("summary", "detail", "grade", "peak", "peak_id", "start", "end",
+                                                 "best", "sky_start", "sky_end", "metric", "pct", "fetched",
+                                                 "cloud_pct", "phase", "illumination_pct", "sample_at",
+                                                 "azimuth_deg", "altitude_deg", "target", "magnitude", "name"))
+            if kind in ("morning", "evening"):
+                result[kind]["windows"] = [
+                    {**peak_window(w), **compact(w, ("peak_id", "at", "face_lit_pct", "path_time", "path_model",
+                                                      "cloud_path"))}
+                    for w in windows if w["site_id"] == site["id"] and w["date"] == day and w["period"] == kind
+                ]
+    return result
+
+
+def _structured_source(args, listing):
+    """Use read-only desktop calls when requested. Never fetch an online fallback in local-only mode."""
+    path = None
+    if not (args.web or args.refresh or args.agent or (listing and not args.client and not args.local_only)):
+        try:
+            path = find_cli(args.client)
+            if path:
+                request = {"action": "outlook.list", "limit": 100}
+                data = control(path, request)
+                if not args.no_show and not listing and data.get("error") == "wrong_page":
+                    if control(path, {"action": "open.outlook"}).get("ok"):
+                        data = control(path, request)
+                if data.get("ok"):
+                    return path, data, data["stations"], {}
+        except INVALID + (subprocess.TimeoutExpired,):
+            pass
+    if args.local_only:
+        raise StructuredError("无法读取本机机位，请在 Windows 客户端打开预报页。")
+    edition, updates = forecast(force=args.refresh)
+    if not edition:
+        raise StructuredError(updates.get("error") or "没有可用的公开预报。")
+    sites = [{**s, "region": r["name"]} for r in edition["regions"] for s in r["sites"]]
+    return None, edition, sites, {"updates": updates}
+
+
+def structured(args):
+    defaults = dict(query=None, site=None, date=None, days=None, kind=None, list_sites=None,
+                    model=None, web=False, agent=False, refresh=False, local_only=False,
+                    no_show=False, link_only=False, client=None, install_guide=False, check_updates=False)
+    args = argparse.Namespace(**{**defaults, **vars(args)})
+    now = datetime.now(BEIJING)
+    listing = args.list_sites is not None
+    if args.query is not None or args.link_only or args.install_guide or args.check_updates:
+        raise StructuredError("结构化查询请单独使用 --site 或 --list-sites。")
+    if listing:
+        if args.agent or any(v is not None for v in (args.site, args.date, args.days, args.kind)):
+            raise StructuredError("--list-sites 仅接受可选的地区或机位筛选词，请勿同时指定查询参数。")
+        search = question(args.list_sites) if args.list_sites else ""
+    else:
+        if not args.site:
+            raise StructuredError("请用 --site 指定机位，或先用 --list-sites 查看可选地点。")
+        search = question(args.site)
+        days = requested_days(args.date, args.days if args.days is not None else 1, now.date())
+        kinds = requested_kinds(args.kind if args.kind is not None else "weather")
+        if args.agent and len(days) * len(kinds) > 12:
+            raise StructuredError("在线助手一次最多查 12 项。需要完整逐日资料请改用 --web。")
+    path, edition, sites, metadata = _structured_source(args, listing)
+    model = args.model or "icon"
+    expiry = edition.get("region_valid_until")
+    end = str(instant(expiry).date()) if expiry else None
+    available = [d for d in edition["dates"] if d >= str(now.date()) and (not end or d <= end)]
+    report = {"source": "client" if path else "public", "url": BASE + "outlook", **metadata}
+    result = {"dates": available, "timezone": "Asia/Shanghai", "valid_until": expiry,
+              **compact(edition, ("generated", "source_time", "region_source_fetched", "region_refresh_due_at"))}
+    if not available or (expiry and instant(expiry) < now):
+        raise StructuredError("本期预报已过期，请先更新。")
+    if listing:
+        key = site_key(search)
+        matches = [s for s in sites if not key or site_match(s, key, True)
+                   or site_key(s["name"]) == site_key(SITE_ALIASES.get(search, search))]
+        result.update(sites=[site_info(s, available) for s in matches], count=len(matches))
+        return {**report, "ok": True, "result": result}
+    if any(d not in available for d in days):
+        return {**report, "ok": False, "error": "请求超出预报覆盖范围，请按可用日期重新选择。", "result": result}
+    site = select_site(sites, search)
+    result.update(site=site_info(site, available), dates=days, kinds=kinds, model=model)
+    labels = "，".join(KINDS[k] for k in kinds)
+    schedule = "，".join(d + " " + labels for d in days)
+    if args.agent:
+        # Put only a catalogue ID into the existing site field. Names like
+        # “红原月亮湾” would otherwise be read as a second request for moonrise.
+        reply = ask_agent(question("当前机位，" + schedule), model, site=site["id"])
+        if reply["ok"]:
+            data = reply["result"]
+            expected = {(site["id"], d, k) for d in days for k in kinds}
+            actual = {(c.get("id"), c.get("day"), c.get("kind")) for c in data["cards"]}
+            if actual != expected or data.get("model") != model:
+                raise StructuredError("在线解析的机位、日期或项目与请求不符，请改用 --web 查看原始预报。")
+            data["site"] = result["site"]
+        return reply
+
+    text = site["name"] + "，" + schedule
+    rows = {d["date"]: d for d in site.get("days", [])}
+    result["daily"] = []
+    issued = edition.get("generated")
+    for day in days:
+        windows = edition.get("windows", [])
+        if path:
+            packet = control(path, {"action": "outlook.get", "site": site["id"], "date": day})
+            if not packet.get("ok") or packet.get("site") != site["id"] or packet.get("date") != day:
+                raise StructuredError("客户端未返回指定机位和日期，请核对预报页。")
+            if issued is not None and issued != packet.get("issued"):
+                raise StructuredError("查询过程中预报已更新，请重试。")
+            issued = packet.get("issued")
+            windows = packet.get("windows", [])
+            rows[day] = {"date": day, "brief": packet.get("brief")}
+            site = {**site, "peaks": packet.get("peaks", [])}
+        if day not in rows:
+            raise StructuredError("该机位缺少所选日期的预报。")
+        result["daily"].append(structured_day(site, rows[day], windows, kinds, model))
+    result["generated"] = issued
+    if path:
+        result["shown"] = False
+    if len(text.encode("utf-16-le")) <= 360:
+        report["url"] = link(text)
+        if path and not args.no_show:
+            shown = desktop(path, text, model, True)
+            result["shown"] = bool(shown.get("ok") and shown.get("shown"))
+    return {**report, "ok": True, "result": result}
+
+
+def _check_event(card, local, when, model):
+    """Bind the selected time to the same local event, never to prose from the agent."""
+    kind, peak, day = card["kind"], card.get("peakId"), card["day"]
+    brief = local["brief"]
+    item = brief.get(kind) or {}
+    if peak:
+        summit = next((p for p in local["peaks"] if p["id"] == peak), None)
+        if not summit:
+            raise StructuredError("客户端没有这组机位和雪山，请核对版本。")
+        if kind == "peak":
+            return
+        if summit.get("has_sightline") is False or summit.get("status") not in ("potentially_visible", "uncertain"):
+            raise StructuredError("峰顶被挡或通视未核实，无法预演该金山时段。")
+        window = next((w for w in local.get("windows", ()) if w.get("site_id") == local["site"]
+                       and w.get("date") == day and w.get("period") == kind and w.get("peak_id") == peak), None)
+        item = window or (item if item.get("peak_id") == peak else {})
+    if kind == "weather":
+        rows = selected_weather(item, model, day)["hourly"]
+        if when.minute or not any(instant(row["time"]) == when and any(v is not None for k, v in row.items()
+                                  if k != "time") for row in rows):
+            raise StructuredError("客户端所选模式在该时刻缺测，请换一张卡片。")
+        return
+    if kind in ("sunrise", "sunset"):
+        start = end = item.get("ridge_at") or item.get("at")
+        if item.get("ridge_status") == "blocked":
+            raise StructuredError("该时刻太阳被山脊遮挡，无法确认日出日落窗口。")
+    elif kind in ("blue_am", "blue_pm"):
+        solar = brief.get("sunrise" if kind == "blue_am" else "sunset") or {}
+        start, end = solar.get("blue_start"), solar.get("blue_end")
+    else:
+        start, end = item.get("start"), item.get("end")
+    if not start or not end or not instant(start) <= when <= instant(end):
+        raise StructuredError("卡片时刻与客户端的观景窗口不符，请刷新预报后重试。")
+
+
+def demonstrate(packet, index, client, mode, model):
+    """Display one card by ID using only local, allow-listed read and view operations."""
+    cards = packet.get("cards")
+    if (packet.get("ok") is not True or packet.get("engine") not in ("skills", "agentscope")
+            or not isinstance(cards, list) or type(index) is not int or not 1 <= index <= len(cards) <= 12):
+        raise StructuredError("没有对应编号的卡片，请按本次返回顺序从 1 开始选择。")
+    card = cards[index - 1]
+    sid, day, kind, peak = card["id"], card["day"], card["kind"], card.get("peakId")
+    if (not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", sid) or kind not in KINDS or model not in MODELS
+            or mode not in ("calendar", "scene") or packet.get("model") != model
+            or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day)):
+        raise StructuredError("卡片的机位、日期、项目或天气模式不符合要求。")
+    if kind in ("peak", "morning", "evening"):
+        if not isinstance(peak, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", peak):
+            raise StructuredError("此卡片缺少已登记的目标雪山。")
+    elif peak is not None:
+        raise StructuredError("该项目不接受额外雪山参数。")
+    first = date.fromisoformat(day)
+    now = datetime.now(BEIJING)
+    issued = instant(packet["generated"])
+    if issued > now + timedelta(minutes=5) or first > now.date() + timedelta(days=5):
+        raise StructuredError("卡片超出当前预报范围。")
+    when = None
+    if kind == "peak":
+        if mode == "scene" or "when" in card or first < now.date():
+            raise StructuredError("雪山方位卡没有拍摄时刻，请选有效日期的机位日历。")
+    else:
+        stamp = card.get("when")
+        if not isinstance(stamp, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}\+08:00", stamp):
+            raise StructuredError("该卡片没有可核对的北京时间，无法展示。")
+        when = instant(stamp)
+        overnight = kind in ("moon", "galaxy", "meteor", "comet") and when.hour < 12
+        if (when.date() < now.date() or when.date() != first and not (
+                overnight and when.date() == first + timedelta(days=1))):
+            raise StructuredError("卡片日期与观景时刻不符。")
+    path = find_cli(client)
+    if not path:
+        raise StructuredError("请在 Windows 电脑上打开客户端，并指定正确目录。")
+
+    def call(action, **fields):
+        result = control(path, {"action": action, **fields})
+        if result.get("ok") is not True:
+            raise StructuredError("客户端未完成展示，请检查当前页面、程序版本和预报资料。")
+        return result
+
+    caps = call("capabilities")
+    actions = caps["actions"]
+    needed = {"status", "open.outlook", "outlook.get"}
+    needed.update({"outlook.show"} if mode == "calendar" else {"open.scene","scene.set","scene.get"})
+    if caps.get("protocol") != 1 or not needed.issubset(actions):
+        raise StructuredError("客户端不支持所选展示方式，请检查更新。")
+    status = call("status")
+    if status.get("version") != caps.get("version") or instant(status["outlook_generated"]) != issued:
+        raise StructuredError("客户端与在线预报版本不一致，请先同步数据再试。")
+    if status.get("page") != "outlook" and call("open.outlook").get("ready") is not True:
+        raise StructuredError("客户端机位日历还未就绪。")
+    local = call("outlook.get", site=sid, date=day)
+    if (local.get("page") != "outlook" or local["site"] != sid or local["name"] != card["name"]
+            or local["date"] != day or instant(local["issued"]) != issued or local.get("local_forecast")
+            or instant(local.get("region_source_fetched") or local["fetched"]) != instant(packet["fetched"])):
+        raise StructuredError("客户端机位或预报批次与卡片不一致，未展示。")
+    expiry = instant(local["region_valid_until"])
+    if expiry < now or first > expiry.date() or (when and when > expiry):
+        raise StructuredError("观景时刻已超出天气预报有效期。")
+    _check_event(card, local, when, model)
+    target = dict(site=sid, model=model)
+    if peak:
+        target["peak"] = peak
+    if mode == "calendar":
+        target.update(date=day, kind=kind, issued=local["issued"])
+        current = call("outlook.show", **target)
+        verified = current.get("page") == "outlook" and current.get("shown") is True
+    else:
+        if call("open.scene").get("ready") is not True:
+            raise StructuredError("3D 现场还未就绪。")
+        target["when"] = when.strftime("%Y-%m-%dT%H:%M")
+        call("scene.set", **target)
+        current = call("scene.get")
+        verified = current.get("page") == "scene" and current.get("playing") is False
+        if current.get("forecast_issued"):
+            verified = verified and instant(current["forecast_issued"]) == issued
+    if not verified or not all(current.get(k) == v for k, v in target.items()):
+        raise StructuredError("客户端返回的画面与所选卡片不一致，未确认展示。")
+    return {"shown": True, "index": index, "mode": mode, "kind": kind, "day": day, **target}
+
+
 def run(args):
+    index, mode = getattr(args, "show_result", None), getattr(args, "show_mode", None)
+    if index is None and mode is None:
+        return _query(args)
+    if (not getattr(args, "agent", False) or not getattr(args, "client", None) or getattr(args, "no_show", False)
+            or type(index) is not int or not 1 <= index <= 12 or mode not in (None, "calendar", "scene")
+            or any(getattr(args, key, False) for key in ("local_only","web","link_only","refresh","check_updates","install_guide"))):
+        return {"ok": False, "shown": False, "error": "请同时使用 --agent、--client 和 --show-result 1 至 12，勿加 --no-show。"}
+    reply = _query(args)
+    if not reply.get("ok") or reply.get("source") != "assistant":
+        return {**reply, "shown": False}
+    try:
+        display = demonstrate(reply["result"], index, args.client, mode or "calendar", getattr(args,"model",None) or "icon")
+    except StructuredError as exc:
+        return {**reply, "ok": False, "shown": False, "error": str(exc)}
+    except INVALID + (subprocess.TimeoutExpired,):
+        return {**reply, "ok": False, "shown": False, "error": "未能核实卡片或客户端状态，无法确认展示。"}
+    return {**reply, "shown": True, "display": display}
+
+
+def _query(args):
+    if any(getattr(args, field, None) is not None for field in ("site", "date", "days", "kind", "list_sites")):
+        try:
+            return structured(args)
+        except StructuredError as exc:
+            return {"ok": False, "error": str(exc)}
+        except INVALID + (subprocess.TimeoutExpired,):
+            return {"ok": False, "error": "无法完成查询，请核对公开机位、日期和资料来源。"}
     if getattr(args, "install_guide", False):
         return {"ok": True, "source": "guide", "install": install_guide()}
     check = getattr(args, "check_updates", False)
@@ -886,11 +1285,29 @@ def run(args):
         return {**response, "ok": False, "error": "官网预报暂不可用或未通过校验，请稍后再试。"}
 
 
+class JsonParser(argparse.ArgumentParser):
+    def error(self, message):
+        text = "参数用法有误，请用 --help 查看选项。"
+        if message.startswith("argument --"):
+            text = message.split(":", 1)[0].removeprefix("argument ") + " " + text
+        sys.stdout.buffer.write((json.dumps({"ok": False, "error": text}, ensure_ascii=False) + "\n").encode())
+        self.exit(2)
+
+
 def main():
-    parser = argparse.ArgumentParser(description="查询愿登雪山·川西的公开摄影预报。")
+    parser = JsonParser(description="查询愿登雪山·川西的公开摄影预报。")
     parser.add_argument("query", nargs="?", help="中文问题，省略时读取 UTF-8 标准输入")
-    parser.add_argument("--model", choices=MODELS)
+    parser.add_argument("--model", type=str.lower, choices=MODELS)
+    parser.add_argument("--list-sites", nargs="?", const="", metavar="筛选词", help="列出公开机位、位置与可查日期")
+    parser.add_argument("--site", help="机位登记名称、简称或 ID")
+    parser.add_argument("--date", help="北京时间起始日期，YYYY-MM-DD、今天、明天或后天")
+    parser.add_argument("--days", type=int, help="从起始日期起连续 1 到 6 天")
+    parser.add_argument("--kind", help="天气、日落、银河等，多个项目用逗号分隔，all 查全部")
     parser.add_argument("--client", help="客户端文件夹或 ChuanxiControl.exe 路径")
+    parser.add_argument("--show-result", type=int, choices=range(1, 13), metavar="编号",
+                        help="与 --agent 和 --client 同用，展示本次回答中指定编号的卡片（从 1 开始）")
+    parser.add_argument("--show-mode", choices=("calendar", "scene"),
+                        help="指定展示位置，calendar 为机位日历（默认），scene 为 3D 现场")
     parser.add_argument("--no-show", action="store_true", help="不切换页面，不打开侧栏")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--install-guide", action="store_true", help="只显示客户端安装说明和官网链接")

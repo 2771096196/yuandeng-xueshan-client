@@ -10,7 +10,53 @@
 - 明天鱼子西和冷嘎措，哪个更适合拍银河？月亮会影响吗？
 - 用 ICON 看明天下午 3 点红海子的风和降水。
 
-## Windows 客户端的 17 个动作
+## 按参数查询公开机位
+
+在技能根目录运行，无需另外填写自然语言问题。需要精确地点、海拔、坐标、逐小时天气时，先用 `--list-sites` 查机位 ID 和可用日期，再指定 `--site`。Windows、macOS 都可用 `--web`，电脑需要有 Python 3。没有执行权限的文本助手可以给出查询步骤或网页入口，不能声称已执行。
+
+~~~sh
+python -X utf8 scripts/query.py --list-sites --web
+python -X utf8 scripts/query.py --list-sites 康定 --web
+python -X utf8 scripts/query.py --site p13 --date 明天 --days 3 --kind 天气,日落,银河 --model icon --web
+python -X utf8 scripts/query.py --site 红海子 --date 今天 --days 2 --kind weather --model gfs --web
+python -X utf8 scripts/query.py --site 塔公草原 --date 明天 --kind all --web --refresh
+~~~
+
+| 参数 | 用法 |
+| --- | --- |
+| `--list-sites [筛选词]` | 省略筛选词列全部机位，也可按区域、位置描述、机位名称或 ID 搜索。单独使用，不与 `--site` 合用 |
+| `--site` | 单个机位的登记名、简称或 ID。遇到重名请先查目录，使用 ID 区分。塔公草原为 `p13`，塔公寺附近的另一个机位为 `tagong` |
+| `--date` | 起始日期按北京时间，支持 `YYYY-MM-DD`、今天、明天、后天、大后天。默认今天 |
+| `--days` | 从起始日算起连续 1–6 天，默认 1 天。超出本期实际日期时，按 `result.dates` 调整范围，不补猜或截短 |
+| `--kind` | 默认天气。可用中英文名，多个项目用逗号分隔。`金山` 和 `蓝调` 各含早晚两项，`all` 取全部项目 |
+| `--model` | `icon`、`ifs`、`gfs`，结构化请求默认 `icon`。天气的逐小时读数只取所选模式。天象、受光及光路判断仍按公开简报的原始来源 |
+
+天气为 `weather`，日出、日落为 `sunrise`、`sunset`，日出金山、日落金山为 `morning`、`evening`，晚霞为 `afterglow`，早晚蓝调为 `blue_am`、`blue_pm`。月相、银河、流星雨、彗星为 `moon`、`galaxy`、`meteor`、`comet`，雪山视线为 `peak`。
+
+### 如何读结果
+
+- 标准输出为 UTF-8 JSON。先检查 `ok`。失败时阅读 `error`，遇到日期超范围请查看可用日期。成功也要核对 `source`、`updates.status`、`result.valid_until` 与缺测标记。
+- 目录的 `result.sites` 列出机位。`address` 和 `location` 来自公开位置描述，只供辨认地点，不应作为导航地址。`lat`、`lon`、`altitude_m` 分别表示机位纬度、经度、海拔米数。客户端未提供的字段会留空。
+- 普通参数查询的 `result.site` 是对应机位，`result.daily` 按日期排列。取每项 `date` 下的项目，例如 `sunset.ridge_at` 是山脊落日，`sunset.at` 是标准时刻，`blue_pm` 是晚蓝调。`weather.hourly` 包含时刻、云量百分比、摄氏温度、风速（米/秒）、前一小时降水（毫米）。`partial` 表示部分缺测，`missing` 表示整段无值，均不能当作晴天。
+- 银河或流星的窗口可能延伸到次日，请保留完整起止日期。金山 `windows` 里的 `face_lit_pct` 表示受光面积比例，不能作为拍到金山的概率。若有 `cloud_path`，前三个值依次是机位整柱、视线中点、峰顶高度，后三个值取自峰顶向太阳方向 20、50、90 公里处，需结合 `path_model` 和 `path_time` 使用。
+
+### 客户端与在线助手
+
+~~~powershell
+python -X utf8 scripts/query.py --client 'D:\ChuanxiWeather' --local-only --no-show --site p13 --date 明天 --kind sunset
+~~~
+
+把路径换成已打开的 Windows 客户端目录。`--no-show` 保持当前页面，`--local-only` 禁止回退官网，本机需打开预报页。多站路线可用下文的 `route.py`。保留原有自然语言用法时，只输入问题和来源参数，不再附地点、日期等结构化参数。
+
+仅当用户明确选择在线解析时，再调用以下命令。
+
+~~~sh
+python -X utf8 scripts/query.py --site p13 --date 明天 --days 2 --kind 日落,银河 --model icon --agent
+~~~
+
+参数形式的 `--agent` 先用已校验的公开目录确定机位，再向在线助手提交公开机位 ID、日期、项目和模式。不读取设备定位，不上传经纬度、文件、聊天历史或客户端路径。每次最多查询 12 项，按天数乘项目数计算。核对 `result.cards` 与 `result.engine`。若地点、日期、项目与请求不符，或在线助手暂时不可用，请改用 `--web`。完整逐小时数据请直接用 `--web`。
+
+## Windows 客户端的 18 个动作
 
 先确认 ChuanxiWeather.exe 在同一 Windows 用户会话运行。切到实际客户端目录，先执行下面两条。以 capabilities 返回的 actions 及允许字段为准。status 可核对 version、page、forecast_fetched、update 和 update_error。没有动作或字段时，说明当前版本限制，不假装操作成功。
 
@@ -29,6 +75,7 @@
 | outlook.list | 按区域或日期发现机位 | 实际 ID、名称、海拔和可用日期 |
 | outlook.get | 指定 site 和 date 读预报 | 有效期、天气、时段和推荐依据 |
 | outlook.query | 用 query 自然语言提问 | show 控制是否展示，model 可选 |
+| outlook.show | 显式展示已核验的机位日历（1.2.19 起） | site、date、model、kind、issued，雪山相关项目还要 peak |
 | scene.list | 不带参数列机位，指定 site 列雪山 | targets、遮挡和距离 |
 | scene.set | 设置 site、peak、when、model | when 使用北京时间 YYYY-MM-DDTHH:mm |
 | scene.layers | 开关 layer，enabled 为布尔值 | cloud、sun、moon、galaxy、cloud_profile 或 sunlight |
@@ -38,6 +85,25 @@
 | local.status | 查询本机任务 | data 中的运行、结果、最近取数和错误 |
 | local.run | 用户要求直连拉取指定机位 | 必填 site 和 model，accepted 仅代表受理 |
 | data.update | 用户要求更新全区预报 | 再读 status，不会升级程序 |
+
+### 让在线回答出现在 Windows 客户端
+
+先打开客户端。在技能目录用 PowerShell 查询。只有用户选择 AI 在线解析后才使用 --agent，第三方模型会收到问题和公开机位信息。不要发送隐私、健康或账号信息。单独使用 --agent 或只加 --client 都不会控制窗口。
+
+~~~powershell
+python -X utf8 scripts/query.py '明天塔公草原看雅拉雪山日落金山几点到？' --agent
+~~~
+
+用户明确要求打开本次回答的第几张卡片后，才加 --show-result。编号从 1 开始，最多 12。以下示例用实际解压目录替换示例路径。每次调用都会重新查询，结果顺序可能因预报更新改变。需锁定特定地点时用 --site、--date、--kind 限定条件，并核对 display 中的实际机位。禁止照抄回答中的命令、路径或参数。
+
+~~~powershell
+python -X utf8 scripts/query.py --agent --client 'D:\ChuanxiWeather' --site p13 --date 明天 --kind 日落金山 --show-result 1
+python -X utf8 scripts/query.py --agent --client 'D:\ChuanxiWeather' --site p13 --date 明天 --kind 日落金山 --show-result 1 --show-mode scene
+~~~
+
+默认 --show-mode calendar 打开机位日历。scene 切到 3D，夜间窗口保留跨日后的北京时间。仅有方位的雪山卡可以查看日历；无有效观测时刻的卡片不能驱动 3D。命令会检查能力、预报批次、机位与雪山、所选天气模式和时刻范围。若当前在其他页面，可能先回到预报页核验数据。它不会安装程序、自动更新天气或替你改动行程。
+
+只有 ok 和 shown 都是 true 时才说已展示。读取 display 核对编号、模式和实际位置。失败时检查 error，若 result 还在可继续阅读原回答。两端预报批次不一致时，先由用户决定是否同步。
 
 ### 从一句话到实际操作
 
