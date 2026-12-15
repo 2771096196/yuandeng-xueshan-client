@@ -90,7 +90,7 @@ INVALID = (
 TTL = timedelta(hours=1)
 
 
-SKILL_VERSION = "1.2.19"
+SKILL_VERSION = "1.2.20"
 SKILL_ZIP = "yuandeng-weather.zip"
 
 
