@@ -90,7 +90,7 @@ INVALID = (
 TTL = timedelta(hours=1)
 
 
-SKILL_VERSION = "1.2.17"
+SKILL_VERSION = "1.2.18"
 SKILL_ZIP = "yuandeng-weather.zip"
 
 
@@ -697,6 +697,11 @@ def summarize(edition, text, model, now):
         return {**info, "error": "请核对设备时钟和预报生成时间。"}
     if info.get("region_refresh_due_at") and instant(info["region_refresh_due_at"]) <= now:
         info["warning"] = "已过预计更新时间，当前仍为上次预报。"
+    if "明后天" in text:
+        parts = [summarize(edition, text.replace("明后天", d), model, now) for d in ("明天", "后天")]
+        if any("error" in part for part in parts):
+            return {**info, "error": "明后两天的预报不完整，请核对日期和地点。", "daily": parts}
+        return {**info, "daily": parts}
     try:
         day = ask_day(text, now.date())
     except ValueError:
@@ -706,7 +711,13 @@ def summarize(edition, text, model, now):
     info["date"] = str(day)
     sites = [s for r in edition["regions"] for s in r["sites"]]
     text = text.replace("斯丁错", "斯丁措").replace("冷嘎错", "冷嘎措")
-    chosen = [s for s in sites if s["name"] in text]
+    aliases_by_name = {"四姑娘山猫鼻梁":"猫鼻梁", "塔公草原":"塔公", "折多山口":"折多山"}
+    if "康定机场" not in text:
+        aliases_by_name["康定 · 情歌广场"] = "康定"
+    chosen = [s for s in sites if s["name"] in text or
+              (s["name"] in aliases_by_name and aliases_by_name[s["name"]] in text)]
+    if "云海" in text:
+        info["cloud_note"] = "总云量不能确定是否有云海。按相同时刻比较机位海拔、分层云和沿途遮挡，云高缺测时请现场核实。"
     chosen = [
         s for s in chosen if not any(s["name"] != t["name"] and s["name"] in t["name"] for t in chosen)
     ]
@@ -750,6 +761,8 @@ def summarize(edition, text, model, now):
             "site": site["name"],
             "day_weather": compact(weather, ("summary", "cloud_pct", "rain_mm")),
         }
+        if isinstance(site.get("z"), (int, float)):
+            result["altitude_m"] = site["z"]
         if model:
             result["hourly_range"] = model_summary(weather, model, text)
         for key in ("sunrise", "sunset"):
@@ -783,7 +796,7 @@ def summarize(edition, text, model, now):
 
 def ask_agent(text, model):
     """Opt-in online planning. Do not upload local files or workstation details."""
-    if re.search(r"高反|高原反应|头痛|头晕|气短|胸闷|不舒服|血氧|病史|医院|用药|冻伤|体温|防晒|自查|身份证|住址|电话|微信|护照", text):
+    if re.search(r"高反|高原反应|高原病|头痛|头晕|气短|胸闷|不舒服|血氧|病史|病历|发烧|吸氧|氧气瓶|恶心|心脏病|呼吸困难|走不稳|意识混乱|说话含糊|嗜睡|昏迷|急救|就医|医院|用药|吃药|失温|冻伤|体温|防晒|防嗮|防风衣|防冻|自查|身份证|住址|电话|微信|护照|(?:\d[ -]?){11,}", text):
         return {"ok": False, "source": "local", "error": "行前自查和健康信息请在本机查看，不会发给在线助手。",
                 "reference": "references/highland.md"}
     request = Request(BASE + "agent/ask", data=json.dumps(
