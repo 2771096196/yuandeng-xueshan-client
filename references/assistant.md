@@ -10,6 +10,79 @@
 - 明天鱼子西和冷嘎措，哪个更适合拍银河？月亮会影响吗？
 - 用 ICON 看明天下午 3 点红海子的风和降水。
 
+## Windows 客户端的 17 个动作
+
+先确认 ChuanxiWeather.exe 在同一 Windows 用户会话运行。切到实际客户端目录，先执行下面两条。以 capabilities 返回的 actions 及允许字段为准。status 可核对 version、page、forecast_fetched、update 和 update_error。没有动作或字段时，说明当前版本限制，不假装操作成功。
+
+~~~powershell
+.\ChuanxiControl.exe capabilities
+.\ChuanxiControl.exe status
+~~~
+
+| 动作 | 何时调用 | 核对内容 |
+| --- | --- | --- |
+| capabilities | 发现能力 | 协议、版本、动作和参数 |
+| status | 读取当前状态 | 当前页、预报取数和更新进度 |
+| open.outlook | 展示机位日历 | page 为 outlook，ready 为 true |
+| open.scene | 进入 3D | page 为 scene，ready 为 true |
+| open.tasks | 打开本机任务 | page 为 tasks，ready 为 true |
+| outlook.list | 按区域或日期发现机位 | 实际 ID、名称、海拔和可用日期 |
+| outlook.get | 指定 site 和 date 读预报 | 有效期、天气、时段和推荐依据 |
+| outlook.query | 用 query 自然语言提问 | show 控制是否展示，model 可选 |
+| scene.list | 不带参数列机位，指定 site 列雪山 | targets、遮挡和距离 |
+| scene.set | 设置 site、peak、when、model | when 使用北京时间 YYYY-MM-DDTHH:mm |
+| scene.layers | 开关 layer，enabled 为布尔值 | cloud、sun、moon、galaxy、cloud_profile 或 sunlight |
+| scene.camera | 变更镜头或模拟飞行 | lens、flying、perspective 或 altitude_m |
+| scene.playback | 播放或暂停 | playing 为布尔值，rate 取 60、600 或 3600 |
+| scene.get | 回读实际场景 | 机位、时间、海拔、图层、受光、云和视线 |
+| local.status | 查询本机任务 | data 中的运行、结果、最近取数和错误 |
+| local.run | 用户要求直连拉取指定机位 | 必填 site 和 model，accepted 仅代表受理 |
+| data.update | 用户要求更新全区预报 | 再读 status，不会升级程序 |
+
+### 从一句话到实际操作
+
+用户说“在塔公看雅拉，试试傍晚的光，再飞到 6000 米看看云”。先查预报日期，再用 scene.list 确认 p13 和 yala 对应目标。以下为 PowerShell 示例，逐条核对返回值。演示时间换成用户指定且在有效期内的时刻。不要把自由输入插进命令字符串。
+
+~~~powershell
+$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+.\ChuanxiControl.exe open.outlook
+'{"action":"outlook.query","query":"塔公草原明天几点日落","model":"icon","show":true}' | .\ChuanxiControl.exe
+.\ChuanxiControl.exe open.scene
+.\ChuanxiControl.exe scene.list
+'{"action":"scene.list","site":"p13"}' | .\ChuanxiControl.exe
+'{"action":"scene.set","site":"p13","peak":"yala","when":"2026-12-16T18:00","model":"icon"}' | .\ChuanxiControl.exe
+'{"action":"scene.layers","layer":"sunlight","enabled":true}' | .\ChuanxiControl.exe
+.\ChuanxiControl.exe scene.get
+'{"action":"scene.layers","layer":"cloud_profile","enabled":true}' | .\ChuanxiControl.exe
+'{"action":"scene.camera","altitude_m":6000}' | .\ChuanxiControl.exe
+.\ChuanxiControl.exe scene.get
+'{"action":"scene.camera","flying":false}' | .\ChuanxiControl.exe
+~~~
+
+日照对比时留在机位，分别设晨光与夕照时间，再核对 face_lit_percent。它是可见峰面受光比例，未计云雾。选过目标后再选 standard 或 tele。云层视角使用第一人称，altitude_m 是 0 到 14000 的整数，单独发送。高度受地形限制，用 scene.get 的实际高度回复。图层缺测、处于飞行视角或受光值为空时标明待核，不将空值当作 0，也不承诺现场能见度。
+
+更新机位时，先查本机状态，再按用户选择执行。以下两类更新可独立调用。
+
+~~~powershell
+.\ChuanxiControl.exe local.status
+'{"action":"local.run","site":"p13","model":"icon"}' | .\ChuanxiControl.exe
+.\ChuanxiControl.exe local.status
+.\ChuanxiControl.exe data.update
+.\ChuanxiControl.exe status
+~~~
+
+确认最新结果对应所选机位和模式。checking 表示正在检查，ready_to_apply 表示待应用，error 时说明失败原因。idle 仍要核实取数时间。超时、busy 时先查状态，避免重复提交。仅检查软件版本时使用 query.py --check-updates。
+
+### 可选的 AI 在线解析
+
+用户明确选择 AI 在线解析后，可在技能目录运行以下命令。第三方模型会收到问题和公开机位。不要提交个人住址、联系方式、健康情况、私人定位、账号或密钥。只有公开的观景需求才适用。未选择时用普通查询，不自动切换。
+
+~~~sh
+python -X utf8 scripts/query.py '明后两天比较塔公草原和鱼子西的日落、银河观景时段' --agent
+~~~
+
+核对每个地点、日期、时区与数据有效期。模型解析成功只代表识别了问题，应以实际查询结果回答。若缺少数据，直说缺少哪天、哪个地点的预报。
+
 ## 能运行程序时
 
 Windows 1.2.11 起，先由用户打开客户端。助手在同一用户会话下向 `ChuanxiControl.exe` 的标准输入写入一个 UTF-8 JSON 对象，结束输入并读取输出。

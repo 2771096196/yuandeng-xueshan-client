@@ -1,6 +1,6 @@
 # 愿登雪山·川西
 
-**[macOS 通用版](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.15/ChuanxiWeather-macOS-Universal.dmg)　·　[免费查官网 · 不用安装](https://thoudreamer.com/weather/outlook)　·　[下载开源 Skill](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)　·　[Windows 客户端 · 百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)　·　[GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)**
+**[macOS 通用版 · 百度网盘](https://pan.baidu.com/s/16tOcyNS3D_CGz8rHnegHuA?pwd=1234)　·　[macOS · GitHub](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.16/ChuanxiWeather-macOS-Universal.dmg)　·　[免费查官网 · 不用安装](https://thoudreamer.com/weather/outlook)　·　[下载开源 Skill](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)　·　[Windows 客户端 · 百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)　·　[GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)**
 
 ## 给助手发一句话
 
@@ -22,7 +22,7 @@
 
 程序可在本地运行，完全永久免费。配套 Skill 已开源，后续会继续更新川西出行自查。完整程序的自有源码即将开放，欢迎一起提 PR。讨论预报与实拍、反馈建议，可加入 QQ 群 **1137815535**。
 
-网盘链接附带提取码。若需要手动填写，请在官网「数据与更新」中查看。请用对应渠道的校验值核对文件。[网盘版参考校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256)　·　[macOS 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.15/ChuanxiWeather-macOS-Universal.dmg.sha256)　·　[GitHub 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/SHA256SUMS.txt)
+网盘链接附带提取码。若需要手动填写，macOS 通用版提取码为 `1234`，Windows 与 Skill 提取码请在官网「数据与更新」中查看。请用对应渠道的校验值核对文件。[网盘版参考校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256)　·　[macOS 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.16/ChuanxiWeather-macOS-Universal.dmg.sha256)　·　[GitHub 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/SHA256SUMS.txt)
 
 第一次去川西，想知道站在哪儿、朝哪儿拍、要等到几点？在[全域窗口](https://thoudreamer.com/weather/#windows)选几个机位，对照多天的逐时云量。再打开机位日历，查看山脊遮挡、蓝调、金山、月亮和银河的候选时段。山地预报有误差，请结合现场情况。
 
@@ -30,9 +30,9 @@
 
 **Mac（macOS 13+ · Apple Silicon / Intel 通用版）**
 
-1. 从百度网盘目录「愿登雪山 川西」或 [GitHub Mac 发行页](https://github.com/2771096196/yuandeng-xueshan-client/releases/tag/v1.2.15) 的 Assets 下载 **ChuanxiWeather-macOS-Universal.dmg**（内含离线预报、3D 现场与分层云直连）。
+1. 从[百度网盘（提取码 1234）](https://pan.baidu.com/s/16tOcyNS3D_CGz8rHnegHuA?pwd=1234)或 [GitHub Mac 发行页 v1.2.16](https://github.com/2771096196/yuandeng-xueshan-client/releases/tag/v1.2.16) 的 Assets 下载 **ChuanxiWeather-macOS-Universal.dmg**（内含离线预报、3D 现场与分层云直连）。
 2. 双击打开 DMG，将「愿登雪山·川西」拖入 `Applications`（应用程序）。因未做苹果商业开发者签名，首次打开若提示拦截，请**右键（或按住 Control 单击）应用 → 选择「打开」**，或在 **系统设置 → 隐私与安全性** 点击 **「仍要打开」**（DMG 内附 `首次打开说明.txt`）。
-3. 仅查六日预报或手机/网页使用，可直接打开[网页版](https://thoudreamer.com/weather/outlook#site-view)。Mac 上运行查询脚本请加 `--web`。
+3. 仅查六日预报或手机/网页使用，可直接打开[在线版](https://thoudreamer.com/weather/outlook#site-view)。Mac 上运行查询脚本请加 `--web`。
 
 **Windows**
 
@@ -70,6 +70,22 @@ python -X utf8 scripts/route.py --web --day 鱼子西,斯丁措 --day 新都桥 
 要在桌面端侧栏看结果，打开客户端的拍摄预报页，给查询命令加上 `--client "客户端解压后的绝对目录"`，去掉 `--web`。只使用本机数据时加 `--local-only`。普通查询按需检查官网公开预报，`--check-updates` 查看版本与公告，`--refresh` 复核天气缓存。联网查询和排路线时，每 6 小时自动检查一次 GitHub 正式版。Skill 和 Windows 客户端分别显示更新状态。用 `--check-updates` 可立即复查。离线模式不联网，检查不会安装软件。
 
 路线结果按原顺序列出各站预报和重叠时段，车程、通行和住宿需另行核实。高原出行请参考[行前提醒](references/highland.md)。只传入公开机位和时段，不输入个人健康资料。
+
+## 让助手操作 Windows 客户端
+
+先打开 ChuanxiWeather.exe，再让能运行本机命令的豆包工作或 WorkBuddy 试一句。
+
+> 请先检查愿登雪山客户端能做什么，帮我比较明后两天塔公草原和鱼子西的云量。再打开塔公看雅拉的 3D 现场，对比晨光和夕照，告诉我峰顶有没有被挡。
+
+客户端提供 [17 个命令与完整调用示例](references/assistant.md)。助手会先用 capabilities 确认当前版本能做什么，再读取 status。也可以说“打开云层视角，模拟飞到海拔 6000 米，读出实际视点高度，再回机位”。机位直连更新和全区预报更新应分开查询进度。已受理、更新成功、仍在用旧数据是三种不同状态。
+
+**可选的 AI 在线解析** 支持在同一个问题中指定多个地点和日期。它会把问题与公开机位信息发送给第三方模型。只在你明确选择后使用。请勿输入私人行程、联系方式、精确定位、健康信息或凭据。
+
+~~~sh
+python -X utf8 scripts/query.py '比较塔公草原、鱼子西明天和后天的日落与银河窗口' --agent
+~~~
+
+只想免费查预报也可继续用在线版。Mac 1.2.16 不使用 Windows 控制程序。
 
 ## 联系作者
 

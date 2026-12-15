@@ -27,8 +27,9 @@ RELEASE = "https://github.com/2771096196/yuandeng-xueshan-client/releases/latest
 WINDOWS_ZIP = "ChuanxiWeather-Windows-x64.zip"
 MACOS_DMG = "ChuanxiWeather-macOS-Universal.dmg"
 # Desktop releases may be asynchronous. Keep a working DMG until the next is published.
-MACOS_RELEASE = "1.2.15"
+MACOS_RELEASE = "1.2.16"
 MACOS_DOWNLOAD = RELEASE.removesuffix("/latest") + "/download/v" + MACOS_RELEASE + "/" + MACOS_DMG
+MACOS_BAIDU_SHARE = "https://pan.baidu.com/s/16tOcyNS3D_CGz8rHnegHuA?pwd=1234"
 
 
 def install_guide():
@@ -44,6 +45,8 @@ def install_guide():
         "macos": mac_github,
         "macos_github": mac_github,
         "macos_sha256": mac_github + ".sha256",
+        "macos_baidu": BASE + "macos/" + MACOS_DMG,
+        "macos_baidu_share": MACOS_BAIDU_SHARE,
         "mac_web": web,
         "skill": BASE + "skills/yuandeng-weather.zip",
         "skill_current": BASE + "skills/current/yuandeng-weather.zip",
@@ -53,7 +56,7 @@ def install_guide():
         "web": BASE + "outlook",
         "wechat": "wxthou",
         "steps": [
-            "macOS 13+（Apple Silicon / Intel 通用版）用户可从百度网盘「愿登雪山 川西」或 GitHub Release Assets 下载 " + MACOS_DMG + "。",
+            "macOS 13+（Apple Silicon / Intel 通用版 v" + MACOS_RELEASE + "）用户可从百度网盘（提取码 1234：" + MACOS_BAIDU_SHARE + "）或 GitHub Release Assets 下载 " + MACOS_DMG + "。",
             "打开 DMG 将「愿登雪山·川西」拖入 Applications；首次打开若提示未验证开发者，请右键「打开」或在「系统设置 → 隐私与安全性」点击「仍要打开」。",
             "也可直接使用 Mac 网页版或命令行加 --web；支持 3D 预演、分层云直连与离线预报。",
         ] if mac else [
@@ -87,7 +90,7 @@ INVALID = (
 TTL = timedelta(hours=1)
 
 
-SKILL_VERSION = "1.2.16"
+SKILL_VERSION = "1.2.17"
 SKILL_ZIP = "yuandeng-weather.zip"
 
 
@@ -231,7 +234,7 @@ def add_software_updates(report, args):
             "windows_github": RELEASE + "/download/" + WINDOWS_ZIP,
             "offer": "免费在线查天气。想在电脑上预演光照，可以说“帮我下载 Windows 客户端”，也可选百度网盘。",
         }
-    if any(getattr(args, key, False) for key in ("local_only", "link_only", "feed", "install_guide")):
+    if any(getattr(args, key, False) for key in ("local_only", "link_only", "feed", "install_guide", "agent")):
         return
     if report.get("ok") or getattr(args, "check_updates", False):
         report["software"] = software_updates(args.client, force=getattr(args, "check_updates", False))
@@ -778,6 +781,32 @@ def summarize(edition, text, model, now):
     return info
 
 
+def ask_agent(text, model):
+    """Opt-in online planning. Do not upload local files or workstation details."""
+    if re.search(r"高反|高原反应|头痛|头晕|气短|胸闷|不舒服|血氧|病史|医院|用药|冻伤|体温|防晒|自查|身份证|住址|电话|微信|护照", text):
+        return {"ok": False, "source": "local", "error": "行前自查和健康信息请在本机查看，不会发给在线助手。",
+                "reference": "references/highland.md"}
+    request = Request(BASE + "agent/ask", data=json.dumps(
+        {"question": text, "model": model or "icon"}, ensure_ascii=False
+    ).encode(), headers={"Content-Type": "application/json", "Accept": "application/json"})
+    try:
+        with build_opener(NoRedirect).open(request, timeout=22) as r:
+            raw = r.read(65537)
+            if r.status != 200 or len(raw) > 65536:
+                raise ValueError("响应异常")
+        data = json.loads(raw)
+        if not isinstance(data, dict) or type(data.get("ok")) is not bool:
+            raise ValueError("响应异常")
+        if not data["ok"]:
+            return {"source": "assistant", "ok": False, "error": str(data.get("message") or "请补充地点或时间。")[:200]}
+        if (data.get("engine") not in ("skills", "agentscope") or not isinstance(data.get("cards"), list)
+                or not 1 <= len(data["cards"]) <= 12):
+            raise ValueError("响应异常")
+        return {"source": "assistant", "ok": True, "result": data, "url": BASE + "outlook"}
+    except INVALID:
+        return {"source": "assistant", "ok": False, "error": "在线助手暂不可用。可改用 --web 查询公开预报。"}
+
+
 def run(args):
     if getattr(args, "install_guide", False):
         return {"ok": True, "source": "guide", "install": install_guide()}
@@ -799,6 +828,8 @@ def run(args):
     text = question(
         args.query if args.query is not None else sys.stdin.buffer.read(1024).decode("utf-8-sig")
     )
+    if getattr(args, "agent", False):
+        return ask_agent(text, args.model)
     url = link(text)
     if args.link_only:
         return {"ok": True, "source": "link", "url": url}
@@ -850,6 +881,7 @@ def main():
     parser.add_argument("--no-show", action="store_true", help="不切换页面，不打开侧栏")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--install-guide", action="store_true", help="只显示客户端安装说明和官网链接")
+    mode.add_argument("--agent", action="store_true", help="显式使用在线 AI 规划，问题会发送至云端和模型服务，仅输入公开地点和拍摄需求")
     mode.add_argument("--web", action="store_true", help="仅读取官网公开预报")
     mode.add_argument("--link-only", action="store_true", help="离线生成侧栏链接")
     mode.add_argument("--local-only", action="store_true", help="只用本机客户端，不回退官网")
@@ -857,6 +889,8 @@ def main():
     update.add_argument("--check-updates", action="store_true", help="立即检查 GitHub 上的 Skill 和客户端版本、官网预报及公告，不下载程序或预报包")
     update.add_argument("--refresh", action="store_true", help="复核官网并按需更新公开预报缓存，可附查询问题")
     args = parser.parse_args()
+    if args.agent and (args.check_updates or args.refresh):
+        parser.error("--agent 不与更新命令合用。")
     if args.check_updates and args.query is not None:
         parser.error("只查版本时无需问题，查询天气请用 --refresh 加问题。")
     try:
