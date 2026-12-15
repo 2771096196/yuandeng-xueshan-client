@@ -27,9 +27,9 @@ RELEASE = "https://github.com/2771096196/yuandeng-xueshan-client/releases/latest
 WINDOWS_ZIP = "ChuanxiWeather-Windows-x64.zip"
 MACOS_DMG = "ChuanxiWeather-macOS-Universal.dmg"
 # Desktop releases may be asynchronous. Keep a working DMG until the next is published.
-MACOS_RELEASE = "1.2.16"
+MACOS_RELEASE = "1.2.22"
 MACOS_DOWNLOAD = RELEASE.removesuffix("/latest") + "/download/v" + MACOS_RELEASE + "/" + MACOS_DMG
-MACOS_BAIDU_SHARE = "https://pan.baidu.com/s/16tOcyNS3D_CGz8rHnegHuA?pwd=1234"
+MACOS_BAIDU_SHARE = "https://pan.baidu.com/s/1qDAOSajANz6KXblcCm12wQ?pwd=5z9a"
 
 
 def install_guide():
@@ -56,7 +56,7 @@ def install_guide():
         "web": BASE + "outlook",
         "wechat": "wxthou",
         "steps": [
-            "macOS 13+（Apple Silicon / Intel 通用版 v" + MACOS_RELEASE + "）用户可从百度网盘（提取码 1234：" + MACOS_BAIDU_SHARE + "）或 GitHub Release Assets 下载 " + MACOS_DMG + "。",
+            "macOS 13+（Apple Silicon / Intel 通用版 v" + MACOS_RELEASE + "）用户可从百度网盘（提取码 5z9a：" + MACOS_BAIDU_SHARE + "）或 GitHub Release Assets 下载 " + MACOS_DMG + "。",
             "打开 DMG 将「愿登雪山·川西」拖入 Applications；首次打开若提示未验证开发者，请右键「打开」或在「系统设置 → 隐私与安全性」点击「仍要打开」。",
             "也可直接使用 Mac 网页版或命令行加 --web；支持 3D 预演、分层云直连与离线预报。",
         ] if mac else [
