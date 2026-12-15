@@ -90,7 +90,7 @@ INVALID = (
 TTL = timedelta(hours=1)
 
 
-SKILL_VERSION = "1.2.20"
+SKILL_VERSION = "1.2.21"
 SKILL_ZIP = "yuandeng-weather.zip"
 
 
@@ -1163,8 +1163,10 @@ def demonstrate(packet, index, client, mode, model):
     if status.get("page") != "outlook" and call("open.outlook").get("ready") is not True:
         raise StructuredError("客户端机位日历还未就绪。")
     local = call("outlook.get", site=sid, date=day)
+    # A single direct forecast adds days to the whole calendar. Its presence
+    # does not replace the regional edition's issue, expiry or event windows.
     if (local.get("page") != "outlook" or local["site"] != sid or local["name"] != card["name"]
-            or local["date"] != day or instant(local["issued"]) != issued or local.get("local_forecast")
+            or local["date"] != day or instant(local["issued"]) != issued
             or instant(local.get("region_source_fetched") or local["fetched"]) != instant(packet["fetched"])):
         raise StructuredError("客户端机位或预报批次与卡片不一致，未展示。")
     expiry = instant(local["region_valid_until"])
