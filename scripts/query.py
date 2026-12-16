@@ -15,6 +15,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import unicodedata
 from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -816,7 +817,8 @@ def ask_agent(text, model, *, site=None):
         if not data["ok"]:
             return {"source": "assistant", "ok": False, "error": str(data.get("message") or "请补充地点或时间。")[:200]}
         if (data.get("engine") not in ("skills", "agentscope") or not isinstance(data.get("cards"), list)
-                or not 1 <= len(data["cards"]) <= 12):
+                or len(data["cards"]) > 12 or (not data["cards"] and not
+                    (data["engine"] == "skills" and isinstance(data.get("message"),str) and data["message"].strip()))):
             raise ValueError("响应异常")
         return {"source": "assistant", "ok": True, "result": data, "url": BASE + "outlook"}
     except INVALID:
@@ -1194,7 +1196,83 @@ def demonstrate(packet, index, client, mode, model):
     return {"shown": True, "index": index, "mode": mode, "kind": kind, "day": day, **target}
 
 
+FIELD_GUIDE = Path(__file__).resolve().parents[1] / "references" / "field-guide.md"
+
+# Phrases map to words in question titles. The guide remains the only source
+# of answers, links and validity dates. No query is used as a filename.
+WIKI_TOPICS = {
+    "双桥沟": "四姑娘山 四姑娘 双桥沟 红杉林 p23 老人 长辈 父母 爸妈 带娃 观光车 末班 关门 入园 闭园",
+    "锅庄坪": "四姑娘山 锅庄坪 海子沟 p25 扎营 露营 帐篷 过夜 夜爬 穿越 防火期",
+    "九寨沟": "九寨 镜海 五花海 无人机 禁飞 航拍 候补 门票",
+    "猫鼻梁": "猫鼻梁 p22 幺妹峰 幺妹 四姑娘山 航拍 复刻 同款 地面视角 受光 遮挡 山脊 蓝调 日落 背光",
+    "牛背山": "牛背山 p18 云海 白茫茫 云顶 云层 多云",
+    "鱼子西和塔公": "鱼子西 鱼子溪 yuzixi 塔公 p13 银河 星空 观星 月光 转场 金山 连拍 赶场",
+    "汉服": "甲根坝 换衣 更衣 换装 汉服 走几分钟 溪桥 白裙",
+    "双人cos": "双桥沟 cos 约拍 商拍 商业 许可 收费拍 披风 妆造 化妆 试拍 合影 合照 自拍 脚架 道具 收队",
+    "草甸": "甲根坝 草甸 倒影 花期 花田 取景点",
+    "新都桥": "新都桥 自驾 赶路 迟到 多站 转场 一天跑",
+    "第一班车": "首班 头班 第一班 接驳 住宿 住哪 民宿 住到 行李 排队",
+}
+
+
+def _wiki_key(text):
+    return re.sub(r"[^a-z0-9\u3400-\u9fff]", "", unicodedata.normalize("NFKC", text).casefold())
+
+
+def field_guide(keyword):
+    """Search only question sections in the bundled Markdown, in document order on ties."""
+    report = {"source": "wiki", "offline": True, "ok": False}
+    if len(keyword) > 180 or (keyword.strip() and not _wiki_key(keyword)):
+        return {**report, "error": "请用 180 字以内的地点或关键词查询。"}
+    try:
+        content = FIELD_GUIDE.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeError):
+        return {**report, "error": "无法读取本地攻略，请检查技能包里的 references/field-guide.md。"}
+    key = _wiki_key(keyword)
+    headings = list(re.finditer(r"^(##|###) (.+)$", content, re.M))
+    section, matches, count = "", [], 0
+    for i, heading in enumerate(headings):
+        title = heading[2].strip()
+        if heading[1] == "##":
+            section = title
+            continue
+        if not title.endswith(("？", "?")):
+            continue
+        count += 1
+        row = {"section": section, "question": title}
+        if not key:
+            matches.append((0, row))
+            continue
+        end = headings[i+1].start() if i+1 < len(headings) else len(content)
+        body = content[heading.end():end].strip()
+        name = _wiki_key(title)
+        plain = _wiki_key(re.sub(r"\]\([^)]+\)", "]", body))
+        score = 10 if key in name else 6 if key in plain else 3 if key in _wiki_key(section) else 0
+        for anchor, phrases in WIKI_TOPICS.items():
+            if anchor in name:
+                # Count overlapping aliases (四姑娘山 / 四姑娘) only once.
+                remaining = key
+                for word in sorted(phrases.split(), key=len, reverse=True):
+                    if word in remaining:
+                        score += len(word)
+                        remaining = remaining.replace(word, " ")
+        if score:
+            matches.append((score, {**row, "body": body}))
+    if not count:
+        return {**report, "error": "本地攻略缺少问题目录，请检查技能包是否完整。"}
+    items = [row for _, row in sorted(matches, key=lambda item: -item[0])]
+    result = {"mode": "search" if key else "index", "count": len(items), "items": items,
+              "note": "本地攻略不含实时天气、票务和路况。出发前请复核当日公告，过期安排不可沿用。"}
+    if not items:
+        result["note"] = "本地攻略未找到匹配内容。用 --wiki 查看问题目录，或改用地点和关键词。"
+    return {**report, "ok": True, "result": result}
+
+
 def run(args):
+    if getattr(args, "wiki", None) is not None:
+        if any(k != "wiki" and v is not None and v is not False for k, v in vars(args).items()):
+            return {"ok": False, "error": "--wiki 仅用于离线查攻略，请单独使用。"}
+        return field_guide(args.wiki)
     index, mode = getattr(args, "show_result", None), getattr(args, "show_mode", None)
     if index is None and mode is None:
         return _query(args)
@@ -1300,6 +1378,8 @@ def main():
     parser = JsonParser(description="查询愿登雪山·川西的公开摄影预报。")
     parser.add_argument("query", nargs="?", help="中文问题，省略时读取 UTF-8 标准输入")
     parser.add_argument("--model", type=str.lower, choices=MODELS)
+    parser.add_argument("--wiki", nargs="?", const="", metavar="关键词",
+                        help="单独使用，离线查川西攻略，省略关键词列出问题目录")
     parser.add_argument("--list-sites", nargs="?", const="", metavar="筛选词", help="列出公开机位、位置与可查日期")
     parser.add_argument("--site", help="机位登记名称、简称或 ID")
     parser.add_argument("--date", help="北京时间起始日期，YYYY-MM-DD、今天、明天或后天")
@@ -1329,7 +1409,8 @@ def main():
         response = run(args)
     except ValueError:
         response = {"ok": False, "error": "请用 1 到 180 个字提问，仅保留公开地名、时间和拍摄需求。"}
-    add_software_updates(response, args)
+    if args.wiki is None:
+        add_software_updates(response, args)
     output = json.dumps(response, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     sys.stdout.buffer.write((output + "\n").encode("utf-8"))
     return 0 if response["ok"] else 1

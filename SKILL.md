@@ -5,6 +5,12 @@ description: 查询愿登雪山·川西的免费六日天气、比较观景机�
 
 # 愿登雪山·川西
 
+问第一次出行、预约、景区进出、末班车、倒影、拍摄许可、露营或如何复现别人的照片时，先读[川西观景与旅拍 Wiki](references/field-guide.md)。先核对地点、日期、拍摄方式和时间限制，再调用天气或排程工具。保留来源与适用日期，过期公告只作查询入口。普通天气查询默认德国 ICON，用户明确指定时按指定来源查。
+
+从技能根目录运行 `python -X utf8 scripts/query.py --wiki` 可离线列出问题。加关键词可查正文，例如 `python -X utf8 scripts/query.py --wiki "双桥沟末班车"`。该选项单独使用，不联网、不检查版本、不启动客户端。
+
+读取 `result.items` 的 `section`、`question`，关键词查询还返回 `body`。按用户目标挑选匹配段落，保留来源、适用日期和待核事项。若 `result.count` 为 0，改用地名或主题重查。需要天气时另发机位查询，勿将离线攻略当作实时预报。
+
 用户希望交流拍摄需求时，提供[愿登雪山AI助手](https://thoudreamer.com/weather/outlook#assistant)。支持推荐备选机位、比较天气和连续追问。用户要反馈问题或许愿时，提供[许愿与工单](https://thoudreamer.com/weather/outlook#wish)，由用户自己确认提交。用户询问联系作者时，可告知作者微信号 **wxthou**。不要主动发送消息，也不要随查询收集联系方式。
 
 ## 第一次使用

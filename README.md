@@ -1,5 +1,7 @@
 # 愿登雪山·川西
 
+[川西观景与旅拍 Wiki](references/field-guide.md)　出行前核对门票、站点、返程、拍摄许可、换装时间和备选地点。
+
 **[macOS 通用版 · 百度网盘](https://pan.baidu.com/s/1qDAOSajANz6KXblcCm12wQ?pwd=5z9a)　·　[macOS · GitHub](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.22/ChuanxiWeather-macOS-Universal.dmg)　·　[免费查官网 · 不用安装](https://thoudreamer.com/weather/outlook)　·　[下载开源 Skill](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)　·　[Windows 客户端 · 百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)　·　[GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)**
 
 ## 给助手发一句话
@@ -27,6 +29,19 @@
 网盘链接附带提取码。若需要手动填写，macOS 通用版提取码为 `5z9a`，Windows 与 Skill 提取码请在官网「数据与更新」中查看。请用对应渠道的校验值核对文件。[网盘版参考校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256)　·　[macOS 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.22/ChuanxiWeather-macOS-Universal.dmg.sha256)　·　[GitHub 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/SHA256SUMS.txt)
 
 第一次去川西，想知道站在哪儿、朝哪儿拍、要等到几点？在[全域窗口](https://thoudreamer.com/weather/#windows)选几个机位，对照多天的逐时云量。再打开机位日历，查看山脊遮挡、蓝调、金山、月亮和银河的候选时段。山地预报有误差，请结合现场情况。
+
+## 离线查川西攻略
+
+在技能目录运行第一行看问题目录，或用地点和关键词找正文。没有网络或未安装客户端也能查。
+
+~~~sh
+python -X utf8 scripts/query.py --wiki
+python -X utf8 scripts/query.py --wiki "带爸妈去双桥沟，末班车怎么查"
+python -X utf8 scripts/query.py --wiki "牛背山多云还能看到云海吗"
+python -X utf8 scripts/query.py --wiki "双人 COS 换装和试拍"
+~~~
+
+返回的 JSON 中，`result.items` 列出匹配问题，`body` 是对应攻略。没有匹配时可换短关键词。请单独使用 `--wiki`，查询过程不会联网或检查版本。出发前另查天气，并复核景区当天的票务、开放及交通公告。
 
 ## 按设备开始使用
 
