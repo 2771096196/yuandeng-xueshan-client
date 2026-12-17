@@ -1,5 +1,9 @@
 # 愿登雪山·川西
 
+[大小环线怎么选](references/western-loops.md) · [徒步和风光摄影](references/hiking-photo.md) · [Cos 旅拍通告单](references/field-production.md)
+
+可以直接问「成都往返七天，想去塔公拍一组雪山外景，给我一份有阴天备选的 Markdown 行程」。在支持执行 Python 的助手中，也可以离线运行 `python -X utf8 scripts/roadbook.py --route small --days 7 --style cos --out 川西旅拍.md`，生成后再按出发日查实际天气。离线查攻略用 `python -X utf8 scripts/query.py --wiki "长坪沟徒步"`。
+
 [川西观景与旅拍 Wiki](references/field-guide.md)　出行前核对门票、站点、返程、拍摄许可、换装时间和备选地点。
 
 **[macOS 通用版 · 百度网盘](https://pan.baidu.com/s/1qDAOSajANz6KXblcCm12wQ?pwd=5z9a)　·　[macOS · GitHub](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.22/ChuanxiWeather-macOS-Universal.dmg)　·　[免费查官网 · 不用安装](https://thoudreamer.com/weather/outlook)　·　[下载开源 Skill](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)　·　[Windows 客户端 · 百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)　·　[GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)**

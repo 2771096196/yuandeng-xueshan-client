@@ -40,8 +40,9 @@ INSTALL_FILE = re.compile(
     r"data/(?:version\.json|[0-9a-f]{64}\.zip)|"
     r"site/weather/[\w./-]+\.(?:html|css|js|mjs|json|txt|jpg|webp|png|svg)|"
     r"skills/yuandeng-weather/(?:SKILL\.md|README\.md|LICENSE|agents/openai\.yaml|"
-    r"scripts/(?:query|route|download_client)\.py|"
-    r"references/(?:assistant|highland|video|portrait|cosplay)\.md))"
+    r"scripts/(?:query|route|download_client|roadbook)\.py|"
+    r"references/(?:assistant|highland|video|portrait|cosplay|field-guide|"
+    r"western-loops|hiking-photo|field-production)\.md))"
 )
 
 

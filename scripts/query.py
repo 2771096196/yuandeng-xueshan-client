@@ -818,7 +818,7 @@ def ask_agent(text, model, *, site=None):
             return {"source": "assistant", "ok": False, "error": str(data.get("message") or "请补充地点或时间。")[:200]}
         if (data.get("engine") not in ("skills", "agentscope") or not isinstance(data.get("cards"), list)
                 or len(data["cards"]) > 12 or (not data["cards"] and not
-                    (data["engine"] == "skills" and isinstance(data.get("message"),str) and data["message"].strip()))):
+                    (isinstance(data.get("message"),str) and data["message"].strip()))):
             raise ValueError("响应异常")
         return {"source": "assistant", "ok": True, "result": data, "url": BASE + "outlook"}
     except INVALID:
@@ -1197,14 +1197,15 @@ def demonstrate(packet, index, client, mode, model):
 
 
 FIELD_GUIDE = Path(__file__).resolve().parents[1] / "references" / "field-guide.md"
+WIKI_SUPPLEMENTS = ("hiking-photo.md", "western-loops.md", "field-production.md")
 
-# Phrases map to words in question titles. The guide remains the only source
+# Phrases map to words in question titles. Bundled guides are the only source
 # of answers, links and validity dates. No query is used as a filename.
 WIKI_TOPICS = {
     "康定多云": "康定 情歌广场 折多山 折多山口 红海子 p01 p05 honghaizi 云海 云高 多云",
     "防晒": "防晒 防嗮 防风 保暖 穿什么 衣服 太阳镜 紫外线 雪地 帽子",
-    "雅拉雪山": "雅拉 雅拉雪山 亚拉雪山 塔公草原 姑弄村 八郎生都 p11 p09 河谷 前景",
-    "双桥沟": "四姑娘山 四姑娘 双桥沟 红杉林 p23 老人 长辈 父母 爸妈 带娃 观光车 末班 关门 入园 闭园",
+    "姑弄村": "雅拉 雅拉雪山 亚拉雪山 塔公草原 姑弄村 八郎生都 p11 p09 河谷 前景",
+    "带爸妈": "四姑娘山 四姑娘 双桥沟 红杉林 p23 老人 长辈 父母 爸妈 带娃 观光车 末班 关门 入园 闭园",
     "锅庄坪": "四姑娘山 锅庄坪 海子沟 p25 扎营 露营 帐篷 过夜 夜爬 穿越 防火期",
     "九寨沟": "九寨 镜海 五花海 无人机 禁飞 航拍 候补 门票",
     "猫鼻梁": "猫鼻梁 p22 幺妹峰 幺妹 四姑娘山 航拍 复刻 同款 地面视角 受光 遮挡 山脊 蓝调 日落 背光",
@@ -1213,8 +1214,21 @@ WIKI_TOPICS = {
     "汉服": "甲根坝 换衣 更衣 换装 汉服 走几分钟 溪桥 白裙",
     "双人cos": "双桥沟 cos 约拍 商拍 商业 许可 收费拍 披风 妆造 化妆 试拍 合影 合照 自拍 脚架 道具 收队",
     "草甸": "甲根坝 草甸 倒影 花期 花田 取景点",
-    "新都桥": "新都桥 鱼子西 自驾 赶路 迟到 多站 转场 一天跑 串联 顺路",
+    "串联几处": "新都桥 鱼子西 自驾 赶路 迟到 多站 转场 一天跑 串联 顺路",
     "第一班车": "首班 头班 第一班 接驳 住宿 住哪 民宿 酒店 住到 行李 排队 沟口",
+    "少走路": "四姑娘山 四姑娘 双桥沟 长坪沟 选沟 少走 省力 轻松 幺妹峰 么妹峰 幺姑娘 观光车",
+    "四姑娜措": "双桥沟 红杉林 四姑娜措 四姑娜错 倒影 湖面 半天 p23",
+    "木骡子": "长坪沟 木骡子 木骡子营地 枯树滩 喇嘛寺 徒步 走多远 几公里 折返 往返 栈道 爬升 p24",
+    "毕棚沟": "长坪沟 毕棚沟 长穿毕 长坪穿毕 穿越 穿到 冬季 防火期 上海子 p40",
+    "木雅金塔": "塔公 塔公草原 雅拉 亚拉 雅拉雪山 亚拉雪山 日照金山 木雅金塔 金塔 同框 爬坡 p13",
+    "拍光影": "塔公 新都桥 光影 杨树 河谷 秋色 傍晚 xinduqiao",
+    "只有3天": "康定 泸定 木格措 木格错 3天 三天 3日 三日 周末 短途 自驾",
+    "小环线7天": "川西小环线 小环线 大小环线 7天 七天 7日 七日 一周 自驾 丹巴 甲居藏寨 中路藏寨 塔公 四姑娘山",
+    "10天只想看": "10天 十天 10日 十日 稻城亚丁 亚丁 南线往返 川藏南线 南线 g318 理塘 洛绒牛场",
+    "大环线14天": "川西大环线 大环线 大小环线 14天 十四天 14日 十四日 两周 北进南出 北线进南线回 川藏北线 北线 g317 色达 马尔康 甘孜县 新龙",
+    "通告单": "cos coser cosplay 旅拍 外景 选景 取景 通告 通告单 通告表 拍摄计划 排期 角色照 环境照 满月 月亮 雪山配月 月山同框",
+    "拆分预算": "四人 4人 自驾 外拍 预算 成本 开销 花费 费用 分摊 aa 行李 装车 装载 后备箱 后备厢 车型",
+    "博主同款": "博主 同款 八云呱 实拍 复盘 照搬 小红书 xhs",
 }
 
 
@@ -1222,18 +1236,11 @@ def _wiki_key(text):
     return re.sub(r"[^a-z0-9\u3400-\u9fff]", "", unicodedata.normalize("NFKC", text).casefold())
 
 
-def field_guide(keyword):
-    """Search only question sections in the bundled Markdown, in document order on ties."""
-    report = {"source": "wiki", "offline": True, "ok": False}
-    if len(keyword) > 180 or (keyword.strip() and not _wiki_key(keyword)):
-        return {**report, "error": "请用 180 字以内的地点或关键词查询。"}
-    try:
-        content = FIELD_GUIDE.read_text(encoding="utf-8-sig")
-    except (OSError, UnicodeError):
-        return {**report, "error": "无法读取本地攻略，请检查技能包里的 references/field-guide.md。"}
-    key = _wiki_key(keyword)
+def _wiki_questions(path):
+    """Keep headings and answer boundaries local to each trusted guide."""
+    content = path.read_text(encoding="utf-8-sig")
     headings = list(re.finditer(r"^(##|###) (.+)$", content, re.M))
-    section, matches, count = "", [], 0
+    section = ""
     for i, heading in enumerate(headings):
         title = heading[2].strip()
         if heading[1] == "##":
@@ -1241,28 +1248,50 @@ def field_guide(keyword):
             continue
         if not title.endswith(("？", "?")):
             continue
-        count += 1
-        row = {"section": section, "question": title}
+        end = headings[i+1].start() if i+1 < len(headings) else len(content)
+        body = content[heading.end():end].strip()
+        if body:
+            yield {"file": "references/" + path.name, "section": section, "question": title}, body
+
+
+def field_guide(keyword):
+    """Search offline, keeping the original document order on ties."""
+    report = {"source": "wiki", "offline": True, "ok": False}
+    if len(keyword) > 180 or (keyword.strip() and not _wiki_key(keyword)):
+        return {**report, "error": "请用 180 字以内的地点或关键词查询。"}
+    try:
+        questions = list(_wiki_questions(FIELD_GUIDE))
+    except (OSError, UnicodeError):
+        return {**report, "error": "无法读取本地攻略，请检查技能包里的 references/field-guide.md。"}
+    if not questions:
+        return {**report, "error": "本地攻略缺少问题目录，请检查技能包是否完整。"}
+    for filename in WIKI_SUPPLEMENTS:
+        try:
+            questions.extend(_wiki_questions(FIELD_GUIDE.with_name(filename)))
+        except (OSError, UnicodeError):
+            continue  # Older and partially updated packages may lack optional guides.
+    key = _wiki_key(keyword)
+    duration = re.search(r"(?:[0-9]+|[一二三四五六七八九十]+)(?:天|周|日(?!出|落|历|照))", key)
+    matches = []
+    for row, body in questions:
         if not key:
             matches.append((0, row))
             continue
-        end = headings[i+1].start() if i+1 < len(headings) else len(content)
-        body = content[heading.end():end].strip()
-        name = _wiki_key(title)
+        name = _wiki_key(row["question"])
         plain = _wiki_key(re.sub(r"\]\([^)]+\)", "]", body))
-        score = 10 if key in name else 6 if key in plain else 3 if key in _wiki_key(section) else 0
-        for anchor, phrases in WIKI_TOPICS.items():
-            if anchor in name:
-                # Count overlapping aliases (四姑娘山 / 四姑娘) only once.
-                remaining = key
-                for word in sorted(phrases.split(), key=len, reverse=True):
-                    if word in remaining:
-                        score += len(word)
-                        remaining = remaining.replace(word, " ")
+        score = 10 if key in name else 6 if key in plain else 3 if key in _wiki_key(row["section"]) else 0
+        # Count overlapping aliases (四姑娘山 / 四姑娘) only once per question.
+        aliases = {word for anchor, phrases in WIKI_TOPICS.items() if anchor in name for word in phrases.split()}
+        # A stated trip length carries more weight than the shared route name.
+        if duration and duration[0] in aliases:
+            score += 5
+        remaining = key
+        for word in sorted(aliases, key=lambda word: (-len(word), word)):
+            if word in remaining:
+                score += len(word)
+                remaining = remaining.replace(word, " ")
         if score:
             matches.append((score, {**row, "body": body}))
-    if not count:
-        return {**report, "error": "本地攻略缺少问题目录，请检查技能包是否完整。"}
     items = [row for _, row in sorted(matches, key=lambda item: -item[0])]
     result = {"mode": "search" if key else "index", "count": len(items), "items": items,
               "note": "本地攻略不含实时天气、票务和路况。出发前请复核当日公告，过期安排不可沿用。"}
