@@ -639,6 +639,22 @@ def compact(item, names):
     return {k: item[k] for k in names if item.get(k) is not None}
 
 
+def view_summary(value):
+    """Translate old bulletin captions, leaving status codes and measurements intact."""
+    if not isinstance(value, str):
+        return value
+    captions = {
+        "缺逐峰预报": "暂无这座山的预报", "峰面背光": "这面山背光",
+        "前山遮挡": "山顶被前山挡住", "地形通视": "前山没挡住山顶",
+        "通视临界": "山顶可能被挡", "地形通视临界": "山顶可能被挡",
+        "视线可能受挡": "山顶可能被挡", "通视待核": "山顶能否看到还不确定",
+        "山脊挡光": "山脊挡住了阳光", "资料待核": "暂时无法判断",
+        "天气待核": "天气还不确定", "接近极大": "接近流星雨高峰",
+        "已查目标需望远镜": "观测这些彗星需要望远镜",
+    }
+    return " · ".join(captions.get(part, part) for part in value.split(" · "))
+
+
 def peak_window(w):
     result = compact(
         w,
@@ -718,7 +734,7 @@ def summarize(edition, text, model, now):
     chosen = [s for s in sites if s["name"] in text or
               (s["name"] in aliases_by_name and aliases_by_name[s["name"]] in text)]
     if "云海" in text:
-        info["cloud_note"] = "总云量不能确定是否有云海。按相同时刻比较机位海拔、分层云和沿途遮挡，云高缺测时请现场核实。"
+        info["cloud_note"] = "总云量不能确定是否有云海。要看同一时刻云顶是否低于机位，山前有没有云挡住视线。"
     chosen = [
         s for s in chosen if not any(s["name"] != t["name"] and s["name"] in t["name"] for t in chosen)
     ]
@@ -780,17 +796,21 @@ def summarize(edition, text, model, now):
                 item = compact(
                     brief[key], ("summary", "start", "end", "pct", "metric", "detail", "fetched")
                 )
+                if "summary" in item:
+                    item["summary"] = view_summary(item["summary"])
                 result[key] = item
         if peak:
             result["peak_windows"] = [peak_window(w) for w in windows if w["site_id"] == site["id"]]
             if not result["peak_windows"]:
-                result["peak_status"] = "该机位与目标峰缺少同日逐峰分析。"
+                result["peak_status"] = "还没有这座山当天在该机位的光照预报。"
         elif re.search("金山|金色|雪山|日出|日落|傍晚", text):
             for key in ("morning", "evening"):
                 result[key] = compact(
                     brief.get(key, {}),
                     ("summary", "peak", "start", "end", "pct", "metric", "detail", "fetched"),
                 )
+                if "summary" in result[key]:
+                    result[key]["summary"] = view_summary(result[key]["summary"])
         info["sites"].append(result)
     return info
 
@@ -953,6 +973,8 @@ def structured_day(site, row, windows, kinds, model):
                                                  "best", "sky_start", "sky_end", "metric", "pct", "fetched",
                                                  "cloud_pct", "phase", "illumination_pct", "sample_at",
                                                  "azimuth_deg", "altitude_deg", "target", "magnitude", "name"))
+            if "summary" in result[kind]:
+                result[kind]["summary"] = view_summary(result[kind]["summary"])
             if kind in ("morning", "evening"):
                 result[kind]["windows"] = [
                     {**peak_window(w), **compact(w, ("peak_id", "at", "face_lit_pct", "path_time", "path_model",
@@ -1085,7 +1107,9 @@ def _check_event(card, local, when, model):
         if kind == "peak":
             return
         if summit.get("has_sightline") is False or summit.get("status") not in ("potentially_visible", "uncertain"):
-            raise StructuredError("山顶被挡住了，或还不知道能不能看到山顶。请先换个机位。")
+            if summit.get("status") == "blocked" and summit.get("has_sightline") is not False:
+                raise StructuredError("山顶被前山挡住了，请换个机位。")
+            raise StructuredError("还不能确认这里能否看到山顶，请先核对机位。")
         window = next((w for w in local.get("windows", ()) if w.get("site_id") == local["site"]
                        and w.get("date") == day and w.get("period") == kind and w.get("peak_id") == peak), None)
         item = window or (item if item.get("peak_id") == peak else {})
@@ -1210,6 +1234,8 @@ WIKI_TOPICS = {
     "九寨沟": "九寨 镜海 五花海 无人机 禁飞 航拍 候补 门票",
     "猫鼻梁": "猫鼻梁 p22 幺妹峰 幺妹 四姑娘山 航拍 复刻 同款 地面视角 受光 遮挡 山脊 蓝调 日落 背光",
     "牛背山": "牛背山 p18 云海 白茫茫 云顶 云层 多云",
+    "山顶可能被挡": "山顶可能被挡 阳光可能被挡 通视临界 通世透界 山脊可能挡住 地形通视 视线临界 来光方向 山脊挡光",
+    "受光面积和支持率": "受光面积 支持率 云况支持率 受光比例 云量 金山概率 成功率 几率",
     "鱼子西和塔公": "鱼子西 鱼子溪 yuzixi 塔公 p13 银河 星空 观星 月光 转场 金山 连拍 赶场",
     "汉服": "甲根坝 换衣 更衣 换装 汉服 走几分钟 溪桥 白裙",
     "双人cos": "双桥沟 cos 约拍 商拍 商业 许可 收费拍 披风 妆造 化妆 试拍 合影 合照 自拍 脚架 道具 收队",

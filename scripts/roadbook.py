@@ -44,7 +44,7 @@ ROUTES = {
 }
 STYLES = {
     "travel": ("轻松看风景", "同行人走得慢时，先删当天的第二个停留点。"),
-    "photo": ("风光摄影", "先定山与机位，核对地形遮挡和来光方向。山顶入云时改拍近景，不把日落当成必出金山。"),
+    "photo": ("风光摄影", "先看前面的山会不会挡住山顶，再看阳光能不能照到朝你这面的山坡。云遮住山顶就改拍近景。"),
     "hike": ("轻徒步", "只走已开放的步道。把返程接驳、步行和缓冲时间扣掉，再定最晚折返点。"),
     "cos": ("Cos 外拍", "先带便装试构图。确认更衣处、道具和拍摄许可，再从开拍时刻倒扣试拍、步行、妆造、停车和缓冲。"),
 }
@@ -111,7 +111,7 @@ def build(route, days=None, style="travel", start=None):
         if key=="valley" and style=="hike":
             task="双桥沟坐车到开放站点，选一段栈道慢走，先问返程车。长坪沟另留完整一天。"
         if key=="bridge" and style=="photo":
-            task="先核对沿途云和雪山受光方向，来得及再拍新都桥河谷的侧光。"
+            task="先看山前和太阳方向有没有云，来得及再拍新都桥河谷的侧光。"
         rows.append(dict(n=i+1,day=(start+timedelta(days=i)).isoformat() if start else None,
                          leg=dest if dest==prev else prev+" → "+dest,stay=dest,task=task,alt=alt,site=sid))
         prev=dest

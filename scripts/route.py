@@ -208,16 +208,16 @@ def window(briefs, day, kind, model, now, expiry):
         "best_source": None,
         "cross_day": False,
         "hourly": [],
-        "reason": item.get("summary") or "缺少该时段预报",
+        "reason": query.view_summary(item.get("summary")) or "缺少该时段预报",
         "cloud_pct": None,
-        "advice": "暂无完整窗口，建议复核",
+        "advice": "还不能确认拍摄时间，请换个时段再查",
     }
     if item.get("peak"):
         result["peak"] = item["peak"]
     if not start or not end or item.get("ridge_status") == "blocked":
         result["status"] = "unavailable" if item and item.get("grade") == "poor" else "missing"
         if item.get("ridge_status") == "blocked":
-            result.update(status="unavailable", reason="山脊遮挡")
+            result.update(status="unavailable", reason="山脊挡住了太阳" if solar else "目标被前山挡住")
         return result
     first, last = query.instant(start), query.instant(end)
     overnight = kind in ("galaxy", "moon", "meteor")
@@ -290,9 +290,9 @@ def window(briefs, day, kind, model, now, expiry):
         return result
     sky = 3 if cloud <= 20 else 2 if cloud <= 40 else 1 if cloud < 80 else 0
     score = min(grade, sky, 1 if rain > 0 or wind >= 10 else 3)
-    note = [f"平均云量 {cloud}%", f"最大小时风速 {wind} m/s", f"累计降水 {rain} mm"]
+    note = [f"平均云量 {cloud}%", f"逐时风速最高 {wind} m/s", f"累计降水 {rain} mm"]
     if not by_model:
-        note.insert(0, "综合简报显示" + result["reason"])
+        note.insert(0, result["reason"])
     result.update(status="ok", score=score, reason="，".join(note), advice=ADVICE[score])
     return result
 
@@ -336,7 +336,7 @@ def local_window(brief, day, kind, model, now, site_id, local):
     packet = ((brief.get("weather") or {}).get("hourly_models") or {}).get(model) or {}
     if (packet.get("local") is not True or not packet.get("fetched")
             or query.instant(packet["fetched"]) != query.instant(local["fetched"])):
-        return missing("该机位缺少同一次本机取数，请重新拉取。")
+        return missing("这次更新缺少该机位的数据，请在客户端重新获取。")
     solar = kind != "weather"
     if solar and (brief.get(kind) or {}).get("localSolar") is not True:
         return missing("缺少本机估算的日出日落时间。")
@@ -403,7 +403,7 @@ def plan(edition, stops, kind, model, now, *, client=False):
         )
     comparison = kind == "weather"
     conflicts = [] if comparison else overlapping_windows(result, now)
-    note = "同日各站仅作天气对比。" if comparison else "日期按拍摄日归类，跨夜窗口请看完整起止时间。推荐时刻来自综合简报。"
+    note = "同日各站仅作天气对比。" if comparison else "跨夜拍摄请看完整起止日期。推荐时间来自综合简报。"
     if conflicts:
         note += "有重叠时段，建议在冲突机位中二选一。"
     if client and not expiry:
@@ -427,7 +427,7 @@ def plan(edition, stops, kind, model, now, *, client=False):
         "scoring": "摄影参考分 0–3。平均云量 ≤20%、≤40%、<80%、≥80% 对应 3、2、1、0 分。"
         "有降水或风速达到 10 m/s 时至多 1 分。白天、日出和日落按所选模式评级，其他事件采用综合简报评级。"
         "各等级限制最高分，分数不代表发生概率。",
-        "note": note + "资料完整或时段无重叠均不保证能连续到访。未核验道路、可达性或车程。" "降水为所列整点前一小时的合计。备选日期仅比较同一机位的同类窗口，不调整原行程。",
+        "note": note + "未核验道路和车程，请另留转场时间。降水按所列整点前一小时的量累计。备选日期只比较同一机位的同类拍摄时段，不改变行程。",
     }
 
 
