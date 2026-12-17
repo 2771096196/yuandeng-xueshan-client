@@ -1305,7 +1305,7 @@ def demonstrate(packet, index, client, mode, model):
 
 
 FIELD_GUIDE = Path(__file__).resolve().parents[1] / "references" / "field-guide.md"
-WIKI_SUPPLEMENTS = ("hiking-photo.md", "western-loops.md", "field-production.md")
+WIKI_SUPPLEMENTS = ("hiking-photo.md", "western-loops.md", "field-production.md", "western-terms.md")
 
 # Phrases map to words in question titles. Bundled guides are the only source
 # of answers, links and validity dates. No query is used as a filename.
