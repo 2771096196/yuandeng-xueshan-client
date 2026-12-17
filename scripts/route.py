@@ -120,6 +120,11 @@ def file_edition(path):
 
 
 def resolve(stations, name):
+    if query.lixiao_filter(stations, name) is not None:
+        try:
+            return query.select_site(stations,name)
+        except query.StructuredError as exc:
+            raise Problem(str(exc)) from exc
     exact = [s for s in stations if s["id"] == name or s["name"] == name]
     hits = exact or [s for s in stations if len(name) >= 2 and name in s["name"]]
     if len(hits) != 1:

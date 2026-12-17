@@ -714,6 +714,15 @@ def summarize(edition, text, model, now):
         return {**info, "error": "请核对设备时钟和预报生成时间。"}
     if info.get("region_refresh_due_at") and instant(info["region_refresh_due_at"]) <= now:
         info["warning"] = "已过预计更新时间，当前仍为上次预报。"
+    span = re.search(r"(?:未来|接下来|明天起|明天开始)([一二两三四五六1-6])天", text)
+    if span and (LIXIAO_ROUTE.search(text) or lixiao_terms(text)):
+        n = int(span[1]) if span[1].isdigit() else "一二三四五六".index(span[1].replace("两","二")) + 1
+        first = now.date() + timedelta(days=int(span[0].startswith("明天")))
+        parts = [summarize(edition, text.replace(span[0], (first+timedelta(days=i)).isoformat()), model, now)
+                 for i in range(n)]
+        if any("error" in part for part in parts):
+            return {**info,"error":"部分日期或机位没有预报，请核对本期已收录的地点和日期。","daily":parts}
+        return {**info,"daily":parts}
     if "明后天" in text:
         parts = [summarize(edition, text.replace("明后天", d), model, now) for d in ("明天", "后天")]
         if any("error" in part for part in parts):
@@ -733,6 +742,15 @@ def summarize(edition, text, model, now):
         aliases_by_name["康定 · 情歌广场"] = "康定"
     chosen = [s for s in sites if s["name"] in text or
               (s["name"] in aliases_by_name and aliases_by_name[s["name"]] in text)]
+    corridor = lixiao_filter(sites, text)
+    if corridor is not None:
+        requested = lixiao_terms(text)
+        if not requested:
+            corridor = [s for s in corridor if s["id"] in ("p63","p68","p69")]
+        if not corridor or requested and len(corridor) < len(requested):
+            return {**info, "error": "本期预报没有收录所选的理小路机位，不能用其他地点的天气代替。"}
+        chosen = corridor + [s for s in chosen if s["id"] not in LIXIAO_SITES]
+        info["road_note"] = LIXIAO_NOTICE
     if "云海" in text:
         info["cloud_note"] = "总云量不能确定是否有云海。要看同一时刻云顶是否低于机位，山前有没有云挡住视线。"
     chosen = [
@@ -865,6 +883,63 @@ SITE_ALIASES = {
     "康定机场": "康定机场观景台", "猫鼻梁": "四姑娘山猫鼻梁", "折多山": "折多山口",
     "斯丁错": "斯丁措", "冷嘎错": "冷嘎措", "五花海": "九寨沟-五花海",
 }
+# Keep the camera IDs independent of the edition. Older offline releases must
+# not turn a missing valley into a forecast for a neighbouring attraction.
+LIXIAO_SITES = {
+    "p60": ("朴头二道桥", "朴头镇二道桥", "理小路入口", "理县二道桥"),
+    "p61": ("毕棚沟庄房村", "庄房村"),
+    "p62": ("毕棚沟游客中心", "毕棚沟游客服务中心", "毕棚沟景区门口"),
+    "p63": ("凉台沟口·阳光情人谷", "凉台沟口", "凉台沟", "凉台沟口阳光情人谷", "阳光情人谷", "凉台沟情人谷"),
+    "p64": ("飞天瀑布段", "理小路飞天瀑布", "飞天瀑布"),
+    "p65": ("岩之友营地", "岩之友"),
+    "p66": ("原始森林瀑布段", "红石滩原始森林瀑布", "原始森林瀑布"),
+    "p67": ("雷神王瀑布",),
+    "p68": ("理小路红石滩段", "理小路红石滩", "理县红石滩", "凉台沟红石滩"),
+    "p69": ("大二普", "大二普沟", "大二普营地", "大二普草甸", "大二浦"),
+    "p70": ("结斯乡向花村", "结斯向花村", "向花村"),
+    "p71": ("结斯沟长河坝", "结斯长河坝"),
+    "p72": ("结斯乡",),
+    "p73": ("结斯沟口理小路驿站", "理小路驿站", "结斯沟口", "陈麻子桥附近", "陈麻子桥"),
+}
+LIXIAO_ROUTE = re.compile(r"理小(?:公)?路|理县(?:到|至|去|往|→|-|—)小金|小金(?:县)?(?:到|至|去|往|→|-|—)理县|国道662线?|G662", re.I)
+LIXIAO_REVERSE = re.compile(r"小金(?:县)?(?:到|至|去|往|→|-|—)理县|从小金(?:县)?(?:出发|进)")
+LIXIAO_NOTICE = "理小路冬季可能临时管制。预报不能确认通车，出发前请查阿坝州路况和两端交警通知。"
+
+
+def lixiao_terms(text):
+    """Return named station IDs in order; use the more specific of overlapping names."""
+    clean = re.sub(r"\s+", "", text)
+    entries = []
+    for sid, names in LIXIAO_SITES.items():
+        for name in names:
+            entries.extend((m.start(), -len(name), sid) for m in re.finditer(re.escape(name), clean))
+        entries.extend((m.start(), -len(sid), sid) for m in re.finditer(
+            rf"(?<![a-z0-9]){sid}(?![a-z0-9])", clean, re.I))
+    if LIXIAO_ROUTE.search(clean) or entries:
+        entries.extend((m.start(), -3, "p68") for m in re.finditer("红石滩", clean))
+    if "毕棚沟" in clean:
+        entries.extend((m.start(), -4, "p62") for m in re.finditer("游客中心", clean))
+    ids, end = [], -1
+    for start, length, sid in sorted(entries):
+        if start >= end:
+            if sid not in ids:
+                ids.append(sid)
+            end = start - length
+    return ids
+
+
+def lixiao_filter(sites, search):
+    ids = lixiao_terms(search)
+    if not ids and not LIXIAO_ROUTE.search(re.sub(r"\s+", "", search)):
+        return None
+    if not ids:
+        ids = list(LIXIAO_SITES)
+        if LIXIAO_REVERSE.search(search):
+            ids.reverse()
+    available = {s["id"]:s for s in sites}
+    return [available[sid] for sid in ids if sid in available]
+
+
 DAY_OFFSETS = {"今天": 0, "明天": 1, "后天": 2, "大后天": 3, "today": 0, "tomorrow": 1}
 
 
@@ -920,6 +995,13 @@ def site_info(site, dates):
 
 
 def select_site(sites, value):
+    corridor = lixiao_filter(sites, value)
+    if corridor is not None:
+        if not corridor:
+            raise StructuredError("这期预报没有收录所选的理小路机位，请先检查更新。")
+        if len(lixiao_terms(value)) != 1:
+            raise StructuredError("理小路有多个机位。请先用 --list-sites 理小路，再选一个名称或 ID。")
+        return corridor[0]
     key = site_key(value)
     name = site_key(SITE_ALIASES.get(value.strip(), value))
     exact = [s for s in sites if key == s["id"].casefold()]
@@ -1042,8 +1124,10 @@ def structured(args):
         raise StructuredError("本期预报已过期，请先更新。")
     if listing:
         key = site_key(search)
-        matches = [s for s in sites if not key or site_match(s, key, True)
-                   or site_key(s["name"]) == site_key(SITE_ALIASES.get(search, search))]
+        matches = lixiao_filter(sites, search)
+        if matches is None:
+            matches = [s for s in sites if not key or site_match(s, key, True)
+                       or site_key(s["name"]) == site_key(SITE_ALIASES.get(search, search))]
         result.update(sites=[site_info(s, available) for s in matches], count=len(matches))
         return {**report, "ok": True, "result": result}
     if any(d not in available for d in days):
@@ -1251,6 +1335,8 @@ WIKI_TOPICS = {
     "川西大环线和小环线": "川西大小环线 大小环线 川西环线 川西环游 川西小环游 川西大环游 小环游 大环游 川西小环 川西大环 区别 自驾怎么选",
     "小环线正穿还是反穿": "正反穿 正穿 反穿 反着走 倒着走 顺走 顺时针 逆时针 进出 顺逆时针 亮点 结合天气",
     "外景踩点": "踩点 探路 勘景 踩线 外景 取景 踩机位 山头 机位 山头机位 旅拍",
+    "理小路怎么走": "理小路 理县到小金 小金到理县 g662 冬管 管制 封路 结冰 理小隧道 驿站 陈麻子桥",
+    "凉台沟和大二普": "理小路 凉台沟 凉台沟口 阳光情人谷 大二普 大二浦 理小路红石滩 红石滩 p63 p68 p69",
     "只有3天": "康定 泸定 木格措 木格错 3天 三天 3日 三日 周末 短途 自驾",
     "小环线7天": "川西小环线 小环线 大小环线 7天 七天 7日 七日 一周 自驾 丹巴 甲居藏寨 中路藏寨 塔公 四姑娘山",
     "10天只想看": "10天 十天 10日 十日 稻城亚丁 亚丁 南线往返 川藏南线 南线 g318 理塘 洛绒牛场",

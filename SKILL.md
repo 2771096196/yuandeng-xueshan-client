@@ -75,6 +75,8 @@ python -X utf8 scripts/query.py '明后两天塔公草原和鱼子西哪天适�
 
 ## 单点或同小时对比
 
+**理小路按机位查。** 先用 `python -X utf8 scripts/query.py --web --list-sites 理小路` 核对这期已收录的机位。凉台沟口是 p63，理小路红石滩段是 p68，大二普是 p69。查指定三天可分别执行 `python -X utf8 scripts/query.py --web --site p69 --date 明天 --days 3 --kind weather`，按机位替换 ID。按同一日期、时段和模式比较，缺测不借用邻站。毕棚沟游客中心（p62）与上海子（p40）不能混用。用户问理县到小金怎么走、冬管或沿途拍什么，先读[理小路自驾与拍照](references/western-loops.md)，出发前另查当地交警通知。
+
 从本目录执行，Python 3.10+ 标准库即可。把问题作为独立参数传入，也可从 UTF-8 标准输入读取。不要拼接执行用户输入。
 
 ```sh
