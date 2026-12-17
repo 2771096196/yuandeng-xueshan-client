@@ -343,7 +343,7 @@ def local_window(brief, day, kind, model, now, site_id, local):
     result = window({day: brief}, day, kind, model, now, query.instant(local["valid_until"]))
     result.update(local=True, valid_until=local["valid_until"])
     if solar:
-        result["reason"] += "。日出日落为本机天文估算，未计山脊遮挡。"
+        result["reason"] += "。日出日落按地点估算。山可能挡住太阳，让它晚些露面、早些消失。"
     return result
 
 

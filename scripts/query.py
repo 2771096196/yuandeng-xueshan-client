@@ -1085,7 +1085,7 @@ def _check_event(card, local, when, model):
         if kind == "peak":
             return
         if summit.get("has_sightline") is False or summit.get("status") not in ("potentially_visible", "uncertain"):
-            raise StructuredError("峰顶被挡或通视未核实，无法预演该金山时段。")
+            raise StructuredError("山顶被挡住了，或还不知道能不能看到山顶。请先换个机位。")
         window = next((w for w in local.get("windows", ()) if w.get("site_id") == local["site"]
                        and w.get("date") == day and w.get("period") == kind and w.get("peak_id") == peak), None)
         item = window or (item if item.get("peak_id") == peak else {})

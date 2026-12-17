@@ -37,7 +37,7 @@ python -X utf8 scripts/query.py --site 塔公草原 --date 明天 --kind all --w
 
 - 标准输出为 UTF-8 JSON。先检查 `ok`。失败时阅读 `error`，遇到日期超范围请查看可用日期。成功也要核对 `source`、`updates.status`、`result.valid_until` 与缺测标记。
 - 目录的 `result.sites` 列出机位。`address` 和 `location` 来自公开位置描述，只供辨认地点，不应作为导航地址。`lat`、`lon`、`altitude_m` 分别表示机位纬度、经度、海拔米数。客户端未提供的字段会留空。
-- 普通参数查询的 `result.site` 是对应机位，`result.daily` 按日期排列。取每项 `date` 下的项目，例如 `sunset.ridge_at` 是山脊落日，`sunset.at` 是标准时刻，`blue_pm` 是晚蓝调。`weather.hourly` 包含时刻、云量百分比、摄氏温度、风速（米/秒）、前一小时降水（毫米）。`partial` 表示部分缺测，`missing` 表示整段无值，均不能当作晴天。
+- 普通参数查询的 `result.site` 是对应机位，`result.daily` 按日期排列。取每项 `date` 下的项目，例如 `sunset.ridge_at` 是从机位看太阳落到山后的时间，`sunset.at` 是标准时刻，`blue_pm` 是晚蓝调。`weather.hourly` 包含时刻、云量百分比、摄氏温度、风速（米/秒）、前一小时降水（毫米）。`partial` 表示部分缺测，`missing` 表示整段无值，均不能当作晴天。
 - 银河或流星的窗口可能延伸到次日，请保留完整起止日期。金山 `windows` 里的 `face_lit_pct` 表示受光面积比例，不能作为拍到金山的概率。若有 `cloud_path`，前三个值依次是机位整柱、视线中点、峰顶高度，后三个值取自峰顶向太阳方向 20、50、90 公里处，需结合 `path_model` 和 `path_time` 使用。
 
 ### 客户端与在线助手
