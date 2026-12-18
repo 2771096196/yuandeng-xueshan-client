@@ -1,0 +1,401 @@
+{
+  "checked_at": "2026-12-18",
+  "places": [
+    {
+      "id": "shuangqiao",
+      "name": "双桥沟",
+      "aliases": [
+        "四姑娘山",
+        "四姑娘山双桥沟",
+        "四姑娘山·双桥沟",
+        "双桥沟景区",
+        "双桥沟红杉林",
+        "双桥沟沟底红杉林"
+      ],
+      "site": "p23",
+      "highlight": "坐车到红杉林，再分站看雪山、海子和草坪。",
+      "note": "三条沟分开售票。2026 年 12 月至 2027 年 3 月公布的入园时间为 8:30–15:00。把入沟游览单独留出半天以上。",
+      "info_url": "https://www.sgns.cn/info/weichat/6538-2026-06-05-03-17-07",
+      "rates": [
+        {
+          "label": "成人常规参考",
+          "months": [1,2,3,4,5,6,7,8,9,10,11,12],
+          "ticket": 80,
+          "shuttle": 70,
+          "required": null,
+          "parking": null,
+          "source": "https://www.sgns.cn/play",
+          "published": null,
+          "valid_until": null,
+          "note": "按官网成人挂牌价。坐观光车合计 150 元，漂流另计，冬季以选定日期购票页为准。"
+        }
+      ],
+      "notice_url": "https://www.sgns.cn/info/notice/6897-2026-11-20-06-02-16",
+      "outdoor_url": "https://www.sgns.cn/info/notice/6891-2026-11-16-03-40-33"
+    },
+    {
+      "id": "changping",
+      "name": "长坪沟",
+      "aliases": [
+        "四姑娘山",
+        "四姑娘山长坪沟",
+        "四姑娘山·长坪沟",
+        "长坪沟景区",
+        "长坪沟喇嘛寺保护站",
+        "喇嘛寺保护站"
+      ],
+      "site": "p24",
+      "highlight": "乘车到喇嘛寺附近，沿栈道穿过森林找幺妹峰。",
+      "note": "2026 年 12 月至 2027 年 3 月公布的入园时间为 8:30–14:30。常规游览不含户外穿越，骑马另计。",
+      "info_url": "https://www.sgns.cn/info/weichat/6538-2026-06-05-03-17-07",
+      "rates": [
+        {
+          "label": "成人常规参考",
+          "months": [1,2,3,4,5,6,7,8,9,10,11,12],
+          "ticket": 70,
+          "shuttle": 20,
+          "required": null,
+          "parking": null,
+          "source": "https://www.sgns.cn/play",
+          "published": null,
+          "valid_until": null,
+          "note": "按官网成人挂牌价。坐观光车合计 90 元，冬季以选定日期购票页为准。"
+        }
+      ],
+      "notice_url": "https://www.sgns.cn/info/notice/6897-2026-11-20-06-02-16",
+      "outdoor_url": "https://www.sgns.cn/info/notice/6891-2026-11-16-03-40-33"
+    },
+    {
+      "id": "haizi",
+      "name": "海子沟",
+      "aliases": [
+        "四姑娘山",
+        "四姑娘山海子沟",
+        "四姑娘山·海子沟",
+        "海子沟景区",
+        "海子沟锅庄坪",
+        "锅庄坪"
+      ],
+      "site": "p25",
+      "highlight": "从锅庄坪草甸看四座山连在一起，想走远需单独预留体力。",
+      "note": "2026 年 12 月至 2027 年 3 月公布的入园时间为 8:30–14:30。2026 年 12 月 1 日起保护区暂停登山、露营、攀岩和徒步穿越，公告计划 2027 年 3 月 1 日恢复，出发前再核实。",
+      "info_url": "https://www.sgns.cn/info/weichat/6538-2026-06-05-03-17-07",
+      "rates": [
+        {
+          "label": "成人常规参考",
+          "months": [1,2,3,4,5,6,7,8,9,10,11,12],
+          "ticket": 60,
+          "shuttle": null,
+          "required": false,
+          "parking": null,
+          "source": "https://www.sgns.cn/play",
+          "published": null,
+          "valid_until": null,
+          "note": "按官网成人游览票。沟内徒步或骑马，骑马另付。冬季以选定日期购票页为准。"
+        }
+      ],
+      "notice_url": "https://www.sgns.cn/info/notice/6897-2026-11-20-06-02-16",
+      "outdoor_url": "https://www.sgns.cn/info/notice/6891-2026-11-16-03-40-33"
+    },
+    {
+      "id": "maobiliang",
+      "name": "猫鼻梁",
+      "aliases": [
+        "四姑娘山猫鼻梁",
+        "猫鼻梁观景台",
+        "猫鼻梁观景点",
+        "猫鼻梁观景平台"
+      ],
+      "site": "p22",
+      "highlight": "在三条沟外看四姑娘山全景，适合赶路时短停。",
+      "note": "只看观景台不合并三沟票，停车费和可停位置看现场公示。",
+      "info_url": "https://www.sgns.cn/info/weichat/5586-2023-10-23-03-25-42",
+      "rates": [
+        {
+          "label": "沟外观景台",
+          "months": [1,2,3,4,5,6,7,8,9,10,11,12],
+          "ticket": 0,
+          "shuttle": null,
+          "required": false,
+          "parking": null,
+          "source": "https://www.sgns.cn/info/weichat/5586-2023-10-23-03-25-42",
+          "published": "2023-10-23",
+          "valid_until": null,
+          "note": "管理局介绍此处为免费观景台，免费范围仅限观景台。"
+        }
+      ]
+    },
+    {
+      "id": "wolong",
+      "name": "卧龙神树坪",
+      "aliases": [
+        "神树坪",
+        "卧龙中华大熊猫苑神树坪基地",
+        "卧龙中华大熊猫苑",
+        "神树坪基地"
+      ],
+      "site": "p58",
+      "highlight": "返程经过卧龙，可另留时间看大熊猫取食、爬树。",
+      "note": "双桥沟和神树坪联票公告适用期为 2026 年 8 月 1 日至 12 月 31 日，联票 136 元，不含双桥沟观光车。不要与两张单票重复计费。",
+      "info_url": "https://www.sgns.cn/info/news/6649-2026-07-31-02-16-27",
+      "rates": [
+        {
+          "label": "成人常规参考",
+          "months": [8,9,10,11,12],
+          "ticket": 90,
+          "shuttle": null,
+          "required": null,
+          "parking": null,
+          "source": "https://www.sgns.cn/info/news/6649-2026-07-31-02-16-27",
+          "published": "2026-07-31",
+          "valid_until": "2026-12-31",
+          "note": "仅取联票公告列明的神树坪单票原价，园内交通另核。",
+          "valid_from": "2026-08-01"
+        }
+      ]
+    },
+    {
+      "id": "moshi",
+      "name": "墨石公园",
+      "aliases": [
+        "道孚墨石公园",
+        "八美墨石公园",
+        "墨石公园景区",
+        "八美石林",
+        "墨石"
+      ],
+      "site": "p07",
+      "highlight": "灰黑石林贴着草地，斜阳容易勾出石头的纹理。",
+      "note": "从八美镇需另去景区。进园前核对门票、往返观光车和末班车，持甘孜旅游卡也要核对交通费。",
+      "info_url": "https://www.gzdf.gov.cn/dfyx/article/693724",
+      "rates": []
+    },
+    {
+      "id": "mugecuo",
+      "name": "木格措",
+      "aliases": [
+        "木格措景区",
+        "康定情歌景区",
+        "康定情歌风景区",
+        "康定情歌（木格措）风景区",
+        "康定木格措",
+        "木格措湖",
+        "野人海"
+      ],
+      "site": "p20",
+      "highlight": "木格措湖边能拍沙滩和远山，沿线还可看七色海和森林。",
+      "note": "普通票、观光车和湖边自选项目分开核价，甘孜旅游卡不能直接抵完交通费。",
+      "info_url": "https://www.kangding.gov.cn/kdcsjs/article/107034",
+      "rates": []
+    },
+    {
+      "id": "tagong",
+      "name": "塔公草原",
+      "aliases": [
+        "塔公大草原",
+        "塔公草原观景点",
+        "塔公草原景区"
+      ],
+      "site": "p13",
+      "highlight": "用草甸作前景，远处看雅拉雪山。",
+      "note": "草原、塔公寺和不同观景场地分别管理，停车、进场和骑马请分别询价。",
+      "info_url": "https://www.kangding.gov.cn/kdcsjs/article/107034",
+      "rates": []
+    },
+    {
+      "id": "tagongtemple",
+      "name": "塔公寺",
+      "aliases": [
+        "塔公镇",
+        "塔公寺附近"
+      ],
+      "site": "tagong",
+      "highlight": "在塔公镇看寺院屋檐与草坡的层次。",
+      "note": "寺院参观、拍摄限制与附近草原的管理分开核对。",
+      "info_url": "https://www.kangding.gov.cn/kdcsjs/article/107034",
+      "rates": []
+    },
+    {
+      "id": "jiaju",
+      "name": "甲居藏寨",
+      "aliases": [
+        "丹巴甲居藏寨",
+        "甲居藏寨景区",
+        "甲居",
+        "甲居藏寨三号观景台",
+        "甲居3号观景台"
+      ],
+      "site": "p21",
+      "highlight": "从高处看红白藏房依着山坡铺开，留出进寨和往返的时间。",
+      "note": "官方旧公告列过成人门票 50 元、往返观光车 35 元，仅为 2022 年历史资料。现价及自驾进寨条件须另核。",
+      "info_url": "https://www.danba.gov.cn/lyzx/article/234361",
+      "rates": [],
+      "notice_url": "https://www.danba.gov.cn/tzbs/article/700326"
+    },
+    {
+      "id": "zheduo",
+      "name": "折多山口",
+      "aliases": [
+        "折多山",
+        "折多山垭口",
+        "折多山观景台",
+        "折多山口观景台"
+      ],
+      "site": "p05",
+      "highlight": "翻山路上可观察云穿过山口、沿山脊移动的景象。",
+      "note": "只在允许停车处短停。过境、公路停车和另进观景场地分开核对，提前查看当日路况。",
+      "info_url": "https://www.kangding.gov.cn/kdcsjs/article/107034",
+      "rates": []
+    },
+    {
+      "id": "sidingcuo",
+      "name": "斯丁措",
+      "aliases": [
+        "斯汀措",
+        "斯丁错",
+        "斯汀错",
+        "斯丁措湖",
+        "斯丁措观景台"
+      ],
+      "site": "p06",
+      "highlight": "风小时，湖面有机会映出远山。",
+      "note": "从折多山方向去湖边需要另算绕行和停留，进场、停车及开放情况以现场公示为准。",
+      "info_url": null,
+      "rates": []
+    },
+    {
+      "id": "xinduqiao",
+      "name": "新都桥",
+      "aliases": [
+        "新都桥镇",
+        "康定新都桥",
+        "新都桥摄影天堂"
+      ],
+      "site": "xinduqiao",
+      "highlight": "沿河谷找白杨、溪流和藏房，清晨与傍晚适合拍侧光。",
+      "note": "这是片区，具体拍摄场地、停车场和住宿要按所选地点分开核价。",
+      "info_url": "https://www.kangding.gov.cn/kdcsjs/article/107034",
+      "rates": []
+    },
+    {
+      "id": "luding",
+      "name": "泸定桥",
+      "aliases": [
+        "泸定铁索桥",
+        "大渡河泸定桥",
+        "泸定桥景区"
+      ],
+      "site": "p57",
+      "highlight": "铁索横跨大渡河，桥头和两岸都能看桥的轮廓。",
+      "note": "上桥、到对岸观景及停车分别核价，另给入城和排队留时间。",
+      "info_url": "https://www.luding.gov.cn/gzldx/c101737/201705/e860e300f30e4f459e5b325c476c8050.shtml",
+      "rates": []
+    },
+    {
+      "id": "hailuogou",
+      "name": "海螺沟",
+      "aliases": [
+        "海螺沟景区",
+        "海螺沟四号营地",
+        "海螺沟4号营地"
+      ],
+      "site": "p14",
+      "highlight": "想在高处看冰川，先核对索道运行和营地开放情况。",
+      "note": "官网全价门票加往返观光车为 160 元。往返索道另列 135 元，不含在车票里。",
+      "info_url": "https://www.hailuogou.com/zh/service-scenic",
+      "rates": [
+        {
+          "label": "成人常规参考",
+          "months": [1,2,3,4,5,6,7,8,9,10,11,12],
+          "ticket": 90,
+          "shuttle": 70,
+          "required": null,
+          "parking": null,
+          "source": "https://www.hailuogou.com/zh/service-scenic",
+          "published": null,
+          "valid_until": null,
+          "note": "成人常规价，观光车按往返票列出。索道与保险另核。"
+        }
+      ],
+      "notice_url": "https://www.hailuogou.com/zh/dynamic/1131382995681198080"
+    },
+    {
+      "id": "jiuzhai",
+      "name": "九寨沟",
+      "aliases": [
+        "九寨沟景区",
+        "九寨沟风景名胜区",
+        "九寨沟五花海",
+        "五花海",
+        "九寨沟长海",
+        "长海"
+      ],
+      "site": "p36",
+      "highlight": "五花海适合看水底倒木，长海适合取山谷纵深。",
+      "note": "五花海和长海在同一景区，单次入园不要重复计票。默认关联五花海机位，长海的天气须另查。",
+      "info_url": "https://www.jiuzhai.com/intelligent-service/tickets",
+      "rates": [
+        {
+          "label": "旺季成人",
+          "months": [4,5,6,7,8,9,10,11],
+          "ticket": 190,
+          "shuttle": 90,
+          "required": null,
+          "parking": null,
+          "source": "https://www.jiuzhai.com/intelligent-service/tickets",
+          "published": null,
+          "valid_until": null,
+          "note": "每年 4 月 1 日至 11 月 15 日，含观光车参考 280 元。",
+          "start_md": "04-01",
+          "end_md": "11-15"
+        },
+        {
+          "label": "淡季成人",
+          "months": [11,12,1,2,3],
+          "ticket": 80,
+          "shuttle": 80,
+          "required": null,
+          "parking": null,
+          "source": "https://www.jiuzhai.com/intelligent-service/tickets",
+          "published": null,
+          "valid_until": null,
+          "note": "每年 11 月 16 日至次年 3 月 31 日，含观光车参考 160 元。",
+          "start_md": "11-16",
+          "end_md": "03-31"
+        }
+      ]
+    },
+    {
+      "id": "yading",
+      "name": "稻城亚丁",
+      "aliases": [
+        "亚丁景区",
+        "稻城亚丁景区",
+        "亚丁",
+        "冲古寺",
+        "洛绒牛场",
+        "牛奶海",
+        "亚丁珍珠海"
+      ],
+      "site": "p33",
+      "highlight": "冲古寺、珍珠海和洛绒牛场看山方向不同，先按目标选一段。",
+      "note": "2026 年夏季县政府发布过限时免票消息，不能据此把其他日期填成免费。另核区间车、游览路线和当日开放范围。",
+      "info_url": "https://www.daocheng.gov.cn/fmxw/article/726022",
+      "rates": []
+    },
+    {
+      "id": "bipeng",
+      "name": "毕棚沟",
+      "aliases": [
+        "毕棚沟景区",
+        "毕棚沟游客中心",
+        "毕棚沟上海子"
+      ],
+      "site": "p62",
+      "highlight": "从游客中心换乘入沟，想看海子与雪山可另查上海子机位。",
+      "note": "景区大巴与分段电瓶车应分别核价。旧季节优惠已过期，不能套到本次行程。",
+      "info_url": "https://www.ablixian.gov.cn/lxrmzf/c100134/202412/f754508c0aff4fa1a54129568a57b6f8.shtml",
+      "rates": []
+    }
+  ]
+}
