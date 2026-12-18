@@ -71,6 +71,39 @@ DIRECTIONS = {
 }
 
 
+# Short loop variants share the same roads in opposite directions. Each key
+# is the day's forecast station. Optional detours stay out of the mapped path.
+# See references/places.md and references/western-loops.md for the viewpoints.
+_SHORT_LEGS = {
+    "xinduqiao": (
+        ("成都", "p01", "p05", "xinduqiao"),
+        "折多山口看云翻过山脊，新都桥拍白杨和藏房。想拍斯丁措湖面倒影要另绕，风大或赶时间就跳过。",
+    ),
+    "p13": (
+        ("xinduqiao", "p13", "八美", "丹巴"),
+        "塔公草原适合用草甸衬人像。八美的墨石公园有灰黑石林，想入园要另留时间。",
+    ),
+    "p21": (
+        ("丹巴", "p21", "小金", "四姑娘山镇"),
+        "从甲居藏寨三号观景台俯看散落在田间的白色藏房。进寨要绕行，时间紧就跳过。",
+    ),
+    "p22": (
+        ("四姑娘山镇", "p22", "成都"),
+        "猫鼻梁适合远眺四姑娘山的轮廓。想拍双桥沟的林间水景，要另留入沟时间。",
+    ),
+}
+_SHORT_NAMES = {"p01":"康定情歌广场", "p05":"折多山口", "xinduqiao":"新都桥",
+                "p13":"塔公草原", "p21":"甲居藏寨三号观景台", "p22":"猫鼻梁"}
+
+
+def _short_leg(site, days, direction):
+    path, sight = _SHORT_LEGS[site]
+    if days == 3 and site == "p22":
+        # Skip the excursion into Jiaju, not the overnight stop at Danba.
+        path = ("丹巴", "小金") + path
+    return dict(stops=list(reversed(path) if direction=="reverse" else path), sight=sight)
+
+
 def _loop_stops(route, n, style, reverse):
     if route == "big":
         if reverse:
@@ -196,8 +229,16 @@ def build(route, days=None, style="travel", start=None, *, direction="forward", 
             task="双桥沟坐车到开放站点，选一段栈道慢走，先问返程车。长坪沟另留完整一天。"
         if key=="bridge" and style=="photo":
             task="先看山前和太阳方向有没有云，来得及再拍新都桥河谷的侧光。"
+        if compact_loop and sid=="p13":
+            task=("塔公只留便装踩点，先看草甸和雪山能否同框，换装拍摄另留时间。" if style=="cos"
+                  else "把短停时间留给塔公草原，天色不好就拍草地和人物近景。")
+        if compact_loop and sid=="p22":
+            task=("从成都经卧龙方向上山，确认能停靠再到猫鼻梁短看。" if direction=="reverse"
+                  else "猫鼻梁只在能停靠时短看，给经卧龙回成都的路段留足时间。")
         rows.append(dict(n=i+1,day=(start+timedelta(days=i)).isoformat() if start else None,
                          leg=dest if dest==prev else prev+" → "+dest,stay=dest,task=task,alt=alt,site=sid))
+        if compact_loop:
+            rows[-1].update(_short_leg(sid,n,direction))
         prev=dest
     title=f"{name} · {n} 天"
     return dict(title=title,style=style,route=route,note=note,rows=rows,
@@ -213,8 +254,12 @@ def markdown(plan):
     if plan["note"]:lines += [plan["note"],""]
     for r in plan["rows"]:
         mark=" · "+r["day"][5:].replace("-","/") if r["day"] else ""
-        lines += [f"## 第 {r['n']} 天 · {r['leg']}{mark}","",
-                  "- **亮点** "+r["task"],"- **备选** "+r["alt"]]
+        lines += [f"## 第 {r['n']} 天 · {r['leg']}{mark}",""]
+        if r.get("stops"):
+            lines.append("- **沿途** "+" → ".join(_SHORT_NAMES.get(stop,stop) for stop in r["stops"]))
+        lines.append("- **亮点** "+r["task"])
+        if r.get("sight"):lines.append("- **取景** "+r["sight"])
+        lines.append("- **备选** "+r["alt"])
         if r.get("forecast"):lines.append("- **机位预报** "+r["forecast"])
         lines.append("- **落脚** "+r["stay"] if r["stay"]!="成都" else "- **返程** 成都")
         lines.append("")
