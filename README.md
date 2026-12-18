@@ -32,7 +32,7 @@
 
 网盘链接附带提取码。若需要手动填写，macOS 通用版提取码为 `5z9a`，Windows 与 Skill 提取码请在官网「数据与更新」中查看。请用对应渠道的校验值核对文件。[网盘版参考校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256)　·　[macOS 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.22/ChuanxiWeather-macOS-Universal.dmg.sha256)　·　[GitHub 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/SHA256SUMS.txt)
 
-第一次去川西，想知道站在哪儿、朝哪儿拍、要等到几点？在[全域窗口](https://thoudreamer.com/weather/#windows)选几个机位，对照多天的逐时云量。再打开机位日历，查看山脊遮挡、蓝调、金山、月亮和银河的候选时段。山地预报有误差，请结合现场情况。
+第一次去川西，想知道站在哪儿、朝哪儿拍、要等到几点？在[川西纵览](https://thoudreamer.com/weather/#windows)选几个机位，对照多天的逐时云量。再打开风景点位，查看山脊遮挡、蓝调、金山、月亮和银河的候选时段。山地预报有误差，请结合现场情况。
 
 ## 离线查川西攻略
 

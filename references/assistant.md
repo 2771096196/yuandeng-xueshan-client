@@ -86,13 +86,13 @@ python -X utf8 scripts/query.py --site p13 --date 明天 --days 2 --kind 日落,
 | --- | --- | --- |
 | capabilities | 发现能力 | 协议、版本、动作和参数 |
 | status | 读取当前状态 | 当前页、预报取数和更新进度 |
-| open.outlook | 展示机位日历 | page 为 outlook，ready 为 true |
+| open.outlook | 展示风景点位 | page 为 outlook，ready 为 true |
 | open.scene | 进入 3D | page 为 scene，ready 为 true |
 | open.tasks | 打开本机任务 | page 为 tasks，ready 为 true |
 | outlook.list | 按区域或日期发现机位 | 实际 ID、名称、海拔和可用日期 |
 | outlook.get | 指定 site 和 date 读预报 | 有效期、天气、时段和推荐依据 |
 | outlook.query | 用 query 自然语言提问 | show 控制是否展示，model 可选 |
-| outlook.show | 显式展示已核验的机位日历（1.2.19 起） | site、date、model、kind、issued，雪山相关项目还要 peak |
+| outlook.show | 显式展示已核验的风景点位（1.2.19 起） | site、date、model、kind、issued，雪山相关项目还要 peak |
 | scene.list | 不带参数列机位，指定 site 列雪山 | targets、遮挡和距离 |
 | scene.set | 设置 site、peak、when、model | when 使用北京时间 YYYY-MM-DDTHH:mm |
 | scene.layers | 开关 layer，enabled 为布尔值 | cloud、sun、moon、galaxy、cloud_profile 或 sunlight |
@@ -118,7 +118,7 @@ python -X utf8 scripts/query.py --agent --client 'D:\ChuanxiWeather' --site p13 
 python -X utf8 scripts/query.py --agent --client 'D:\ChuanxiWeather' --site p13 --date 明天 --kind 日落金山 --show-result 1 --show-mode scene
 ~~~
 
-默认 --show-mode calendar 打开机位日历。scene 切到 3D，夜间窗口保留跨日后的北京时间。仅有方位的雪山卡可以查看日历；无有效观测时刻的卡片不能驱动 3D。命令会检查能力、预报批次、机位与雪山、所选天气模式和时刻范围。若当前在其他页面，可能先回到预报页核验数据。它不会安装程序、自动更新天气或替你改动行程。
+默认 --show-mode calendar 打开风景点位。scene 切到 3D，夜间窗口保留跨日后的北京时间。仅有方位的雪山卡可以查看日历；无有效观测时刻的卡片不能驱动 3D。命令会检查能力、预报批次、机位与雪山、所选天气模式和时刻范围。若当前在其他页面，可能先回到预报页核验数据。它不会安装程序、自动更新天气或替你改动行程。
 
 只有 ok 和 shown 都是 true 时才说已展示。读取 display 核对编号、模式和实际位置。失败时检查 error，若 result 还在可继续阅读原回答。两端预报批次不一致时，先由用户决定是否同步。
 

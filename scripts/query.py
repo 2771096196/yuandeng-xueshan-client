@@ -1241,7 +1241,7 @@ def demonstrate(packet, index, client, mode, model):
     when = None
     if kind == "peak":
         if mode == "scene" or "when" in card or first < now.date():
-            raise StructuredError("雪山方位卡没有拍摄时刻，请选有效日期的机位日历。")
+            raise StructuredError("雪山方位卡没有拍摄时刻，请选有效日期的风景点位。")
     else:
         stamp = card.get("when")
         if not isinstance(stamp, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}\+08:00", stamp):
@@ -1271,7 +1271,7 @@ def demonstrate(packet, index, client, mode, model):
     if status.get("version") != caps.get("version") or instant(status["outlook_generated"]) != issued:
         raise StructuredError("客户端与在线预报版本不一致，请先同步数据再试。")
     if status.get("page") != "outlook" and call("open.outlook").get("ready") is not True:
-        raise StructuredError("客户端机位日历还未就绪。")
+        raise StructuredError("客户端风景点位还未就绪。")
     local = call("outlook.get", site=sid, date=day)
     # A single direct forecast adds days to the whole calendar. Its presence
     # does not replace the regional edition's issue, expiry or event windows.
@@ -1536,7 +1536,7 @@ def main():
     parser.add_argument("--show-result", type=int, choices=range(1, 13), metavar="编号",
                         help="与 --agent 和 --client 同用，展示本次回答中指定编号的卡片（从 1 开始）")
     parser.add_argument("--show-mode", choices=("calendar", "scene"),
-                        help="指定展示位置，calendar 为机位日历（默认），scene 为 3D 现场")
+                        help="指定展示位置，calendar 为风景点位（默认），scene 为 3D 现场")
     parser.add_argument("--no-show", action="store_true", help="不切换页面，不打开侧栏")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--install-guide", action="store_true", help="只显示客户端安装说明和官网链接")
