@@ -19,7 +19,20 @@
       "rates": [
         {
           "label": "成人常规参考",
-          "months": [1,2,3,4,5,6,7,8,9,10,11,12],
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
           "ticket": 80,
           "shuttle": 70,
           "required": null,
@@ -51,7 +64,20 @@
       "rates": [
         {
           "label": "成人常规参考",
-          "months": [1,2,3,4,5,6,7,8,9,10,11,12],
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
           "ticket": 70,
           "shuttle": 20,
           "required": null,
@@ -83,7 +109,20 @@
       "rates": [
         {
           "label": "成人常规参考",
-          "months": [1,2,3,4,5,6,7,8,9,10,11,12],
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
           "ticket": 60,
           "shuttle": null,
           "required": false,
@@ -113,7 +152,20 @@
       "rates": [
         {
           "label": "沟外观景台",
-          "months": [1,2,3,4,5,6,7,8,9,10,11,12],
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
           "ticket": 0,
           "shuttle": null,
           "required": false,
@@ -141,7 +193,13 @@
       "rates": [
         {
           "label": "成人常规参考",
-          "months": [8,9,10,11,12],
+          "months": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
           "ticket": 90,
           "shuttle": null,
           "required": null,
@@ -183,9 +241,10 @@
         "野人海"
       ],
       "site": "p20",
-      "highlight": "木格措湖边能拍沙滩和远山，沿线还可看七色海和森林。",
-      "note": "普通票、观光车和湖边自选项目分开核价，甘孜旅游卡不能直接抵完交通费。",
+      "highlight": "想拍倒影先看木格措湖面的风，山头被云遮住可换拍七色海和林间瀑布。",
+      "note": "从康定入沟另留换乘和返程时间。门票、观光车和湖边自选项目分开问，持旅游卡也需核对车费。",
       "info_url": "https://www.kangding.gov.cn/kdcsjs/article/107034",
+      "info_published": "2026-05-20",
       "rates": []
     },
     {
@@ -226,10 +285,37 @@
         "甲居3号观景台"
       ],
       "site": "p21",
-      "highlight": "从高处看红白藏房依着山坡铺开，留出进寨和往返的时间。",
-      "note": "官方旧公告列过成人门票 50 元、往返观光车 35 元，仅为 2022 年历史资料。现价及自驾进寨条件须另核。",
-      "info_url": "https://www.danba.gov.cn/lyzx/article/234361",
-      "rates": [],
+      "highlight": "先到观景点看山腰上的红白藏房，再决定是否进村慢逛。",
+      "note": "甲居与中路不是同一处。持甘孜旅游卡先核验权益，另问自驾进寨条件与观光车价格。",
+      "info_url": "https://www.danba.gov.cn/tzzc/article/665734",
+      "info_published": "2025-08-31",
+      "rates": [
+        {
+          "label": "成人门票参考",
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "ticket": 50,
+          "shuttle": null,
+          "required": null,
+          "parking": null,
+          "source": "https://www.danba.gov.cn/tzzc/article/665734",
+          "published": "2025-08-31",
+          "valid_until": null,
+          "note": "以丹巴县公布的成人票作参考，观光车和停车未计入。"
+        }
+      ],
       "notice_url": "https://www.danba.gov.cn/tzbs/article/700326"
     },
     {
@@ -306,7 +392,20 @@
       "rates": [
         {
           "label": "成人常规参考",
-          "months": [1,2,3,4,5,6,7,8,9,10,11,12],
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
           "ticket": 90,
           "shuttle": 70,
           "required": null,
@@ -337,7 +436,16 @@
       "rates": [
         {
           "label": "旺季成人",
-          "months": [4,5,6,7,8,9,10,11],
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
           "ticket": 190,
           "shuttle": 90,
           "required": null,
@@ -351,7 +459,13 @@
         },
         {
           "label": "淡季成人",
-          "months": [11,12,1,2,3],
+          "months": [
+            11,
+            12,
+            1,
+            2,
+            3
+          ],
           "ticket": 80,
           "shuttle": 80,
           "required": null,
@@ -378,10 +492,12 @@
         "亚丁珍珠海"
       ],
       "site": "p33",
-      "highlight": "冲古寺、珍珠海和洛绒牛场看山方向不同，先按目标选一段。",
-      "note": "2026 年夏季县政府发布过限时免票消息，不能据此把其他日期填成免费。另核区间车、游览路线和当日开放范围。",
-      "info_url": "https://www.daocheng.gov.cn/fmxw/article/726022",
-      "rates": []
+      "highlight": "冲古寺、珍珠海、洛绒牛场和牛奶海分别查天气。赶时间可选短线，不要把所有点排成一趟平路。",
+      "note": "2026 年夏季曾限时免票，未核到其他日期继续免票。预约时确认开放路线、末班回程车和区间车收费。",
+      "info_url": "https://www.daocheng.gov.cn/jczwgkzwdt/article/727365",
+      "info_published": "2026-08-19",
+      "rates": [],
+      "notice_url": "https://www.daocheng.gov.cn/fmxw/article/726022"
     },
     {
       "id": "bipeng",
@@ -389,12 +505,506 @@
       "aliases": [
         "毕棚沟景区",
         "毕棚沟游客中心",
-        "毕棚沟上海子"
+        "毕棚沟上海子",
+        "毕棚沟游客服务中心",
+        "毕棚沟沟口",
+        "毕棚沟内上海子",
+        "上海子"
       ],
       "site": "p62",
-      "highlight": "从游客中心换乘入沟，想看海子与雪山可另查上海子机位。",
-      "note": "景区大巴与分段电瓶车应分别核价。旧季节优惠已过期，不能套到本次行程。",
-      "info_url": "https://www.ablixian.gov.cn/lxrmzf/c100134/202412/f754508c0aff4fa1a54129568a57b6f8.shtml",
+      "highlight": "入沟看湖泊、彩林和山谷雪景，山顶被云遮住时可拍林间溪水。",
+      "note": "游客中心与上海子天气要分开查。景区大巴与沟内电瓶车分别核价，给换乘和末班车留时间。",
+      "info_url": "https://www.ablixian.gov.cn/lxrmzf/c100050/202610/e1b3abd7748a4979bb3730b01d08e55a.shtml",
+      "info_published": "2026-10-08",
+      "rates": [
+        {
+          "label": "成人门票参考",
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "ticket": 70,
+          "shuttle": null,
+          "required": null,
+          "parking": null,
+          "source": "https://abazhou.gov.cn/abazhou/c101955/202609/94f5e8d511e54c1dbe1f0f850cfdcfff.shtml",
+          "published": "2026-09-09",
+          "valid_until": null,
+          "note": "仅取阿坝州公告列明的成人门票原价，不沿用教师优惠。大巴与电瓶车未计入。"
+        }
+      ]
+    },
+    {
+      "id": "lixiao",
+      "name": "理小路",
+      "aliases": [
+        "理小线",
+        "理县到小金",
+        "小金到理县",
+        "理县至小金公路",
+        "理小路理县入口",
+        "朴头二道桥"
+      ],
+      "site": "p60",
+      "highlight": "理县一侧看峡谷和密林，小金一侧看大二普草甸和结斯藏寨。",
+      "note": "先核实当天管制，再选两三处允许停靠的点。冬季有清雪作业也不代表全线可通。这里关联理县入口，山上另查红石滩和大二普。",
+      "info_url": "https://www.abazhou.gov.cn/abazhou/c101955/202508/a9406dc8cf724e9a9e2d674c96f96ac6.shtml",
+      "info_published": "2025-08-14",
+      "rates": [],
+      "notice_url": "https://www.abazhou.gov.cn/abazhou/c101960/202612/476f81d2c6cd44609bbdc1a7367660dd.shtml"
+    },
+    {
+      "id": "liangtaigou",
+      "name": "凉台沟口",
+      "aliases": [
+        "凉台沟",
+        "凉台沟口·阳光情人谷",
+        "阳光情人谷",
+        "理小路凉台沟口"
+      ],
+      "site": "p63",
+      "highlight": "两侧山坡收拢，适合用谷口溪流把视线引向远山。",
+      "note": "这里曾是冬季交通管制点。看到限行就调整路线，进沟、露营和停车条件另核。",
+      "info_url": "https://www.abazhou.gov.cn/abazhou/c101955/202511/b75c0a8200a14d82b8f216330645fbee.shtml",
+      "info_published": "2025-11-27",
+      "rates": [],
+      "notice_url": "https://www.abazhou.gov.cn/abazhou/c101960/202612/476f81d2c6cd44609bbdc1a7367660dd.shtml"
+    },
+    {
+      "id": "hongshitan",
+      "name": "理小路红石滩",
+      "aliases": [
+        "凉台沟红石滩",
+        "理小路红石滩段",
+        "理县红石滩"
+      ],
+      "site": "p68",
+      "highlight": "冷色溪水衬着红石，雪山不露面时也能拍近景。",
+      "note": "露天拍摄先看风和降水。只在允许区域停靠，普通路过、收费停车和商业拍摄分别核对。",
+      "info_url": "https://www.ablixian.gov.cn/lxrmzf/c100051/202504/f54d944d264b4fe481591174314c726f.shtml",
+      "info_published": "2025-04-28",
+      "rates": [],
+      "notice_url": "https://www.abazhou.gov.cn/abazhou/c101960/202612/476f81d2c6cd44609bbdc1a7367660dd.shtml"
+    },
+    {
+      "id": "daerpu",
+      "name": "大二普",
+      "aliases": [
+        "大二普沟",
+        "大二浦",
+        "大二铺",
+        "大二普营地",
+        "理小路大二普"
+      ],
+      "site": "p69",
+      "highlight": "让人物站在草甸和远山之间，小小的人影能衬出山谷尺度。",
+      "note": "路过看草甸与进营地过夜分开安排。帐篷、餐食、场地和停车另询，别把翻山时间挤到天黑后。",
+      "info_url": "https://www.abazhou.gov.cn/abazhou/c101955/202508/a9406dc8cf724e9a9e2d674c96f96ac6.shtml",
+      "info_published": "2025-08-14",
+      "rates": [],
+      "notice_url": "https://www.abazhou.gov.cn/abazhou/c101960/202612/476f81d2c6cd44609bbdc1a7367660dd.shtml"
+    },
+    {
+      "id": "jiesi",
+      "name": "结斯乡",
+      "aliases": [
+        "结斯",
+        "小金结斯乡",
+        "别斯满文化旅游走廊"
+      ],
+      "site": "p72",
+      "highlight": "藏寨、服饰和农耕体验可与大二普草甸组合。",
+      "note": "有时间再选向花村或王家寨其中一处，先问体验开放情况及费用。理小路通行时间以当天路况为准。",
+      "info_url": "https://abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml",
+      "info_published": "2026-01-30",
+      "rates": []
+    },
+    {
+      "id": "xianghua",
+      "name": "结斯乡向花村",
+      "aliases": [
+        "向花村",
+        "结斯向花村",
+        "小金向花村"
+      ],
+      "site": "p70",
+      "highlight": "在藏寨中寻找服饰纹样与传统建筑呼应的细节。",
+      "note": "给进村和步行留空档。拍摄居民、进入民宅或借用服饰前，先取得同意并确认费用。",
+      "info_url": "https://abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml",
+      "info_published": "2026-01-30",
+      "rates": []
+    },
+    {
+      "id": "guergou",
+      "name": "古尔沟",
+      "aliases": [
+        "古尔沟镇",
+        "古尔沟景区",
+        "理县古尔沟",
+        "古尔沟温泉"
+      ],
+      "site": "p41",
+      "highlight": "彩林和雪山相映，适合作为毕棚沟前后的住宿备选。",
+      "note": "泡汤按具体酒店或场馆询价，问清是否包含在房费里。公共停车优惠不能套用到所有酒店和停车场。",
+      "info_url": "https://www.ablixian.gov.cn/lxrmzf/c100050/202611/aa108f16675348d5aaeaa8cf3c7f5c14.shtml",
+      "info_published": "2026-11-24",
+      "rates": []
+    },
+    {
+      "id": "huanglong",
+      "name": "黄龙风景区",
+      "aliases": [
+        "黄龙",
+        "黄龙沟",
+        "黄龙主景区",
+        "黄龙景区",
+        "黄龙五彩池",
+        "松潘五彩池",
+        "黄龙沟五彩池"
+      ],
+      "site": "p38",
+      "highlight": "从高处看钙化彩池层层铺开，五彩池与九寨沟内的同名景点分属两个景区。",
+      "note": "按黄龙主景区单独购票。先核对索道、观光车和入园时间，再决定上行方式，保留返程步行时间。",
+      "info_url": "https://www.songpan.gov.cn/spxrmzf/c100050/202606/3df8c02579764fbfa23a41d6d29a4fb0.shtml",
+      "info_published": "2026-06-01",
+      "rates": [
+        {
+          "label": "旺季成人",
+          "months": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "ticket": 170,
+          "shuttle": null,
+          "required": null,
+          "parking": null,
+          "source": "https://www.songpan.gov.cn/spxrmzf/c100134/202409/61ca141c067e4d67b419ea8def5b73e9.shtml",
+          "published": "2025-11-06",
+          "valid_until": null,
+          "note": "6 月 1 日至 12 月 15 日，索道、观光车另计。",
+          "start_md": "06-01",
+          "end_md": "12-15"
+        },
+        {
+          "label": "淡季成人",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "ticket": 60,
+          "shuttle": null,
+          "required": null,
+          "parking": null,
+          "source": "https://www.songpan.gov.cn/spxrmzf/c100134/202409/61ca141c067e4d67b419ea8def5b73e9.shtml",
+          "published": "2025-11-06",
+          "valid_until": null,
+          "note": "12 月 16 日至次年 5 月 31 日，索道、观光车另计。",
+          "start_md": "12-16",
+          "end_md": "05-31"
+        }
+      ]
+    },
+    {
+      "id": "songpan",
+      "name": "松潘古城",
+      "aliases": [
+        "松州古城",
+        "松潘古城墙",
+        "松潘古城城墙",
+        "松潘古城景区"
+      ],
+      "site": "p59",
+      "highlight": "逛古城街巷、登城墙看城内屋顶，适合在黄龙或九寨沟前后短停。",
+      "note": "县政府报道城墙免费开放，实际开放时间看当天公告。停车、旅拍和店内消费另计。",
+      "info_url": "https://www.songpan.gov.cn/spxrmzf/c100050/202610/e241af2182f34cacbfff1e6fc6f8da7f.shtml",
+      "info_published": "2026-10-21",
+      "rates": [
+        {
+          "label": "古城墙参观",
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "ticket": 0,
+          "shuttle": null,
+          "required": false,
+          "parking": null,
+          "source": "https://www.songpan.gov.cn/spxrmzf/c100050/202610/e241af2182f34cacbfff1e6fc6f8da7f.shtml",
+          "published": "2026-10-21",
+          "valid_until": null,
+          "note": "免费范围只指古城墙常规参观。"
+        }
+      ]
+    },
+    {
+      "id": "dagu",
+      "name": "达古冰川",
+      "aliases": [
+        "达古",
+        "达古冰川风景区",
+        "达古冰川景区",
+        "达古4860观景台",
+        "达古冰川4860观景台"
+      ],
+      "site": "p39",
+      "highlight": "高处看冰川和群山，云雾较多时可改看沿途林海。",
+      "note": "山顶预报和山下天气分开看。州政府 2022 年资料列过门票 120 元，仅作历史参考。现价、观光车、索道费用和末班时间须另核。",
+      "info_url": "https://www.dgbc.cn/news/168",
+      "info_published": "2026-03-03",
+      "rates": [],
+      "notice_url": "https://abazhou.gov.cn/abazhou/c101960/202612/79dcf7b13d934acd8c2e881c44cef8b4.shtml",
+      "history_url": "https://abazhou.gov.cn/abazhou/c109755/202205/caedf2d5745a4ff0a27cfa2d2c8684a6.shtml"
+    },
+    {
+      "id": "huahu",
+      "name": "若尔盖花湖",
+      "aliases": [
+        "花湖",
+        "花湖生态旅游区",
+        "花湖观景平台",
+        "若尔盖花湖观景台"
+      ],
+      "site": "p43",
+      "highlight": "从栈道看草甸、芦苇和湿地水鸟，风小更容易拍到倒影。",
+      "note": "先确认冬季开放范围。观光车换乘与步行都要留时间，门票优惠并不一定涵盖观光车。",
+      "info_url": "https://www.ruoergai.gov.cn/regxrmzf/c102317/202512/b6041fdf68eb4c48abaa15c00bd741b5.shtml",
+      "info_published": "2025-12-29",
+      "rates": [
+        {
+          "label": "往返观光车参考",
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "ticket": null,
+          "shuttle": 30,
+          "required": null,
+          "parking": null,
+          "source": "https://www.ruoergai.gov.cn/regxrmzf/c102317/202512/b6041fdf68eb4c48abaa15c00bd741b5.shtml",
+          "published": "2025-12-29",
+          "valid_until": null,
+          "note": "县政府在免门票政策答复中列出往返车费，成人门票和是否必乘需再核实。"
+        }
+      ]
+    },
+    {
+      "id": "jiuqu",
+      "name": "黄河九曲第一湾",
+      "aliases": [
+        "唐克黄河九曲第一湾",
+        "九曲第一湾",
+        "黄河九曲第一湾观景台",
+        "若尔盖黄河九曲第一湾",
+        "九曲黄河第一湾"
+      ],
+      "site": "p44",
+      "highlight": "从高处看黄河弯道反射晚霞，日落前要给上坡留出时间。",
+      "note": "县政府 2025 年答复中列过上行扶梯 40 元，别当成往返车票。请核当日门票、扶梯运营时间和下山安排。",
+      "info_url": "https://www.ruoergai.gov.cn/regxrmzf/c102317/202512/b6041fdf68eb4c48abaa15c00bd741b5.shtml",
+      "info_published": "2025-12-29",
+      "rates": []
+    },
+    {
+      "id": "lianbaoyeze",
+      "name": "莲宝叶则",
+      "aliases": [
+        "莲宝叶则景区",
+        "莲宝叶则扎尕尔措",
+        "莲宝叶则扎尕尔措景区",
+        "扎尕尔措",
+        "莲宝叶则石头山"
+      ],
+      "site": "p45",
+      "highlight": "湖面平静时，能把锯齿形石峰和倒影放在同一幅画面里。",
+      "note": "先问湖边可达范围和车辆管理。2021 年州政府公告列过旺季门票 120 元，现价和当季范围另核。",
+      "info_url": "https://www.abaxian.gov.cn/abxrmzf/c100050/202610/a870f823ee894453abff54e2f76ae8b0.shtml",
+      "info_published": "2026-10-06",
+      "rates": [],
+      "history_url": "https://abazhou.gov.cn/abazhou/c101955/202104/5a801651397b48e2938e76decf7f6be6.shtml"
+    },
+    {
+      "id": "hongyuan",
+      "name": "红原月亮湾",
+      "aliases": [
+        "白河月亮湾",
+        "月亮湾草原",
+        "红原县月亮湾"
+      ],
+      "site": "p46",
+      "highlight": "白河从草原上绕出弯月，适合在侧光下拍河道的形状。",
+      "note": "日落前先确认观景点入口及允许停车的位置。景区、路边远眺和停车的收费可能不同。",
+      "info_url": "https://www.hongyuan.gov.cn/hyxrmzf/c100135/201703/bfd08f44798c474eb820cafe5cd89126.shtml",
+      "info_published": "2017-03-21",
+      "rates": [],
+      "notice_url": "https://www.hongyuan.gov.cn/hyxrmzf/c100134/202205/31f515dab79e4945ab5a5b460332c6d6.shtml"
+    },
+    {
+      "id": "muya",
+      "name": "木雅圣地",
+      "aliases": [
+        "康定木雅圣地",
+        "木雅圣地景区",
+        "康定市木雅圣地景区",
+        "木雅辛康"
+      ],
+      "site": null,
+      "highlight": "折多山西侧的草原和寺院可作人像背景，天气好时再把远山纳入画面。",
+      "note": "木雅圣地与塔公木雅大寺是两处。暂未收录园内机位，别照搬折多山口预报。门票、景区车和体验项目分别核价。",
+      "info_url": "https://www.kangding.gov.cn/kdkdmj/article/107143",
+      "info_published": "2020-12-07",
+      "rates": []
+    },
+    {
+      "id": "yala",
+      "name": "亚拉雪山景区",
+      "aliases": [
+        "雅拉雪山景区",
+        "亚拉神山景区",
+        "道孚亚拉雪山",
+        "雅拉景区",
+        "亚拉雪山",
+        "雅拉雪山",
+        "亚拉雪山观景台",
+        "雅拉雪山观景台"
+      ],
+      "site": "p12",
+      "highlight": "隔山看雅拉和进景区走到高山湖边，看到的山形和景物不同。",
+      "note": "所关联的是观景台预报。时间少可先在塔公草原远望，想进沟看亚拉友措另核门票、观光车与徒步用时。",
+      "info_url": "https://www.gzdf.gov.cn/dfyx/article/270088",
+      "info_published": "2026-01-12",
+      "rates": []
+    },
+    {
+      "id": "yuzixi",
+      "name": "鱼子西",
+      "aliases": [
+        "鱼子西观景台",
+        "鱼子西山脊",
+        "鱼子西星空营地"
+      ],
+      "site": "yuzixi",
+      "highlight": "同一条山脊能朝不同方向看雅拉与贡嘎群山，先按目标确认镜头方向。",
+      "note": "节假日鱼子西路口曾分段控流，拍日落要留上山和返程时间。停车、转乘和场地费按当天安排核实。",
+      "info_url": "https://www.kangding.gov.cn/xzdt/article/711506",
+      "info_published": "2026-05-09",
+      "rates": [],
+      "notice_url": "https://www.kangding.gov.cn/kdyw/article/532807"
+    },
+    {
+      "id": "zhonglu",
+      "name": "中路藏寨",
+      "aliases": [
+        "丹巴中路",
+        "中路乡",
+        "丹巴中路藏寨"
+      ],
+      "site": "p27",
+      "highlight": "从古碉和藏房之间看田园层次，阴雨天可另问藏房书屋是否开放。",
+      "note": "和甲居藏寨是两个地方，别套用甲居票价。想两边都去，要给村道转场和步行留时间。",
+      "info_url": "https://www.danba.gov.cn/xzdt/article/673697",
+      "info_published": "2025-10-06",
+      "rates": []
+    },
+    {
+      "id": "seda",
+      "name": "色达喇荣五明佛学院",
+      "aliases": [
+        "色达",
+        "喇荣五明佛学院",
+        "五明佛学院",
+        "色达五明佛学院",
+        "色达佛学院",
+        "喇荣沟"
+      ],
+      "site": "p51",
+      "highlight": "山谷两侧的建筑层层叠起，适合从允许参观的区域远望。",
+      "note": "这里有宗教教学和生活区。先确认对外开放、预约、接驳和拍摄要求，没约上就调整行程。",
+      "info_url": "https://www.gzzsdxrmzf.gov.cn/seda/c103068/202005/164592834550404f96cbd78c34470c27.shtml",
+      "info_published": "2020-05-14",
+      "rates": []
+    },
+    {
+      "id": "genie",
+      "name": "格聂之眼",
+      "aliases": [
+        "理塘格聂之眼",
+        "格聂之眼观景台",
+        "格聂南线格聂之眼"
+      ],
+      "site": "p29",
+      "highlight": "水面和草甸能衬出格聂东坡，拍日照金山前先查山体受光。",
+      "note": "格聂南线需要单独留出行车和停留时间。先确认当日通行及保护范围，别为拍照驶离允许道路。",
+      "info_url": "https://www.gzlt.gov.cn/ltfg/article/590297",
+      "info_published": "2024-06-03",
+      "rates": []
+    },
+    {
+      "id": "letong",
+      "name": "勒通古镇",
+      "aliases": [
+        "理塘勒通古镇",
+        "仁康古街",
+        "勒通古镇千户藏寨",
+        "千户藏寨"
+      ],
+      "site": "p28",
+      "highlight": "沿仁康古街看藏房和手工艺，阴天也适合慢拍。",
+      "note": "老街散步、进馆、租服装和旅拍分别核价，想进馆先问闭馆时间。",
+      "info_url": "https://www.gzlt.gov.cn/ltfg/article/592205",
+      "info_published": "2024-06-11",
+      "rates": []
+    },
+    {
+      "id": "gesaer",
+      "name": "格萨尔王城",
+      "aliases": [
+        "甘孜县格萨尔王城",
+        "甘孜格萨尔王城"
+      ],
+      "site": "p48",
+      "highlight": "以城楼、街巷和格萨尔文化展陈为主，可作阴天备选。",
+      "note": "在甘孜县城周边，别与康定混淆。临时展览和演出要另查排期与费用。",
+      "info_url": "https://www.ganzi.gov.cn/bmdt/article/673520",
+      "info_published": "2025-10-01",
       "rates": []
     }
   ]
