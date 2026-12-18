@@ -147,6 +147,24 @@ def _shortest(graph, origin, target):
     return None, []
 
 
+def _minutes_label(window):
+    """Keep a rounded zero lower bound from suggesting a zero-minute drive."""
+    if window is None:
+        return None
+    low, high = window
+    if high == 0:
+        return "同一公路接入点"
+    if low == 0:
+        return f"{high} 分钟内"
+    if high < 60:
+        return f"{low}–{high} 分钟"
+
+    def duration(n):
+        h, m = divmod(n, 60)
+        return (f"{h}小时" if h else "") + (f"{m}分" if m else "")
+    return duration(low) + "–" + duration(high)
+
+
 def _measures(cost, prefix=""):
     seconds, metres = cost or (None, None)
     # 90–125% of nominal driving time, rounded out to five-minute boundaries.
@@ -154,7 +172,7 @@ def _measures(cost, prefix=""):
     window = [(seconds * 9 // 3000) * 5, ((seconds + 239) // 240) * 5] if cost else None
     return {prefix+"metres": metres, prefix+"km": metres / 1000 if cost else None,
             prefix+"seconds": seconds, prefix+"minutes": (seconds + 30) // 60 if cost else None,
-            prefix+"minutes_range": window}
+            prefix+"minutes_range": window, prefix+"minutes_label": _minutes_label(window)}
 
 
 def _excessive_detour(a, b, metres):
