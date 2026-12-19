@@ -1,13 +1,15 @@
 """Offline one-way passenger-car budgets for explicitly supplied road legs."""
 import json
+from math import isfinite
 from pathlib import Path
+from unicodedata import normalize
 
 
 _FILE = Path(__file__).resolve().parent.parent / "references" / "road-tolls.json"
 
 
 def _key(name):
-    return "".join(name.split()).casefold()
+    return "".join(normalize("NFKC", name).split()).casefold()
 
 
 def _routes(data):
@@ -81,11 +83,24 @@ def quote_tolls(legs, vehicles=1, day=None):
     except (OSError, ValueError):
         result["unknown"] = ["缺高速费参考资料，请按导航显示的金额补充。"]
         return result
-    result.update(currency=data["currency"], vehicle_class=data["class"],
-                  checked=data["checked"], note=data["note"])
-    aliases = {_key(label): name for name, labels in data["aliases"].items()
-               for label in [name, *labels]}
-    pairs = _routes(data)
+    try:
+        # A missing fare or source is an incomplete catalogue, never a zero
+        # toll or a reason to substitute a shorter route without saying so.
+        for row in data["routes"]:
+            if (not all(type(row[k]) in (int, float) and isfinite(row[k]) for k in ("low","high"))
+                    or not 0 <= row["low"] <= row["high"] or len(row["stops"]) < 2
+                    or not all(row[k] for k in ("entry","exit","roads","source","refs","note"))
+                    or not all(data["sources"][ref]["url"].startswith(("https://","http://"))
+                               for ref in row["refs"])):
+                raise ValueError("incomplete toll quote")
+        aliases = {_key(label): name for name, labels in data["aliases"].items()
+                   for label in [name, *labels]}
+        pairs = _routes(data)
+        result.update(currency=data["currency"], vehicle_class=data["class"],
+                      checked=data["checked"], note=data["note"])
+    except (KeyError, TypeError, ValueError, IndexError, AttributeError, OverflowError):
+        result["unknown"] = ["高速费资料不完整，请按导航显示的金额补充。"]
+        return result
     normalized = [tuple(aliases.get(_key(s), s.strip()) for s in leg) for leg in legs]
     i = 0
     while i < len(normalized):

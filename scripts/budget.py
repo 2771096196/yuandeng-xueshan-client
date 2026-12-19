@@ -143,21 +143,24 @@ def _admission(items, included, people):
         rate = item["selected"]
         if not rate:
             continue
-        if "门票" not in included:
+        # A selected ticket or shuttle is already itemised for its exact
+        # passenger count. Do not also charge its all-adult reference.
+        booked = {fee["kind"] for fee in item["fees"] if fee.get("counted")}
+        if "门票" not in included and "ticket" not in booked:
             if rate.get("ticket") is None:
-                continue
-            base.append(_number(rate["ticket"]))
-        if "观光车" not in included and rate.get("shuttle") is not None:
+                continue  # Only the explicitly priced services can be quoted.
+            base.append(_number(rate["ticket"]) * people)
+        if "观光车" not in included and "shuttle" not in booked and rate.get("shuttle") is not None:
             price = _number(rate["shuttle"])
             if rate.get("required") is True:
-                base.append(price)
+                base.append(price * people)
             else:
                 base.append(Decimal(0))
-                optional += price
+                optional += price * people
     if not base:
         return None, None
-    low = sum(base) * people
-    return low, low + optional * people
+    low = sum(base)
+    return low, low + optional
 
 
 def _toll_quote(legs, vehicles, day):
@@ -171,6 +174,12 @@ def _toll_quote(legs, vehicles, day):
 
 def _selected_services(items, choices, names, included, people, vehicles, parking, driving, unknown, add):
     """Point-specific extras are separate from adult admission and shuttle tariffs."""
+    def key_for(row, fee):
+        # Only an explicit choice group is exclusive. Distinct uphill and
+        # downhill rides can share a kind without being alternatives.
+        option = fee.get("group") or (fee["kind"], fee["label"], fee["way"])
+        return row["id"], option
+
     chosen = {}
     lines = {}
     for request in choices:
@@ -191,13 +200,16 @@ def _selected_services(items, choices, names, included, people, vehicles, parkin
             unknown.append(row["name"] + " · 请确认具体入口和单程或往返，暂未加这项费用")
             continue
         entry = candidates[0]
+        if not row.get("visit_day") and (entry.get("valid_from") or entry.get("valid_until")):
+            unknown.append(row["name"] + " · 请提供游玩日期再核对" + entry["label"])
+            continue
         if entry.get("line") and lines.setdefault(row["id"], entry["line"]) != entry["line"]:
             raise ValueError(row["name"]+"的不同入口请分开比较，不能叠加收费。")
         units = vehicles if entry["unit"] == "car" else people
         count = request.get("count") if request.get("count") is not None else units
         if type(count) is not int or not 1 <= count <= units:
             raise ValueError("使用数量不能超过本次人数或车辆数。")
-        key = (row["id"], entry.get("group") or entry["kind"])
+        key = key_for(row, entry)
         if key in chosen and chosen[key] != (entry, count):
             raise ValueError(row["name"] + "有两种替代方案，请选一种，或分开比较。")
         chosen[key] = (entry, count)
@@ -209,7 +221,7 @@ def _selected_services(items, choices, names, included, people, vehicles, parkin
         for fee in row["fees"]:
             kind, label = fee["kind"], fee["label"]
             fee["counted"] = False
-            option = chosen.get((row["id"], fee.get("group") or kind))
+            option = chosen.get(key_for(row, fee))
             if option and option[0] is not fee:
                 continue
             if fee["status"] == "unavailable":
@@ -218,7 +230,7 @@ def _selected_services(items, choices, names, included, people, vehicles, parkin
                 continue
             if coverage[kind] in included or (kind == "parking" and (parking is not None or not driving)):
                 continue
-            if kind in ("ticket", "shuttle") and (row.get("selected") or {}).get(kind) is not None:
+            if not option and kind in ("ticket", "shuttle") and (row.get("selected") or {}).get(kind) is not None:
                 continue
             if not option and not (fee["status"] == "required" and fee["source_type"] == "official"
                                    and not fee.get("group") and row.get("visit_day")):
@@ -302,12 +314,17 @@ def lookup(places: list[str], day: str | None = None, people: int = 1,
     driving = transport in ("self_drive", "rental")
     if nights is None and days is not None:
         nights = days - 1
-    entries, names = _catalogue() if places or browse else ([], {})
+    entries, names = _catalogue() if places or visit_days or browse else ([], {})
     items, unknown, seen = [], [], set()
     dated = {}
     for key, stamp in (visit_days or {}).items():
-        for candidate in names.get(_name(key), {}).values():
-            dated.setdefault(candidate["id"], _day(stamp))
+        matches = names.get(_name(key), {})
+        if len(matches) != 1:
+            raise ValueError("请给入园日期指定一个已收录的具体景点。")
+        place = next(iter(matches.values()))
+        visit = _day(stamp)
+        if dated.setdefault(place["id"], visit) != visit:
+            raise ValueError(place["name"] + "有不同的入园日期，请按实际游览日分别估算。")
     for requested in places:
         matches = names.get(_name(requested), {})
         if not matches:
@@ -331,6 +348,9 @@ def lookup(places: list[str], day: str | None = None, people: int = 1,
     def unit(low, high):
         return str(low) if low == high else f"{low}–{high}"
 
+    services = []
+    _selected_services(items, fee_choices or [], names, included, people, vehicles, parking, driving,
+                       unknown, lambda *entry: services.append(entry))
     ticket_min, ticket_max = _admission(items, included, people)
     if ticket_min is not None:
         label = "观光车" if "门票" in included else "门票" if "观光车" in included else "门票与观光车"
@@ -338,7 +358,12 @@ def lookup(places: list[str], day: str | None = None, people: int = 1,
         if ticket_max > ticket_min:
             basis += "。低值仅含明确必选车费，高值含已列观光车"
         add(label, ticket_min, ticket_max, basis)
-    _selected_services(items, fee_choices or [], names, included, people, vehicles, parking, driving, unknown, add)
+    for entry in services:
+        add(*entry)
+    direct_entries = [_number(f["low"]) * f["count"] for item in items for f in item["fees"]
+                      if f.get("counted") and f["kind"] in ("ticket", "shuttle")]
+    if direct_entries:
+        ticket_min = (ticket_min or Decimal(0)) + sum(direct_entries)
     lodging = None
     if "住宿" not in included and not tolls_only:
         if nights:
@@ -390,6 +415,8 @@ def lookup(places: list[str], day: str | None = None, people: int = 1,
     for label, value in (("过路费", tolls), ("停车费", parking), ("其他费用", other)):
         if label in included or (tolls_only and label != "过路费"):
             continue
+        if label in ("过路费", "停车费") and transport in ("group", "transit"):
+            continue
         if value is not None:
             add(label, _number(value), _number(value), "按所填全队总额")
         elif label == "过路费" and driving and road_legs:
@@ -405,7 +432,7 @@ def lookup(places: list[str], day: str | None = None, people: int = 1,
                 unknown.extend(gaps)
         elif label != "其他费用" and journey and driving:
             unknown.append(label + "未计")
-    if oxygen_count:
+    if oxygen_count and not tolls_only:
         where, low, high = OXYGEN[oxygen_buy]
         add("便携氧气", Decimal(low)*oxygen_count, Decimal(high)*oxygen_count,
             f"全队 {oxygen_count} 罐 × 每罐 {low}–{high} 元（{where}）。同规格经验估价，非实时报价，非必需。")
