@@ -43,7 +43,7 @@ INSTALL_FILE = re.compile(
     r"scripts/(?:query|route|download_client|roadbook|notes|road_distance|budget|tolls)\.py|"
     r"references/(?:assistant|highland|video|portrait|cosplay|field-guide|"
     r"western-loops|hiking-photo|field-production|trip-wiki|western-terms|places|expense-notes)\.md|"
-    r"references/(?:trip-wiki|travel-roads|scenic-prices|road-tolls|place-index)\.json))"
+    r"references/(?:trip-wiki|travel-roads|scenic-prices|road-tolls|place-index|observation-graph)\.json))"
 )
 
 

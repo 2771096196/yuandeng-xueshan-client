@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "evidence": {
+    "site": {
+      "title": "具体观景点",
+      "meaning": "把别名对到同一个点，分清人站的地方、要看的山和实际入口。",
+      "source": "deploy/view_assistant/knowledge_tools.py:point_info · region highlight access peaks wiki_ids price_id",
+      "missing": "只有景区名时，先说清用哪个点作参考。"
+    },
+    "access": {
+      "title": "能在现场待多久",
+      "meaning": "把开放时段、换乘、步行和必须离开的时间放在一起，看能留多久。",
+      "source": "skills/yuandeng-weather/references/field-guide.md#先核对人能否到场，再排光线",
+      "missing": "还没确认开放或末班车，只能先比较景色和天气。"
+    },
+    "hourly": {
+      "title": "到场时的云和雨",
+      "meaning": "按所选预报、地点和北京时间逐小时看云量和降水，过了午夜查次日。",
+      "source": "skills/yuandeng-weather/scripts/query.py:selected_weather · model fetched hourly cloud_pct precip_mm",
+      "missing": "标明缺数据的时间，别当作晴天或擅自换来源。"
+    },
+    "wind": {
+      "title": "风和气温",
+      "meaning": "对照准备、拍摄和返程时段的风速与气温，保留单位。",
+      "source": "skills/yuandeng-weather/scripts/query.py:selected_weather · time wind_m_s temp_c",
+      "missing": "附近机位的风速只能作参考，不能代表湖面或山口。"
+    },
+    "night": {
+      "title": "同一晚的黑夜",
+      "meaning": "从当日日落算到次日日出，区分太阳落山和天完全黑下来的时刻。",
+      "source": "deploy/view_assistant/night_view.py:build · night_of dark_start dark_end",
+      "missing": "只知道日落时间，还不能确定天什么时候完全黑。"
+    },
+    "moonlight": {
+      "title": "月亮何时在天上",
+      "meaning": "同一晚核对月出、月落与当时月亮的位置，找出月亮还没升起或已经落下的时段。",
+      "source": "deploy/view_assistant/night_view.py:build · moonrise moonset moon_status moon_up_at_best",
+      "missing": "没有升落记录时核对月亮位置，不能把赏月结束当月落。"
+    },
+    "phase": {
+      "title": "月相和亮面",
+      "meaning": "月面被照亮的比例用来估计月光影响，还要看当时月亮是否在天上。",
+      "source": "brief_sky.py:summarize · phase illumination_pct",
+      "missing": "只能判断月亮的位置，不能确认月光有多亮。"
+    },
+    "horizon": {
+      "title": "目标能否越过山脊",
+      "meaning": "在同一地点、同一时刻，核对目标是否高出地平线和它所在方向的山脊。",
+      "source": "brief_sky.py:_visible · horizon_deg apparent_alt_deg",
+      "missing": "缺山脊高度时，只列天体位置，山会不会挡住还要核对。"
+    },
+    "sky_window": {
+      "title": "天体方向与时间",
+      "meaning": "把候选时段和取样时刻分开，方位与仰角只对应取样时刻。",
+      "source": "skills/yuandeng-weather/scripts/query.py:structured_day · sky_start sky_end sample_at azimuth_deg altitude_deg",
+      "missing": "只看到某一刻的数据，不能推成整晚都能看。"
+    },
+    "dark_window": {
+      "title": "无月又少云的时段",
+      "meaning": "把目标出现、天黑、月亮未升或已落与所选预报的少云时段取交集。",
+      "source": "deploy/view_assistant/night_view.py:build · model strict_windows note",
+      "missing": "没有连续满足条件的时段时，说清是月光、云雨还是资料不足。"
+    },
+    "galaxy_target": {
+      "title": "银河带还是银心",
+      "meaning": "核对目标是银河带还是银河最亮的中心区域，只有银河带时单独说明。",
+      "source": "brief_sky.py:summarize · core band galaxy",
+      "missing": "缺少目标类型，不能把银河方向说成银心方向。"
+    },
+    "shower": {
+      "title": "流星雨名称和高峰",
+      "meaning": "核对活动期和高峰的北京时间，辐射点是流星看起来散开的方向。",
+      "source": "brief_sky.py:_meteor · event peak_bjt radiant_up",
+      "missing": "年历没覆盖这个日期时，不推算高峰和能看到的颗数。"
+    },
+    "comet_orbit": {
+      "title": "彗星位置和亮度",
+      "meaning": "按名称核对星历覆盖日期、更新时间和预估亮度，再查当晚的位置。",
+      "source": "comet_brief.py:summarize · name source fetched magnitude",
+      "missing": "没有覆盖这一晚的星历，就不能确认位置或肉眼可见性。"
+    },
+    "peak": {
+      "title": "从这里能否看见山顶",
+      "meaning": "按观景点和山峰核对方向、仰角和前山遮挡，地形看得通还要再看云。",
+      "source": "deploy/view_assistant/forecast_tools.py:_peak_info · status bearing altitude_deg distance_km",
+      "missing": "缺视线资料时保留不确定性，不能直接说前山挡住了山顶。"
+    },
+    "gold_window": {
+      "title": "早晚哪一场有光",
+      "meaning": "对同一地点、同一座山分开核对日出和日落金山的受光起止时间。",
+      "source": "skills/yuandeng-weather/scripts/query.py:peak_window · period peak start end geometry",
+      "missing": "缺一场就标明哪一场待查，不能按另一场的结果推测。"
+    },
+    "cloud_path": {
+      "title": "云挡山还是挡光",
+      "meaning": "分别查观景点到山顶、太阳到山顶两段云量，核对来源和对应时刻。",
+      "source": "deploy/view_assistant/cards.py:_cloud_paths · path_model path_time cloud_path",
+      "missing": "哪段缺数据或没有所选来源就说明哪段未知，头顶晴也可能看不清山。"
+    },
+    "sunlit": {
+      "title": "照亮了多少山面",
+      "meaning": "这个比例表示某一刻朝向你的山面有多少被阳光照亮。",
+      "source": "skills/yuandeng-weather/scripts/query.py:structured_day · peak_id at face_lit_pct",
+      "missing": "缺受光面积时只能说明有光的时段，不能估算亮了多少。"
+    },
+    "support": {
+      "title": "有多少份预报看好金山",
+      "meaning": "云况支持率是参与计算的预报中符合条件的占比，需核对来源和更新时间。",
+      "source": "skills/yuandeng-weather/scripts/query.py:peak_window · cloud_support pct hits n fetched",
+      "missing": "缺数据、来源不符或资料过早时不报当前比例，保留可核验的条件。"
+    },
+    "sunlight": {
+      "title": "这里何时能看见太阳",
+      "meaning": "对照标准日出日落和太阳越过或落入前方山脊的时刻。",
+      "source": "skills/yuandeng-weather/scripts/query.py:structured_day · at ridge_at ridge_status",
+      "missing": "只给标准时刻，并说明尚不清楚前山会让太阳早落或晚升多久。"
+    },
+    "blue_time": {
+      "title": "天色转蓝的时段",
+      "meaning": "早蓝调在日出前，晚蓝调在日落后，分别看起止时间。",
+      "source": "skills/yuandeng-weather/scripts/query.py:structured_day · blue_am blue_pm blue_start blue_end",
+      "missing": "只有日出日落时间时，不猜天色转蓝的起止时间。"
+    },
+    "cloud_height": {
+      "title": "脚下有云还是人在云里",
+      "meaning": "用山谷里的云顶高度和观景点海拔作比较，再看眼前有没有雾。",
+      "source": "studio_grid.py:_sea_hour · valley_probe top_range_m station_grid valley_grid",
+      "missing": "只有总云量或高、中、低云分类时，无法确定云顶在脚下。"
+    },
+    "visibility": {
+      "title": "眼前看得清吗",
+      "meaning": "检查观景点同时段的能见度和降水，远山方向的云还需单独核对。",
+      "source": "studio_grid.py:_state · vis rain",
+      "missing": "没有能见度时，不能从云量直接推断能看多远。"
+    },
+    "water": {
+      "title": "湖面是否平静",
+      "meaning": "风小是等倒影的线索，结冰、水位和波纹还要看现场。",
+      "source": "skills/yuandeng-weather/references/field-guide.md#九寨沟想拍镜海倒影，晴天就够吗？能改用无人机吗？",
+      "missing": "没有湖面近况时，保留岸边、山景等不依赖倒影的构图。"
+    },
+    "setup": {
+      "title": "开拍前要留多久",
+      "meaning": "把集合、妆造、换装和布置器材的时间从能拍的时间里扣掉。",
+      "source": "skills/yuandeng-weather/references/field-production.md#川西 Cos 旅拍怎么选景、怎么排通告单？",
+      "missing": "准备时间不确定时，先保留最想拍的一组。"
+    },
+    "walk": {
+      "title": "走到哪里折返",
+      "meaning": "按同行者能走的时长、拍摄停留和回程接驳，倒推最晚折返时间。",
+      "source": "skills/yuandeng-weather/references/hiking-photo.md#长坪沟背相机徒步，走到枯树滩就回，还是去木骡子？",
+      "missing": "路况或回程时间没确认时，只列候选段，别承诺能走完全程。"
+    },
+    "road": {
+      "title": "实际走哪条路",
+      "meaning": "按顺序查每段公路里程、途经地和预计车程，接驳与步行另算。",
+      "source": "skills/yuandeng-weather/scripts/road_distance.py:_lookup · legs via access totals",
+      "missing": "缺一段时只列已查到的路段，不能拿直线距离补全程。"
+    },
+    "arrival": {
+      "title": "各站预计到达时间",
+      "meaning": "从出发时刻累加各段车程和中途停留，分清到接驳点与到观景点。",
+      "source": "deploy/view_assistant/road_skill.py:drive · stay_minutes eta arrival access",
+      "missing": "没有出发时刻或中间路段断开时，不把下站天气说成抵达时的天气。"
+    },
+    "detour": {
+      "title": "顺路加一站要多久",
+      "meaning": "查绕到候选点再接回原路线多出的公里和车程，拍摄与游玩另留时间。",
+      "source": "skills/yuandeng-weather/scripts/road_distance.py:_insertion · extra_km extra_minutes via",
+      "missing": "绕行资料不全时，只列备选地点，不把它算进原行程。"
+    },
+    "tickets": {
+      "title": "景点门票和接驳",
+      "meaning": "按实际入园日和景区查票价，区分必坐的观光车、可选项目和套票已含项目。",
+      "source": "skills/yuandeng-weather/scripts/budget.py:_quote · visit_day ticket shuttle required fees",
+      "missing": "只列能核对的费用，其他项目写明待查，不能按免费计算。"
+    },
+    "transport": {
+      "title": "路上要花多少钱",
+      "meaning": "自驾按往返里程、车辆数、油耗、油价和收费路段核算，跟团按报价及已含项目核算。",
+      "source": "skills/yuandeng-weather/scripts/budget.py:lookup · transport vehicles fuel_l_per_100km fuel_price toll_quote included",
+      "missing": "缺全程里程就先不计整趟油费，报价未含的项目分开列。"
+    },
+    "share": {
+      "title": "全程和人均花销",
+      "meaning": "结合人数、房间、住宿晚数和餐费，分开列全队与人均开销范围。",
+      "source": "skills/yuandeng-weather/scripts/budget.py:lookup · people lodging nights food_per_person totals per_person_low per_person_high unknown",
+      "missing": "标明估价假设和没算的项目，人数未知时先不平摊。"
+    }
+  },
+  "goals": {
+    "galaxy": {
+      "name": "银河与银心",
+      "needs": ["site", "access", "galaxy_target", "night", "moonlight", "phase", "horizon", "sky_window", "hourly", "dark_window"],
+      "ask": "你想拍银河带，还是一定要拍到银心？",
+      "why": "同一晚要等天黑、月亮未升或已落、云少，目标还得高出地平线和山脊。",
+      "action": "选能停留的时段，标清跨夜日期和方向，只有银河带的机会时别让人白等银心。",
+      "related": ["moon", "meteor", "comet"],
+      "references": ["assistant.md", "hiking-photo.md", "places.md"]
+    },
+    "moon": {
+      "name": "赏月与月下雪山",
+      "needs": ["site", "access", "moonlight", "phase", "horizon", "sky_window", "hourly", "peak"],
+      "ask": "只想赏月，还是想让月亮和某座雪山同框？",
+      "why": "月相说明亮暗，月亮升过山脊后还得看它与山顶的方向和高度差。",
+      "action": "核对同一时刻的方位与仰角，方向相差大时改拍月光下的山景。",
+      "related": ["galaxy", "golden", "blue"],
+      "references": ["assistant.md", "hiking-photo.md", "places.md"]
+    },
+    "meteor": {
+      "name": "流星雨",
+      "needs": ["site", "access", "shower", "night", "moonlight", "phase", "horizon", "sky_window", "hourly", "dark_window"],
+      "ask": "那晚最晚能等到几点？",
+      "why": "流星雨高峰未必赶得上当地黑夜，还要看辐射点是否越过山脊以及月光和云。",
+      "action": "选能停留且少云、月亮未升或已落的时段看开阔天空，不必只盯辐射点。",
+      "related": ["moon", "galaxy", "comet"],
+      "references": ["assistant.md", "hiking-photo.md", "field-guide.md"]
+    },
+    "comet": {
+      "name": "彗星",
+      "needs": ["site", "access", "comet_orbit", "night", "moonlight", "phase", "horizon", "sky_window", "hourly"],
+      "ask": "想找哪颗彗星，还是想看看当晚有什么可以拍？",
+      "why": "星历给出预计位置和亮度，天黑后还要看月光、云量和彗星能否越过山脊。",
+      "action": "按星历核对方向，优先选月亮未升或已落的少云时段，肉眼能否看见还需现场确认。",
+      "related": ["moon", "galaxy", "meteor"],
+      "references": ["assistant.md", "hiking-photo.md"]
+    },
+    "golden": {
+      "name": "日照金山",
+      "needs": ["site", "access", "peak", "gold_window", "hourly", "cloud_path", "sunlit", "support"],
+      "ask": "你准备从哪里看哪座雪山？",
+      "why": "山面要有阳光，人和山之间还得看得清，受光面积和云况支持率都不能当作看见金山的概率。",
+      "action": "在同一地点比较日出金山和日落金山，按能到场的时段选一场，并说明最大的变数。",
+      "related": ["blue", "reflection", "moon", "cloud_sea"],
+      "references": ["assistant.md", "hiking-photo.md", "field-guide.md", "place-index.json"]
+    },
+    "blue": {
+      "name": "早晚蓝调",
+      "needs": ["site", "access", "blue_time", "sunlight", "hourly", "wind", "setup"],
+      "ask": "你能赶早蓝调，还是只方便日落后拍？",
+      "why": "山脊会改变这里见到太阳的时刻，天色转蓝另有起止时间。",
+      "action": "想连拍日落和晚蓝调，先扣掉收拾器材和换位置的时间，再决定是否转场。",
+      "related": ["golden", "portrait", "moon"],
+      "references": ["assistant.md", "hiking-photo.md", "field-production.md"]
+    },
+    "cloud_sea": {
+      "name": "云海",
+      "needs": ["site", "access", "cloud_height", "visibility", "hourly", "sunlight"],
+      "ask": "你打算在哪个观景台看云海？",
+      "why": "谷底有云、云顶低于观景台且眼前看得清，才有机会看到脚下的云海。",
+      "action": "先核对山谷方向的云顶高度，再看计划停留时能否看清远山。",
+      "related": ["golden", "hiking", "blue"],
+      "references": ["field-guide.md", "hiking-photo.md", "places.md"]
+    },
+    "reflection": {
+      "name": "湖面倒影",
+      "needs": ["site", "access", "water", "wind", "hourly", "peak", "sunlight"],
+      "ask": "你想拍哪座山的倒影，还是有平静的湖面就可以？",
+      "why": "湖边风小、没有降水时仍要看水面，拍雪山倒影还得从岸边看得见山顶。",
+      "action": "例如在斯丁措和红海子之间选，可以比较抵达两处时的风雨，起风就改拍湖岸和远山。",
+      "related": ["golden", "portrait", "route"],
+      "references": ["places.md", "hiking-photo.md", "field-guide.md"]
+    },
+    "portrait": {
+      "name": "人像与角色旅拍",
+      "needs": ["site", "access", "setup", "sunlight", "wind", "hourly", "arrival"],
+      "ask": "这组照片最想保住哪个画面？",
+      "why": "人脸能照到阳光的时间和山顶亮起来的时间可能不同，换装也会占用拍摄时间。",
+      "action": "先按妆造和转场时间排主镜头，再留一组无需换点的备选构图。",
+      "related": ["blue", "golden", "reflection", "budget"],
+      "references": ["portrait.md", "cosplay.md", "field-production.md"]
+    },
+    "hiking": {
+      "name": "徒步与沿途拍摄",
+      "needs": ["site", "access", "walk", "arrival", "sunlight", "wind", "hourly", "visibility"],
+      "ask": "同行的人在类似海拔走多久比较轻松？",
+      "why": "能走到哪儿取决于同行节奏、沿途停留和返程接驳，天气只说明其中一部分。",
+      "action": "例如去长坪沟，先核对当日开放路段和回程安排，再从末班车倒推折返时间。",
+      "related": ["route", "cloud_sea", "reflection", "budget"],
+      "references": ["hiking-photo.md", "field-guide.md", "highland.md"]
+    },
+    "route": {
+      "name": "行程与沿途景点",
+      "needs": ["site", "road", "arrival", "access", "detour", "hourly", "wind"],
+      "ask": "你们能自己决定在哪里停、停多久吗？",
+      "why": "同一景点换个走法，抵达的日期和时刻就可能不同，得拿各自到场时的天气来比。",
+      "action": "例如从康定到新都桥，可分别查绕到红海子或斯丁措要多开多久，再按停留时间选一处。",
+      "related": ["budget", "hiking", "portrait", "golden"],
+      "references": ["western-loops.md", "places.md", "place-index.json", "travel-roads.json"]
+    },
+    "budget": {
+      "name": "整趟和人均花销",
+      "needs": ["site", "road", "tickets", "transport", "share"],
+      "ask": "这趟有几个人一起分摊车费和住宿费？",
+      "why": "车费随交通方式和里程变化，住宿按房间和晚数算，门票按实际入园人数和日期算。",
+      "action": "例如去双桥沟红杉林，按双桥沟入园日核对门票和观光车，再列全程、人均范围和未计费用。",
+      "related": ["route", "portrait", "hiking"],
+      "references": ["expense-notes.md", "scenic-prices.json", "road-tolls.json", "place-index.json"]
+    }
+  }
+}
