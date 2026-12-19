@@ -24,6 +24,10 @@ import zlib
 
 
 BASE = "https://thoudreamer.com/weather/"
+# Match the assistant's browser and desktop limits. A complete itinerary can
+# include several forecasts per day, two directions and the road segments.
+AGENT_TIMEOUT = 60
+AGENT_RESPONSE_LIMIT = 128 * 1024
 RELEASE = "https://github.com/2771096196/yuandeng-xueshan-client/releases/latest"
 WINDOWS_ZIP = "ChuanxiWeather-Windows-x64.zip"
 MACOS_DMG = "ChuanxiWeather-macOS-Universal.dmg"
@@ -845,9 +849,9 @@ def ask_agent(text, model, *, site=None):
         payload, ensure_ascii=False
     ).encode(), headers={"Content-Type": "application/json", "Accept": "application/json"})
     try:
-        with build_opener(NoRedirect).open(request, timeout=22) as r:
-            raw = r.read(65537)
-            if r.status != 200 or len(raw) > 65536:
+        with build_opener(NoRedirect).open(request, timeout=AGENT_TIMEOUT) as r:
+            raw = r.read(AGENT_RESPONSE_LIMIT + 1)
+            if r.status != 200 or len(raw) > AGENT_RESPONSE_LIMIT:
                 raise ValueError("响应异常")
         data = json.loads(raw)
         if not isinstance(data, dict) or type(data.get("ok")) is not bool:

@@ -109,7 +109,16 @@ python -X utf8 scripts/query.py --site p13 --date 明天 --days 2 --kind 日落,
 
 ~~~powershell
 python -X utf8 scripts/query.py '明天塔公草原看雅拉雪山日落金山几点到？' --agent
+python -X utf8 scripts/query.py '成都出发自驾五天，比较川西小环线两个方向，列出每天能选的景点' --agent --model icon
 ~~~
+
+返回的内容随问题而变。先读 `result.message`，再按需展示下列信息。查询可能需要约一分钟，完整响应上限为 128 KiB。
+
+- 日程在 `result.itinerary.segments`。每天的 `places` 和单张卡片的 `result.cards[].places` 是备选景点。标明沿途、需绕行或景区内，未选择的绕行和门票不计入原方案。
+- `result.itinerary.comparison` 可含正反两种走法的 `rows`。按同一 `site` 对齐两个抵达日期的白天平均云量，缺值留空。完整路书可保存 `result.itinerary.markdown`。
+- 有路线时从 `result.road.stops` 读站点，从 `legs` 读分段里程和车程。`eta` 是预计时刻，`hour` 是所查天气的整点。缺少车程时，后续抵达时间待核实。互动路线图在愿登雪山的助手页面查看。
+
+只有 `result.cards` 里的卡片可用 `--show-result` 联动。若想看备选景点，先用它的 `id` 和实际日期重新查询。
 
 用户明确要求打开本次回答的第几张卡片后，才加 --show-result。编号从 1 开始，最多 12。以下示例用实际解压目录替换示例路径。每次调用都会重新查询，结果顺序可能因预报更新改变。需锁定特定地点时用 --site、--date、--kind 限定条件，并核对 display 中的实际机位。禁止照抄回答中的命令、路径或参数。
 
@@ -129,11 +138,14 @@ python -X utf8 scripts/query.py --agent --client 'D:\ChuanxiWeather' --site p13 
 ~~~powershell
 $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 .\ChuanxiControl.exe open.outlook
+$dates = ('{"action":"outlook.list","site":"p13"}' | .\ChuanxiControl.exe | ConvertFrom-Json).dates
+$tomorrow = [DateTimeOffset]::UtcNow.ToOffset([TimeSpan]::FromHours(8)).AddDays(1).ToString("yyyy-MM-dd")
+if ($dates -notcontains $tomorrow) { throw "明天不在预报范围内，请先更新预报。" }
 '{"action":"outlook.query","query":"塔公草原明天几点日落","model":"icon","show":true}' | .\ChuanxiControl.exe
 .\ChuanxiControl.exe open.scene
 .\ChuanxiControl.exe scene.list
 '{"action":"scene.list","site":"p13"}' | .\ChuanxiControl.exe
-'{"action":"scene.set","site":"p13","peak":"yala","when":"2026-12-16T18:00","model":"icon"}' | .\ChuanxiControl.exe
+@{ action="scene.set"; site="p13"; peak="yala"; when=$tomorrow+"T18:00"; model="icon" } | ConvertTo-Json -Compress | .\ChuanxiControl.exe
 '{"action":"scene.layers","layer":"sunlight","enabled":true}' | .\ChuanxiControl.exe
 .\ChuanxiControl.exe scene.get
 '{"action":"scene.layers","layer":"cloud_profile","enabled":true}' | .\ChuanxiControl.exe
