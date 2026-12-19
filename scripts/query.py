@@ -659,11 +659,17 @@ def view_summary(value):
     return " · ".join(captions.get(part, part) for part in value.split(" · "))
 
 
-def peak_window(w):
+def peak_window(w, *, full_profile=False):
     result = compact(
         w,
         ("period", "peak", "start", "end", "geometry", "recommendation_grade", "recommendation_reason"),
     )
+    # The legacy hourly cloud_path starts with a whole column. Only the
+    # dedicated profile measures the camera ray at eye height.
+    profile = w.get("light_profile")
+    if isinstance(profile, dict) and profile:
+        result["light_profile"] = (profile if full_profile else
+                                   {k: v for k, v in profile.items() if k not in ("overhead_layers", "steps", "rays")})
     evidence = w.get("evidence") or {}
     if (
         w.get("geometry") in ("candidate", "view_uncertain")
@@ -1063,7 +1069,7 @@ def structured_day(site, row, windows, kinds, model):
                 result[kind]["summary"] = view_summary(result[kind]["summary"])
             if kind in ("morning", "evening"):
                 result[kind]["windows"] = [
-                    {**peak_window(w), **compact(w, ("peak_id", "at", "face_lit_pct", "path_time", "path_model",
+                    {**peak_window(w, full_profile=True), **compact(w, ("peak_id", "at", "face_lit_pct", "path_time", "path_model",
                                                       "cloud_path"))}
                     for w in windows if w["site_id"] == site["id"] and w["date"] == day and w["period"] == kind
                 ]
