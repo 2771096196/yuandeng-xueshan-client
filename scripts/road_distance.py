@@ -88,7 +88,20 @@ def _read(path, mtime_ns, size):
     # Scope the pair cache to this exact graph revision. A reverse lookup is
     # independent: an outbound leg may have used a one-way road.
     shortest = lru_cache(maxsize=512)(partial(_shortest, adjacency))
-    return shortest, stops, tuple(data["towns"]), meta
+    reverse = [[] for _ in nodes]
+    for u, edges in enumerate(adjacency):
+        for v, seconds, metres, name in edges:
+            reverse[v].append((u, seconds, metres, name))
+    anchors = {n for _, n in stops.values() if n is not None}
+
+    @lru_cache(maxsize=192)
+    def costs(origin, inbound):
+        # At most two traversals per leg for every station on the graph.
+        # Keep only the road anchors and exact costs, not a path per pair.
+        best, _ = _search(reverse if inbound else adjacency, origin)
+        return {n: best[n] for n in anchors if n in best}
+
+    return shortest, stops, tuple(data["towns"]), meta, costs
 
 
 def _graph():
@@ -126,7 +139,7 @@ def _major_roads(previous, origin, target):
     return [name for name in lengths if name in keep]
 
 
-def _shortest(graph, origin, target):
+def _search(graph, origin, target=None):
     # Match the map's lexicographic cost: elapsed seconds, then metres.
     # Distance, time and road labels always describe the same directed path.
     queue = [(0, 0, origin)]
@@ -137,14 +150,22 @@ def _shortest(graph, origin, target):
         if best[node] != (seconds, metres):
             continue
         if node == target:
-            return (seconds, metres), _major_roads(previous, origin, target)
+            break
         for nxt, cost, length, name in graph[node]:
             candidate = (seconds + cost, metres + length)
             if nxt not in best or candidate < best[nxt]:
                 best[nxt] = candidate
-                previous[nxt] = node, length, name
+                if target is not None:
+                    previous[nxt] = node, length, name
                 heappush(queue, (*candidate, nxt))
-    return None, []
+    return best, previous
+
+
+def _shortest(graph, origin, target):
+    best, previous = _search(graph, origin, target)
+    if target not in best:
+        return None, []
+    return best[target], _major_roads(previous, origin, target)
 
 
 def _minutes_label(window):
@@ -190,20 +211,30 @@ def _fail(code, **fields):
     return dict(ok=False, error=code, legs=[], **_measures(None, "total_"), **fields)
 
 
-def lookup(stops: list[str]):
-    """Return ordered road legs. A missing leg invalidates the whole-trip total."""
+def _validate(stops):
     if (type(stops) is not list or not 2 <= len(stops) <= 12
             or any(type(key) is not str or not 1 <= len(key) <= 80 for key in stops)):
-        return _fail("invalid_stops")
+        return None, _fail("invalid_stops")
     try:
-        shortest, catalogue, _, meta = _graph()
+        graph = _graph()
     except FileNotFoundError:
-        return _fail("road_graph_unavailable")
+        return None, _fail("road_graph_unavailable")
     except _INVALID:
-        return _fail("invalid_road_graph")
-    unknown = [i for i, key in enumerate(stops) if key not in catalogue]
+        return None, _fail("invalid_road_graph")
+    unknown = [i for i, key in enumerate(stops) if key not in graph[1]]
     if unknown:
-        return _fail("unknown_stop", indices=unknown)
+        return None, _fail("unknown_stop", indices=unknown)
+    return graph, None
+
+
+def lookup(stops: list[str]):
+    """Return ordered road legs. A missing leg invalidates the whole-trip total."""
+    graph, error = _validate(stops)
+    return error or _lookup(graph, stops)
+
+
+def _lookup(graph, stops):
+    shortest, catalogue, _, meta, _ = graph
     results = []
     for left, right in zip(stops, stops[1:]):
         a, origin = catalogue[left]
@@ -231,6 +262,116 @@ def lookup(stops: list[str]):
     return output
 
 
+_AUTO_SECONDS = 90 * 60
+_ALONG_NOTE = ("每个景点单独插入原路线，按额外行车时间排序。只算到道路接入点，"
+               "未计停车、游览、接驳和步行。多点同去请重算完整路线。")
+
+
+def _insertion(station, node, legs):
+    """Compare A→B with A→P→B on exactly the same directed time metric."""
+    best = None
+    if node is not None:
+        for i, leg, start, end, outbound, inbound in legs:
+            before, after = outbound.get(node), inbound.get(node)
+            if (before is None or after is None
+                    or _excessive_detour(start, station, before[1])
+                    or _excessive_detour(station, end, after[1])):
+                continue
+            seconds = before[0] + after[0] - leg["seconds"]
+            # The fastest path can be longer than a slower alternative.
+            # Keep the signed distance difference rather than inventing a zero.
+            metres = before[1] + after[1] - leg["metres"]
+            if best is None or (seconds, metres, i) < best[:3]:
+                best = seconds, metres, i, leg, before, after
+
+    row = dict(id=station["id"], label=station["label"], name=station["name"],
+               anchor=station["name"], mode=station["mode"], gap_m=station["gap_m"])
+    if best is None:
+        note = ("这里没有可用的道路接入点。" if node is None else
+                "到这里或返回原路线的车程还不完整，请用导航核对。")
+        return dict(row, via=[], leg_index=None, access="路线待确认", extra_km=None,
+                    extra_minutes=None, extra_seconds=None, note=note)
+    seconds, metres, index, leg, before, after = best
+    if station["mode"] == "access":
+        access = "需换乘"
+        note = "车程只算到" + (station["name"] or "接驳点") + "，到景点还需另留时间。"
+    elif seconds == metres == 0:
+        access = "沿途"
+        note = "经过附近道路，能否停车和步行距离需另查。"
+    else:
+        access = "需绕行"
+        note = ("换走较短的路，但用时更长。" if metres < 0 else
+                "绕行时间已含接回原路线的车程。")
+    return dict(row, via=[leg["from"],leg["to"]], leg_index=index, access=access,
+                extra_km=metres / 1000, extra_seconds=seconds,
+                extra_minutes=_measures((seconds,metres))["minutes_range"],
+                from_km=before[1] / 1000, to_km=after[1] / 1000, note=note)
+
+
+def along_route(stops, candidates=None, limit=8):
+    """Return optional stops only. The base route and its cost stay unchanged.
+
+    With explicit station IDs, include all distinct requested places, including
+    those sharing a park entrance or lacking data. Automatically suggested
+    points exclude duplicate road anchors, distant diversions and missing roads.
+    """
+    if type(limit) is not int or not 1 <= limit <= 100:
+        return _fail("invalid_limit", items=[])
+    explicit = candidates is not None
+    if explicit and (type(candidates) is not list or len(candidates)>160
+                     or any(type(k) is not str or not 1 <= len(k) <= 80 for k in candidates)):
+        return _fail("invalid_candidates", items=[])
+    graph, error = _validate(stops)
+    if error:
+        return dict(error, items=[])
+    _, catalogue, towns, _, costs = graph
+    result = _lookup(graph, stops)
+    legs = []
+    for i, leg in enumerate(result["legs"]):
+        if not leg["ok"]:
+            continue
+        start, a = catalogue[leg["from"]]
+        end, b = catalogue[leg["to"]]
+        legs.append((i,leg,start,end,costs(a,False),costs(b,True)))
+    ids = dict.fromkeys(candidates) if explicit else catalogue
+    existing = {catalogue[k][1] for k in stops}
+    rows = []
+    for key in ids:
+        if key in towns or key in stops or key not in catalogue:
+            continue
+        station, node = catalogue[key]
+        if not explicit and (node is None or node in existing or station["label"] in stops):
+            continue
+        item = _insertion(station, node, legs)
+        if explicit or (item["extra_seconds"] is not None and item["extra_seconds"] <= _AUTO_SECONDS):
+            rows.append(item)
+    rows.sort(key=lambda r: (r["extra_seconds"] is None, r["extra_seconds"], r["extra_km"],
+                             r["mode"]=="access", r["gap_m"] is None, r["gap_m"], r["id"]))
+    if not explicit:
+        unique = {}
+        for row in rows:
+            unique.setdefault(catalogue[row["id"]][1], row)
+        rows = list(unique.values())[:limit]
+    else:
+        unknown = [i for i,k in enumerate(candidates) if k not in catalogue or k in towns]
+        if unknown:
+            result["unknown_candidate_indices"] = unknown
+    # Only decorate returned candidates, never build the road graph from text.
+    index_path = _SKILL / "references/place-index.json"
+    if index_path.is_file():
+        index = json.loads(index_path.read_text(encoding="utf-8-sig"))["places"]
+        for row in rows:
+            info = index.get(row["id"])
+            if info:
+                row["place"] = {k:info[k] for k in ("name","tags","highlight","wiki_ids","price_id","peaks")}
+    result.update(items=rows, max_extra_minutes=None if explicit else _AUTO_SECONDS//60,
+                  scope=_ALONG_NOTE + ("" if explicit else
+                      f"只列预计多开不超过 {_AUTO_SECONDS//60} 分钟的地点，同一公路接入点只列一处，最多 {limit} 处。"))
+    if not result["ok"]:
+        result["scope"] += "原路线有缺段，只比较有完整道路资料的分段。"
+    return result
+
+
 class _Parser(argparse.ArgumentParser):
     def error(self, message):
         raise ValueError("invalid arguments")
@@ -238,16 +379,31 @@ class _Parser(argparse.ArgumentParser):
 
 def main(argv=None):
     parser = _Parser(description="用随包路网估算车程，不能用于导航。", allow_abbrev=False)
-    group = parser.add_mutually_exclusive_group(required=True)
+    group = parser.add_mutually_exclusive_group()
     group.add_argument("--places", action="store_true", help="列出可用的城镇名")
     group.add_argument("--stops", nargs="+", help="按行程顺序输入 2 到 12 个机位 ID 或城镇名")
+    parser.add_argument("--along", nargs="*", help="查沿途景点。例 --along 康定 新都桥")
+    parser.add_argument("--candidates", nargs="+", help="只比较这些机位 ID，包含较远地点和缺少车程的地点")
+    parser.add_argument("--limit", type=int, help="自动推荐最多显示几处，默认 8")
     try:
         args = parser.parse_args(argv)
+        if args.along is None:
+            if args.candidates or args.limit is not None or not (args.places or args.stops):
+                parser.error("missing mode")
+        elif args.places or (args.stops and args.along and args.candidates):
+            parser.error("ambiguous route")
     except ValueError:
         result = _fail("invalid_arguments")
     else:
         try:
-            result = {"ok": True, "places": list(_graph()[2])} if args.places else lookup(args.stops)
+            if args.along is not None:
+                requested = args.candidates
+                if args.stops and args.along:
+                    requested = args.along
+                result = along_route(args.stops or args.along, requested,
+                                     args.limit if args.limit is not None else 8)
+            else:
+                result = {"ok": True, "places": list(_graph()[2])} if args.places else lookup(args.stops)
         except FileNotFoundError:
             result = _fail("road_graph_unavailable")
         except _INVALID:

@@ -1,0 +1,2814 @@
+{
+  "version": 1,
+  "places": {
+    "p36": {
+      "name": "九寨沟-五花海",
+      "region": "九寨沟·达古·阿坝方向",
+      "aliases": [
+        "五花海",
+        "九寨沟五花海"
+      ],
+      "highlight": "透过斑斓的湖水，能看清水底交错的倒木。",
+      "tags": [
+        "湖泊",
+        "彩林",
+        "倒木"
+      ],
+      "wiki_ids": [
+        "P17",
+        "T03",
+        "T07"
+      ],
+      "access": "",
+      "elevation_m": 2464,
+      "peaks": [],
+      "price_id": "jiuzhai",
+      "nearby": [
+        "p37",
+        "p38",
+        "p59"
+      ],
+      "inside_park": true
+    },
+    "p37": {
+      "name": "长海",
+      "region": "九寨沟·达古·阿坝方向",
+      "aliases": [
+        "九寨沟长海",
+        "则查洼沟长海"
+      ],
+      "highlight": "狭长的湖面伸向深谷，两岸的森林一路延伸到远山。",
+      "tags": [
+        "湖泊",
+        "森林",
+        "山谷"
+      ],
+      "wiki_ids": [
+        "T07",
+        "T17"
+      ],
+      "access": "",
+      "elevation_m": 3074,
+      "peaks": [],
+      "price_id": "jiuzhai",
+      "nearby": [
+        "p36",
+        "p38",
+        "p59"
+      ],
+      "inside_park": true
+    },
+    "p38": {
+      "name": "黄龙五彩池",
+      "region": "九寨沟·达古·阿坝方向",
+      "aliases": [
+        "黄龙沟五彩池",
+        "松潘五彩池",
+        "黄龙景区五彩池",
+        "黄龙风景区"
+      ],
+      "highlight": "俯看层层彩池，浅色的池边把蓝绿湖水分成一格格。",
+      "tags": [
+        "彩池",
+        "栈道",
+        "徒步"
+      ],
+      "wiki_ids": [
+        "T04",
+        "T05"
+      ],
+      "access": "",
+      "elevation_m": 3558,
+      "peaks": [],
+      "price_id": "huanglong",
+      "nearby": [
+        "p36",
+        "p37",
+        "p59"
+      ],
+      "inside_park": true
+    },
+    "p39": {
+      "name": "达古冰川4860观景台",
+      "region": "九寨沟·达古·阿坝方向",
+      "aliases": [
+        "达古冰川",
+        "达古 4860 观景台",
+        "达古冰川景区",
+        "达古冰川4860"
+      ],
+      "highlight": "冰川融水汇成了泪湖，湖面解冻时能看见一抹蓝。",
+      "tags": [
+        "冰川",
+        "湖泊",
+        "索道"
+      ],
+      "wiki_ids": [
+        "T18",
+        "R14"
+      ],
+      "access": "",
+      "elevation_m": 4836,
+      "peaks": [],
+      "price_id": "dagu",
+      "nearby": [
+        "p42"
+      ],
+      "inside_park": true
+    },
+    "p42": {
+      "name": "叠溪海子",
+      "region": "九寨沟·达古·阿坝方向",
+      "aliases": [
+        "茂县叠溪"
+      ],
+      "highlight": "两岸山坡陡峭，碧绿的湖水沿着峡谷拐了个弯。",
+      "tags": [
+        "湖泊",
+        "峡谷",
+        "G213"
+      ],
+      "wiki_ids": [],
+      "access": "G213",
+      "elevation_m": 2327,
+      "peaks": [],
+      "price_id": "diexihai",
+      "nearby": [
+        "p39"
+      ],
+      "inside_park": false
+    },
+    "p43": {
+      "name": "若尔盖花湖观景台",
+      "region": "九寨沟·达古·阿坝方向",
+      "aliases": [
+        "若尔盖花湖",
+        "花湖观景平台",
+        "花湖观景台"
+      ],
+      "highlight": "草甸和浅水交错，仔细看水草间有没有水鸟。",
+      "tags": [
+        "湿地",
+        "草甸",
+        "水鸟"
+      ],
+      "wiki_ids": [
+        "P10",
+        "R05"
+      ],
+      "access": "G213 / G248",
+      "elevation_m": 3475,
+      "peaks": [],
+      "price_id": "huahu",
+      "nearby": [
+        "p44",
+        "p46",
+        "p47"
+      ],
+      "inside_park": false
+    },
+    "p44": {
+      "name": "黄河九曲第一湾-观景台",
+      "region": "九寨沟·达古·阿坝方向",
+      "aliases": [
+        "唐克黄河九曲第一湾",
+        "九曲第一湾",
+        "黄河九曲第一湾",
+        "九曲黄河第一湾"
+      ],
+      "highlight": "傍晚从高处俯看，夕阳会把黄河的大弯照亮。",
+      "tags": [
+        "日落",
+        "河湾",
+        "草原",
+        "观景台"
+      ],
+      "wiki_ids": [
+        "P10",
+        "R05"
+      ],
+      "access": "",
+      "elevation_m": 3445,
+      "peaks": [],
+      "price_id": "jiuqu",
+      "nearby": [
+        "p43",
+        "p46",
+        "p47"
+      ],
+      "inside_park": false
+    },
+    "p45": {
+      "name": "莲宝叶则扎尕尔措",
+      "region": "九寨沟·达古·阿坝方向",
+      "aliases": [
+        "扎尕尔措",
+        "莲宝叶则扎尕尔措景区",
+        "莲宝叶则",
+        "莲宝叶则景区"
+      ],
+      "highlight": "锯齿般的石峰围着湖，水面平静时倒影格外分明。",
+      "tags": [
+        "湖泊",
+        "石峰",
+        "倒影"
+      ],
+      "wiki_ids": [
+        "R05",
+        "R06"
+      ],
+      "access": "",
+      "elevation_m": 4248,
+      "peaks": [],
+      "price_id": "lianbaoyeze",
+      "nearby": [],
+      "inside_park": false
+    },
+    "p46": {
+      "name": "红原月亮湾",
+      "region": "九寨沟·达古·阿坝方向",
+      "aliases": [
+        "白河月亮湾"
+      ],
+      "highlight": "白河在草原上绕出一道弯，从高处看像弯月。",
+      "tags": [
+        "草原",
+        "河湾",
+        "日落"
+      ],
+      "wiki_ids": [
+        "P10",
+        "R23"
+      ],
+      "access": "G248",
+      "elevation_m": 3492,
+      "peaks": [],
+      "price_id": "hongyuan",
+      "nearby": [
+        "p43",
+        "p44",
+        "p47"
+      ],
+      "inside_park": false
+    },
+    "p47": {
+      "name": "格尔底寺",
+      "region": "九寨沟·达古·阿坝方向",
+      "aliases": [
+        "郎木寺四川侧",
+        "郎木格尔底寺"
+      ],
+      "highlight": "寺院依山而建，层层屋顶背后就是峡谷。",
+      "tags": [
+        "寺院",
+        "建筑",
+        "峡谷"
+      ],
+      "wiki_ids": [],
+      "access": "",
+      "elevation_m": 3369,
+      "peaks": [],
+      "price_id": "geerdi",
+      "nearby": [
+        "p43",
+        "p44",
+        "p46"
+      ],
+      "inside_park": false
+    },
+    "p59": {
+      "name": "松潘古城",
+      "region": "九寨沟·达古·阿坝方向",
+      "aliases": [
+        "松州古城",
+        "松潘城"
+      ],
+      "highlight": "城门楼下是老街，穿城而过的流水串起一座座小桥。",
+      "tags": [
+        "古城",
+        "老街",
+        "建筑"
+      ],
+      "wiki_ids": [
+        "R05"
+      ],
+      "access": "G213",
+      "elevation_m": 2873,
+      "peaks": [],
+      "price_id": "songpan",
+      "nearby": [
+        "p36",
+        "p37",
+        "p38"
+      ],
+      "inside_park": false
+    },
+    "p22": {
+      "name": "四姑娘山猫鼻梁",
+      "region": "四姑娘山·毕棚沟方向",
+      "aliases": [
+        "猫鼻梁",
+        "猫鼻梁观景点",
+        "猫鼻梁观景台"
+      ],
+      "highlight": "先找最高的幺妹峰，再向右看一字排开的姐妹峰。",
+      "tags": [
+        "雪山",
+        "全景",
+        "日落",
+        "观景台"
+      ],
+      "wiki_ids": [
+        "P06",
+        "P15",
+        "X09"
+      ],
+      "access": "G350",
+      "elevation_m": 3433,
+      "peaks": [
+        "幺妹峰",
+        "四姑娘山大峰",
+        "四姑娘山二峰"
+      ],
+      "price_id": "maobiliang",
+      "nearby": [
+        "p23",
+        "p24",
+        "p25",
+        "p58"
+      ],
+      "inside_park": false
+    },
+    "p23": {
+      "name": "双桥沟红杉林",
+      "region": "四姑娘山·毕棚沟方向",
+      "aliases": [
+        "双桥沟沟底红杉林",
+        "双桥沟",
+        "四姑娘山双桥沟"
+      ],
+      "highlight": "秋天红杉转黄，透过树干能看到山谷深处。",
+      "tags": [
+        "彩林",
+        "山谷",
+        "观光车",
+        "亲子"
+      ],
+      "wiki_ids": [
+        "T01",
+        "T02",
+        "R01",
+        "R02",
+        "R08"
+      ],
+      "access": "四姑娘山镇",
+      "elevation_m": 3851,
+      "peaks": [],
+      "price_id": "shuangqiao",
+      "nearby": [
+        "p22",
+        "p24",
+        "p25",
+        "p58"
+      ],
+      "inside_park": true
+    },
+    "p24": {
+      "name": "长坪沟喇嘛寺保护站",
+      "region": "四姑娘山·毕棚沟方向",
+      "aliases": [
+        "喇嘛寺保护站",
+        "长坪沟喇嘛寺",
+        "长坪沟",
+        "四姑娘山长坪沟"
+      ],
+      "highlight": "沿长坪沟往里看，幺妹峰从两侧山坡之间探出来。",
+      "tags": [
+        "森林",
+        "徒步",
+        "雪山",
+        "栈道"
+      ],
+      "wiki_ids": [
+        "T08",
+        "T12"
+      ],
+      "access": "四姑娘山镇",
+      "elevation_m": 3441,
+      "peaks": [
+        "四姑娘山二峰",
+        "幺妹峰"
+      ],
+      "price_id": "changping",
+      "nearby": [
+        "p22",
+        "p23",
+        "p25",
+        "p58"
+      ],
+      "inside_park": true
+    },
+    "p25": {
+      "name": "海子沟锅庄坪",
+      "region": "四姑娘山·毕棚沟方向",
+      "aliases": [
+        "锅庄坪",
+        "海子沟锅庄坪草甸",
+        "海子沟",
+        "四姑娘山海子沟"
+      ],
+      "highlight": "开阔的草甸适合拍全景，从大峰一直望到幺妹峰。",
+      "tags": [
+        "草甸",
+        "徒步",
+        "雪山",
+        "全景"
+      ],
+      "wiki_ids": [],
+      "access": "四姑娘山镇",
+      "elevation_m": 3499,
+      "peaks": [
+        "四姑娘山大峰",
+        "四姑娘山二峰",
+        "幺妹峰"
+      ],
+      "price_id": "haizi",
+      "nearby": [
+        "p22",
+        "p23",
+        "p24",
+        "p58"
+      ],
+      "inside_park": true
+    },
+    "p40": {
+      "name": "毕棚沟上海子",
+      "region": "四姑娘山·毕棚沟方向",
+      "aliases": [
+        "上海子",
+        "毕棚沟内上海子"
+      ],
+      "highlight": "沿着山谷看，两侧的林子一直铺到岩壁下。",
+      "tags": [
+        "森林",
+        "山谷",
+        "徒步"
+      ],
+      "wiki_ids": [
+        "T06",
+        "T15",
+        "T17",
+        "X08"
+      ],
+      "access": "毕棚沟游客中心",
+      "elevation_m": 3574,
+      "peaks": [],
+      "price_id": "bipeng",
+      "nearby": [
+        "p41",
+        "p62",
+        "p61",
+        "p60"
+      ],
+      "inside_park": true
+    },
+    "p41": {
+      "name": "古尔沟景区",
+      "region": "四姑娘山·毕棚沟方向",
+      "aliases": [
+        "古尔沟",
+        "理县古尔沟"
+      ],
+      "highlight": "山谷里有温泉，秋天还可以看满山红叶。",
+      "tags": [
+        "温泉",
+        "红叶",
+        "山谷"
+      ],
+      "wiki_ids": [],
+      "access": "G317",
+      "elevation_m": 2230,
+      "peaks": [],
+      "price_id": "guergou",
+      "nearby": [
+        "p40",
+        "p62",
+        "p61",
+        "p60"
+      ],
+      "inside_park": false
+    },
+    "p58": {
+      "name": "卧龙神树坪",
+      "region": "四姑娘山·毕棚沟方向",
+      "aliases": [
+        "神树坪",
+        "卧龙中华大熊猫苑神树坪基地",
+        "卧龙中华大熊猫苑",
+        "神树坪基地"
+      ],
+      "highlight": "这里能看大熊猫吃竹子，也能观察它们怎样爬树。",
+      "tags": [
+        "大熊猫",
+        "亲子",
+        "动物"
+      ],
+      "wiki_ids": [],
+      "access": "",
+      "elevation_m": 1753,
+      "peaks": [],
+      "price_id": "wolong",
+      "nearby": [
+        "p22",
+        "p23",
+        "p24",
+        "p25"
+      ],
+      "inside_park": true
+    },
+    "p60": {
+      "name": "朴头二道桥",
+      "region": "理小路",
+      "aliases": [
+        "朴头镇二道桥",
+        "理小路理县入口",
+        "理小路入口",
+        "理县二道桥",
+        "朴头",
+        "二道桥"
+      ],
+      "highlight": "两条山谷在朴头交会，从这里望向理小路的峡谷。",
+      "tags": [
+        "山谷",
+        "公路",
+        "理小路"
+      ],
+      "wiki_ids": [
+        "R08",
+        "R04"
+      ],
+      "access": "G662",
+      "elevation_m": 2011,
+      "peaks": [],
+      "price_id": "lixiao",
+      "nearby": [
+        "p40",
+        "p41",
+        "p62",
+        "p61",
+        "p63",
+        "p64",
+        "p65",
+        "p66",
+        "p67",
+        "p68",
+        "p69",
+        "p70",
+        "p71",
+        "p72",
+        "p73"
+      ],
+      "inside_park": false
+    },
+    "p61": {
+      "name": "毕棚沟庄房村",
+      "region": "理小路",
+      "aliases": [
+        "庄房村",
+        "理县庄房村"
+      ],
+      "highlight": "山脚下的村落沿河谷铺开，清晨看阳光慢慢下移。",
+      "tags": [
+        "村庄",
+        "河谷",
+        "理小路"
+      ],
+      "wiki_ids": [
+        "R08",
+        "R04"
+      ],
+      "access": "G662",
+      "elevation_m": 2230,
+      "peaks": [],
+      "price_id": "zhuangfang",
+      "nearby": [
+        "p40",
+        "p41",
+        "p62",
+        "p60",
+        "p63",
+        "p64",
+        "p65",
+        "p66",
+        "p67",
+        "p68",
+        "p69",
+        "p70",
+        "p71",
+        "p72",
+        "p73"
+      ],
+      "inside_park": false
+    },
+    "p62": {
+      "name": "毕棚沟游客中心",
+      "region": "理小路",
+      "aliases": [
+        "毕棚沟游客服务中心",
+        "毕棚沟沟口",
+        "毕棚沟景区门口",
+        "毕棚沟景区游客中心"
+      ],
+      "highlight": "从沟口望进去，近处的树林衬出层层山坡。",
+      "tags": [
+        "游客中心",
+        "山谷",
+        "理小路"
+      ],
+      "wiki_ids": [
+        "T06",
+        "T15",
+        "T17"
+      ],
+      "access": "G662",
+      "elevation_m": 2271,
+      "peaks": [],
+      "price_id": "bipeng",
+      "nearby": [
+        "p40",
+        "p41",
+        "p61",
+        "p60",
+        "p63",
+        "p64",
+        "p65",
+        "p66",
+        "p67",
+        "p68",
+        "p69",
+        "p70",
+        "p71",
+        "p72",
+        "p73"
+      ],
+      "inside_park": false
+    },
+    "p63": {
+      "name": "凉台沟口·阳光情人谷",
+      "region": "理小路",
+      "aliases": [
+        "凉台沟口",
+        "阳光情人谷",
+        "凉台沟",
+        "凉台沟口阳光情人谷",
+        "凉台沟情人谷"
+      ],
+      "highlight": "两侧山坡在谷口收拢，适合用溪流把视线引向远山。",
+      "tags": [
+        "溪流",
+        "山谷",
+        "理小路"
+      ],
+      "wiki_ids": [
+        "R08",
+        "R04"
+      ],
+      "access": "G662",
+      "elevation_m": 2627,
+      "peaks": [],
+      "price_id": "liangtaigou",
+      "nearby": [
+        "p60",
+        "p61",
+        "p62",
+        "p64",
+        "p65",
+        "p66",
+        "p67",
+        "p68",
+        "p69",
+        "p70",
+        "p71",
+        "p72",
+        "p73"
+      ],
+      "inside_park": false
+    },
+    "p64": {
+      "name": "飞天瀑布段",
+      "region": "理小路",
+      "aliases": [
+        "理小路飞天瀑布",
+        "飞天瀑布"
+      ],
+      "highlight": "顺着山崖找飞天瀑布，竖着拍更能看出落差。",
+      "tags": [
+        "瀑布",
+        "岩壁",
+        "理小路"
+      ],
+      "wiki_ids": [
+        "R08",
+        "R04"
+      ],
+      "access": "G662",
+      "elevation_m": 3198,
+      "peaks": [],
+      "price_id": "feitian",
+      "nearby": [
+        "p60",
+        "p61",
+        "p62",
+        "p63",
+        "p65",
+        "p66",
+        "p67",
+        "p68",
+        "p69",
+        "p70",
+        "p71",
+        "p72",
+        "p73"
+      ],
+      "inside_park": false
+    },
+    "p65": {
+      "name": "岩之友营地",
+      "region": "理小路",
+      "aliases": [
+        "岩之友"
+      ],
+      "highlight": "用林缘做前景，留出山谷由近到远的层次。",
+      "tags": [
+        "森林",
+        "山谷",
+        "理小路"
+      ],
+      "wiki_ids": [
+        "R08",
+        "R04"
+      ],
+      "access": "G662",
+      "elevation_m": 3328,
+      "peaks": [],
+      "price_id": "yanzhiyou",
+      "nearby": [
+        "p60",
+        "p61",
+        "p62",
+        "p63",
+        "p64",
+        "p66",
+        "p67",
+        "p68",
+        "p69",
+        "p70",
+        "p71",
+        "p72",
+        "p73"
+      ],
+      "inside_park": false
+    },
+    "p66": {
+      "name": "原始森林瀑布段",
+      "region": "理小路",
+      "aliases": [
+        "红石滩原始森林瀑布",
+        "森林瀑布",
+        "原始森林瀑布"
+      ],
+      "highlight": "树影里找一段亮水，流水和深色密林正好相衬。",
+      "tags": [
+        "森林",
+        "瀑布",
+        "理小路"
+      ],
+      "wiki_ids": [
+        "R08",
+        "R04"
+      ],
+      "access": "G662",
+      "elevation_m": 3362,
+      "peaks": [],
+      "price_id": "forestfalls",
+      "nearby": [
+        "p60",
+        "p61",
+        "p62",
+        "p63",
+        "p64",
+        "p65",
+        "p67",
+        "p68",
+        "p69",
+        "p70",
+        "p71",
+        "p72",
+        "p73"
+      ],
+      "inside_park": false
+    },
+    "p67": {
+      "name": "雷神王瀑布",
+      "region": "理小路",
+      "aliases": [
+        "雷神王",
+        "理小路雷神王瀑布"
+      ],
+      "highlight": "水量足时看瀑布顺崖而下，近看水雾和岩壁。",
+      "tags": [
+        "瀑布",
+        "岩壁",
+        "理小路"
+      ],
+      "wiki_ids": [
+        "R08",
+        "R04"
+      ],
+      "access": "G662",
+      "elevation_m": 3451,
+      "peaks": [],
+      "price_id": "leishenwang",
+      "nearby": [
+        "p60",
+        "p61",
+        "p62",
+        "p63",
+        "p64",
+        "p65",
+        "p66",
+        "p68",
+        "p69",
+        "p70",
+        "p71",
+        "p72",
+        "p73"
+      ],
+      "inside_park": false
+    },
+    "p68": {
+      "name": "理小路红石滩段",
+      "region": "理小路",
+      "aliases": [
+        "理小路红石滩",
+        "凉台沟红石滩",
+        "理县红石滩",
+        "红石滩",
+        "红石滩段"
+      ],
+      "highlight": "沿沟散落的红石与冷色溪水，阴天也适合拍细节。",
+      "tags": [
+        "红石",
+        "溪流",
+        "理小路"
+      ],
+      "wiki_ids": [
+        "R08",
+        "R04"
+      ],
+      "access": "G662",
+      "elevation_m": 3442,
+      "peaks": [],
+      "price_id": "hongshitan",
+      "nearby": [
+        "p60",
+        "p61",
+        "p62",
+        "p63",
+        "p64",
+        "p65",
+        "p66",
+        "p67",
+        "p69",
+        "p70",
+        "p71",
+        "p72",
+        "p73"
+      ],
+      "inside_park": false
+    },
+    "p69": {
+      "name": "大二普",
+      "region": "理小路",
+      "aliases": [
+        "大二普沟",
+        "大二浦",
+        "大二铺",
+        "大二普营地",
+        "大二普草甸"
+      ],
+      "highlight": "草甸顺着溪谷展开，留一小个人影就能衬出山高。",
+      "tags": [
+        "草甸",
+        "溪流",
+        "人像",
+        "理小路"
+      ],
+      "wiki_ids": [
+        "R08",
+        "R04"
+      ],
+      "access": "G662",
+      "elevation_m": 3838,
+      "peaks": [],
+      "price_id": "daerpu",
+      "nearby": [
+        "p60",
+        "p61",
+        "p62",
+        "p63",
+        "p64",
+        "p65",
+        "p66",
+        "p67",
+        "p68",
+        "p70",
+        "p71",
+        "p72",
+        "p73"
+      ],
+      "inside_park": false
+    },
+    "p70": {
+      "name": "结斯乡向花村",
+      "region": "理小路",
+      "aliases": [
+        "向花村",
+        "结斯向花村"
+      ],
+      "highlight": "房屋散在溪谷两侧，远处的坡地一层压着一层。",
+      "tags": [
+        "村庄",
+        "溪谷",
+        "理小路"
+      ],
+      "wiki_ids": [
+        "R08",
+        "R04"
+      ],
+      "access": "G662",
+      "elevation_m": 3037,
+      "peaks": [],
+      "price_id": "xianghua",
+      "nearby": [
+        "p60",
+        "p61",
+        "p62",
+        "p63",
+        "p64",
+        "p65",
+        "p66",
+        "p67",
+        "p68",
+        "p69",
+        "p71",
+        "p72",
+        "p73"
+      ],
+      "inside_park": false
+    },
+    "p71": {
+      "name": "结斯沟长河坝",
+      "region": "理小路",
+      "aliases": [
+        "长河坝",
+        "结斯长河坝"
+      ],
+      "highlight": "沿河看山坡的转折，河水和村庄可以一起入画。",
+      "tags": [
+        "河谷",
+        "村庄",
+        "理小路"
+      ],
+      "wiki_ids": [
+        "R08",
+        "R04"
+      ],
+      "access": "G662",
+      "elevation_m": 2983,
+      "peaks": [],
+      "price_id": "changheba",
+      "nearby": [
+        "p60",
+        "p61",
+        "p62",
+        "p63",
+        "p64",
+        "p65",
+        "p66",
+        "p67",
+        "p68",
+        "p69",
+        "p70",
+        "p72",
+        "p73"
+      ],
+      "inside_park": false
+    },
+    "p72": {
+      "name": "结斯乡",
+      "region": "理小路",
+      "aliases": [
+        "小金结斯",
+        "结斯"
+      ],
+      "highlight": "从山间村落望向河谷，傍晚能看山影缓缓爬上坡。",
+      "tags": [
+        "村庄",
+        "山谷",
+        "理小路"
+      ],
+      "wiki_ids": [
+        "R08",
+        "R04"
+      ],
+      "access": "G662",
+      "elevation_m": 2770,
+      "peaks": [],
+      "price_id": "jiesi",
+      "nearby": [
+        "p60",
+        "p61",
+        "p62",
+        "p63",
+        "p64",
+        "p65",
+        "p66",
+        "p67",
+        "p68",
+        "p69",
+        "p70",
+        "p71",
+        "p73"
+      ],
+      "inside_park": false
+    },
+    "p73": {
+      "name": "结斯沟口理小路驿站",
+      "region": "理小路",
+      "aliases": [
+        "结斯沟口",
+        "理小路驿站",
+        "陈麻子桥附近",
+        "陈麻子桥",
+        "结斯沟口驿站"
+      ],
+      "highlight": "结斯沟在这里接入大河谷，适合回望一路走来的群山。",
+      "tags": [
+        "山谷",
+        "驿站",
+        "理小路"
+      ],
+      "wiki_ids": [
+        "R08",
+        "R04"
+      ],
+      "access": "G350",
+      "elevation_m": 2488,
+      "peaks": [],
+      "price_id": "jiesi_station",
+      "nearby": [
+        "p60",
+        "p61",
+        "p62",
+        "p63",
+        "p64",
+        "p65",
+        "p66",
+        "p67",
+        "p68",
+        "p69",
+        "p70",
+        "p71",
+        "p72"
+      ],
+      "inside_park": false
+    },
+    "honghaizi": {
+      "name": "红海子",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "康定红海子",
+        "S434 红海子",
+        "S434红海子"
+      ],
+      "highlight": "风停时，湖面能映出对岸一排尖尖的山顶。",
+      "tags": [
+        "湖泊",
+        "倒影",
+        "雪山",
+        "人像",
+        "S434"
+      ],
+      "wiki_ids": [
+        "C01",
+        "R15",
+        "X03",
+        "X11"
+      ],
+      "access": "S434",
+      "elevation_m": 4131,
+      "peaks": [],
+      "price_id": "honghaizi",
+      "nearby": [
+        "p02",
+        "p03",
+        "p06",
+        "p05",
+        "yuzixi",
+        "xinduqiao",
+        "p01",
+        "p20"
+      ],
+      "inside_park": false,
+      "field_notes": [
+        {
+          "source": "小红书点点 · 引用的笔记摘录",
+          "author": "Cece",
+          "title": "红海子｜S434路边天空之镜，30块值不值？",
+          "display_date": "11-23",
+          "lesson": "从允许停留的高处先看湖面与远山，再决定是否付费下到湖边拍前景。湖边骑马、道具等另外询价。",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "xinduqiao": {
+      "name": "新都桥",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "新都桥镇",
+        "镇区河谷"
+      ],
+      "highlight": "傍晚的斜阳掠过河谷，白杨和藏房一半明一半暗。",
+      "tags": [
+        "河谷",
+        "白杨",
+        "藏房",
+        "日落",
+        "人像"
+      ],
+      "wiki_ids": [
+        "C02",
+        "P14",
+        "R10",
+        "R11",
+        "R15",
+        "R18",
+        "R19",
+        "R20",
+        "R22",
+        "X02",
+        "X05",
+        "X06",
+        "X07"
+      ],
+      "access": "新都桥附近",
+      "elevation_m": 3469,
+      "peaks": [],
+      "price_id": "xinduqiao",
+      "nearby": [
+        "p05",
+        "p06",
+        "yuzixi",
+        "honghaizi",
+        "p03",
+        "p01",
+        "p04",
+        "p08",
+        "p09",
+        "p13",
+        "tagong"
+      ],
+      "inside_park": false
+    },
+    "p02": {
+      "name": "S434 笔架山段 · 中谷村",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "中谷村",
+        "笔架山段",
+        "康定中谷村",
+        "S434中谷村"
+      ],
+      "highlight": "中谷村藏在山谷里，公路和溪流一路相伴。",
+      "tags": [
+        "河谷",
+        "溪流",
+        "公路",
+        "S434"
+      ],
+      "wiki_ids": [
+        "C01",
+        "X02",
+        "X03",
+        "X17",
+        "X19"
+      ],
+      "access": "S434",
+      "elevation_m": 3104,
+      "peaks": [],
+      "price_id": "p02",
+      "nearby": [
+        "honghaizi",
+        "p03",
+        "p06",
+        "p01",
+        "p20"
+      ],
+      "inside_park": false
+    },
+    "p03": {
+      "name": "康定机场观景台",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "康定机场雪山观景台",
+        "机场观景台",
+        "康定机场"
+      ],
+      "highlight": "天气通透时，往南能望见一整排贡嘎群山。",
+      "tags": [
+        "雪山",
+        "全景",
+        "机场"
+      ],
+      "wiki_ids": [
+        "R03",
+        "R19"
+      ],
+      "access": "康定机场观景台附近",
+      "elevation_m": 4309,
+      "peaks": [
+        "贡嘎主峰",
+        "小贡嘎",
+        "勒多曼因",
+        "爱德嘉峰",
+        "那玛峰",
+        "中山峰"
+      ],
+      "price_id": "p03",
+      "nearby": [
+        "p02",
+        "honghaizi",
+        "p06",
+        "p05",
+        "yuzixi",
+        "xinduqiao",
+        "p01",
+        "p20"
+      ],
+      "inside_park": false
+    },
+    "p04": {
+      "name": "居里寺垭口",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "居里寺山口",
+        "居里寺一带"
+      ],
+      "highlight": "山路在草坡上来回折转，远处是河谷里的村庄。",
+      "tags": [
+        "山口",
+        "草坡",
+        "河谷",
+        "公路"
+      ],
+      "wiki_ids": [],
+      "access": "",
+      "elevation_m": 3669,
+      "peaks": [],
+      "price_id": "p04",
+      "nearby": [
+        "xinduqiao",
+        "yuzixi",
+        "p08",
+        "p09",
+        "p13",
+        "tagong"
+      ],
+      "inside_park": false
+    },
+    "p05": {
+      "name": "折多山口",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "折多山垭口",
+        "折多山"
+      ],
+      "highlight": "山口两侧地势陡然落下，适合看云雾翻过山脊。",
+      "tags": [
+        "山口",
+        "云雾",
+        "公路",
+        "G318"
+      ],
+      "wiki_ids": [
+        "P01",
+        "R03",
+        "R12",
+        "R23",
+        "X04"
+      ],
+      "access": "G318",
+      "elevation_m": 4312,
+      "peaks": [],
+      "price_id": "zheduo",
+      "nearby": [
+        "p06",
+        "yuzixi",
+        "honghaizi",
+        "p03",
+        "xinduqiao",
+        "p01"
+      ],
+      "inside_park": false
+    },
+    "p06": {
+      "name": "斯丁措",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "斯汀措",
+        "斯丁错",
+        "斯丁措天空之镜",
+        "斯汀错",
+        "stc"
+      ],
+      "highlight": "湖面一静，天上的云和水里的山就能同框。",
+      "tags": [
+        "湖泊",
+        "倒影",
+        "人像",
+        "机场路"
+      ],
+      "wiki_ids": [
+        "R03",
+        "C01",
+        "X11"
+      ],
+      "access": "斯丁措附近",
+      "elevation_m": 4231,
+      "peaks": [],
+      "price_id": "sidingcuo",
+      "nearby": [
+        "p02",
+        "honghaizi",
+        "p03",
+        "p05",
+        "yuzixi",
+        "xinduqiao",
+        "p01",
+        "p20"
+      ],
+      "inside_park": false,
+      "field_notes": [
+        {
+          "source": "小红书点点 · 引用的笔记摘录",
+          "author": "树荫下的一米阳光",
+          "title": "成都自驾冷嘎措3日游（避免高原反应）",
+          "display_date": "09-28",
+          "lesson": "把红海子、机场方向和斯丁措作为 S434 沿途候选。若下午还要换乘去冷嘎措，应先留出返程再删减白天停留。",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "p08": {
+      "name": "泽桑拉空中花园",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "泽桑拉",
+        "泽桑拉空中花园观景点"
+      ],
+      "highlight": "从小贡嘎望向贡嘎主峰，草坡后是连绵的雪山。",
+      "tags": [
+        "草坡",
+        "雪山",
+        "全景"
+      ],
+      "wiki_ids": [],
+      "access": "",
+      "elevation_m": 4183,
+      "peaks": [
+        "贡嘎主峰",
+        "勒多曼因",
+        "小贡嘎",
+        "嘉子峰",
+        "爱德嘉峰"
+      ],
+      "price_id": "p08",
+      "nearby": [
+        "xinduqiao",
+        "yuzixi",
+        "p04",
+        "p09",
+        "p13",
+        "tagong"
+      ],
+      "inside_park": false
+    },
+    "p14": {
+      "name": "海螺沟四号营地",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "海螺沟 4 号营地",
+        "四号营地",
+        "海螺沟4号营地",
+        "海螺沟"
+      ],
+      "highlight": "从贡嘎东侧仰望，冰川顺着陡峭的山谷向下延伸。",
+      "tags": [
+        "冰川",
+        "雪山",
+        "索道"
+      ],
+      "wiki_ids": [
+        "P04",
+        "P11",
+        "T13",
+        "R13"
+      ],
+      "access": "磨西古镇",
+      "elevation_m": 3532,
+      "peaks": [
+        "贡嘎主峰"
+      ],
+      "price_id": "hailuogou",
+      "nearby": [
+        "p19"
+      ],
+      "inside_park": true
+    },
+    "p15": {
+      "name": "冷嘎措",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "冷嘎错",
+        "冷嘎措湖边",
+        "冷噶措",
+        "冷噶错"
+      ],
+      "highlight": "清晨风小时，可以等一等贡嘎主峰的倒影。",
+      "tags": [
+        "湖泊",
+        "雪山",
+        "倒影",
+        "日照金山"
+      ],
+      "wiki_ids": [
+        "P18",
+        "X01",
+        "X10",
+        "X14",
+        "X15",
+        "X16"
+      ],
+      "access": "",
+      "elevation_m": 4534,
+      "peaks": [
+        "贡嘎主峰",
+        "那玛峰",
+        "中山峰"
+      ],
+      "price_id": "lenggacuo",
+      "nearby": [
+        "p16",
+        "p17"
+      ],
+      "inside_park": false,
+      "field_notes": [
+        {
+          "source": "小红书点点 · 引用的笔记摘录",
+          "author": "O.O",
+          "title": "普通游客能到达的4个离贡嘎最近的垭口part1",
+          "display_date": "10-29",
+          "lesson": "A 线停车按车记，B 线面包车按人记。先确认到哪个入口；再分别问下车点到垭口、湖边回垭口的费用。",
+          "checked": "2026-12-19"
+        },
+        {
+          "source": "小红书点点 · 引用的笔记摘录",
+          "author": "猫大大",
+          "title": "冷嘎措｜真正新手友好的徒步线路！可腐败",
+          "display_date": "06-28",
+          "lesson": "帮木吉德有一次未收停车费的记录，和另一篇按车收费的记录不同，不能预设所有停车点都收费。",
+          "checked": "2026-12-19"
+        },
+        {
+          "source": "小红书点点 · 引用的笔记摘录",
+          "author": "多比比比比",
+          "title": "冷嘎措A/B线攻略总结",
+          "display_date": "11-29",
+          "lesson": "B 线先坐面包车再走到垭口。从垭口下到湖边以后，返程还有上坡。问清要不要骑马以及具体路段。",
+          "checked": "2026-12-19"
+        },
+        {
+          "source": "小红书点点 · 引用的笔记摘录",
+          "author": "Lindabell🍚",
+          "title": "冷嘎措b线上a线下全程无爬坡穷鬼攻略",
+          "display_date": "10-19",
+          "lesson": "跨入口路线涉及另一侧接人。若车辆留在上山口，需要把司机、接驳安排和返程路程单独核清。",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "p16": {
+      "name": "子梅垭口",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "贡嘎子梅垭口"
+      ],
+      "highlight": "往东北看贡嘎主峰，有机会拍到云海托起雪山。",
+      "tags": [
+        "山口",
+        "雪山",
+        "云海",
+        "日照金山"
+      ],
+      "wiki_ids": [
+        "P01",
+        "P03",
+        "P13",
+        "P15",
+        "X15"
+      ],
+      "access": "",
+      "elevation_m": 4557,
+      "peaks": [
+        "贡嘎主峰",
+        "那玛峰",
+        "勒多曼因",
+        "嘉子峰"
+      ],
+      "price_id": "zimeiyakou",
+      "nearby": [
+        "p15",
+        "p17"
+      ],
+      "inside_park": false
+    },
+    "p17": {
+      "name": "雅哈垭口",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "贡嘎雅哈垭口"
+      ],
+      "highlight": "向东看，离垭口约十一公里的勒多曼因峰格外醒目。",
+      "tags": [
+        "山口",
+        "雪山",
+        "山脊"
+      ],
+      "wiki_ids": [
+        "P05"
+      ],
+      "access": "",
+      "elevation_m": 4566,
+      "peaks": [
+        "勒多曼因"
+      ],
+      "price_id": "yahayakou",
+      "nearby": [
+        "p15",
+        "p16"
+      ],
+      "inside_park": false
+    },
+    "p18": {
+      "name": "牛背山日出观景点",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "牛背山",
+        "牛背山日出"
+      ],
+      "highlight": "清晨看云海迎着日出变色，回望西南还能找贡嘎。",
+      "tags": [
+        "山顶",
+        "日出",
+        "云海",
+        "雪山"
+      ],
+      "wiki_ids": [
+        "P07",
+        "P09"
+      ],
+      "access": "",
+      "elevation_m": 3650,
+      "peaks": [
+        "贡嘎主峰",
+        "田海子山",
+        "爱德嘉峰",
+        "中山峰",
+        "嘉子峰"
+      ],
+      "price_id": "niubeishan",
+      "nearby": [
+        "p57",
+        "p19"
+      ],
+      "inside_park": false
+    },
+    "p19": {
+      "name": "磨西古镇",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "磨西",
+        "磨西老街"
+      ],
+      "highlight": "顺着老街的青石板路，能找到一座百年教堂。",
+      "tags": [
+        "古镇",
+        "老街",
+        "建筑"
+      ],
+      "wiki_ids": [
+        "R13"
+      ],
+      "access": "S434",
+      "elevation_m": 1588,
+      "peaks": [],
+      "price_id": "p19",
+      "nearby": [
+        "p14",
+        "p57",
+        "p18"
+      ],
+      "inside_park": false
+    },
+    "p20": {
+      "name": "木格措湖",
+      "region": "贡嘎·牛背山·折多山",
+      "aliases": [
+        "木格措",
+        "野人海",
+        "康定情歌景区",
+        "木格措景区",
+        "康定木格措"
+      ],
+      "highlight": "金色沙滩伸进高山湖泊，适合拍人和水边的碎光。",
+      "tags": [
+        "湖泊",
+        "沙滩",
+        "人像",
+        "倒影"
+      ],
+      "wiki_ids": [
+        "T14",
+        "T20",
+        "R17"
+      ],
+      "access": "木格措景区入口",
+      "elevation_m": 3781,
+      "peaks": [],
+      "price_id": "mugecuo",
+      "nearby": [
+        "p01",
+        "p02",
+        "honghaizi",
+        "p03",
+        "p06"
+      ],
+      "inside_park": true
+    },
+    "tagong": {
+      "name": "塔公",
+      "region": "塔公·墨石·雅拉方向",
+      "aliases": [
+        "塔公寺附近",
+        "塔公镇",
+        "塔公寺"
+      ],
+      "highlight": "从塔公寺看起，留意屋檐上方起伏的草坡。",
+      "tags": [
+        "寺院",
+        "草坡",
+        "人文"
+      ],
+      "wiki_ids": [
+        "C02",
+        "T14",
+        "R06",
+        "R11",
+        "R19",
+        "R22",
+        "X07"
+      ],
+      "access": "G248",
+      "elevation_m": 3728,
+      "peaks": [],
+      "price_id": "tagongtemple",
+      "nearby": [
+        "xinduqiao",
+        "yuzixi",
+        "p04",
+        "p08",
+        "p09",
+        "p13",
+        "p11",
+        "p10",
+        "p12",
+        "p07",
+        "p53"
+      ],
+      "inside_park": false
+    },
+    "yuzixi": {
+      "name": "鱼子西",
+      "region": "塔公·墨石·雅拉方向",
+      "aliases": [
+        "鱼子西观景台",
+        "鱼子西山脊"
+      ],
+      "highlight": "站在山脊上，往东北找雅拉，转向东南看小贡嘎。",
+      "tags": [
+        "山脊",
+        "雪山",
+        "日落",
+        "全景"
+      ],
+      "wiki_ids": [
+        "T19",
+        "R10",
+        "R15",
+        "X12",
+        "X17",
+        "X18"
+      ],
+      "access": "鱼子西附近",
+      "elevation_m": 4207,
+      "peaks": [
+        "雅拉雪山",
+        "小贡嘎",
+        "嘉子峰",
+        "勒多曼因",
+        "那玛峰",
+        "中山峰",
+        "贡嘎主峰"
+      ],
+      "price_id": "yuzixi",
+      "nearby": [
+        "p05",
+        "p06",
+        "honghaizi",
+        "p03",
+        "xinduqiao",
+        "p01",
+        "p04",
+        "p08",
+        "p09",
+        "p13",
+        "tagong",
+        "p11",
+        "p10",
+        "p12",
+        "p07",
+        "p53"
+      ],
+      "inside_park": false,
+      "field_notes": [
+        {
+          "source": "小红书点点 · 引用的笔记摘录",
+          "author": "云端牧歌",
+          "title": "鱼子西，4200米的顶级景色",
+          "display_date": "11-13",
+          "lesson": "新都桥镇和山顶的路面条件可能不同。先问上山交通和下山时间，再决定是否安排日落。",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    "p07": {
+      "name": "墨石公园",
+      "region": "塔公·墨石·雅拉方向",
+      "aliases": [
+        "道孚墨石公园",
+        "八美石林",
+        "墨石公园景区"
+      ],
+      "highlight": "灰黑的石林衬着草地，斜阳下棱角格外清楚。",
+      "tags": [
+        "石林",
+        "草地",
+        "人像"
+      ],
+      "wiki_ids": [
+        "X11"
+      ],
+      "access": "",
+      "elevation_m": 3595,
+      "peaks": [],
+      "price_id": "moshi",
+      "nearby": [
+        "p13",
+        "p11",
+        "p10",
+        "tagong",
+        "yuzixi",
+        "p09",
+        "p12",
+        "p53"
+      ],
+      "inside_park": true
+    },
+    "p09": {
+      "name": "八郎生都观景台",
+      "region": "塔公·墨石·雅拉方向",
+      "aliases": [
+        "八郎生都",
+        "360 度八郎观景台",
+        "八郎生都观景平台"
+      ],
+      "highlight": "宽阔的山顶适合拍全景，雅拉雪山在东偏北。",
+      "tags": [
+        "山顶",
+        "雪山",
+        "全景",
+        "日落"
+      ],
+      "wiki_ids": [
+        "T19",
+        "R15"
+      ],
+      "access": "",
+      "elevation_m": 4209,
+      "peaks": [
+        "雅拉雪山",
+        "笔架山Ⅱ峰",
+        "小贡嘎",
+        "嘉子峰"
+      ],
+      "price_id": "balangshengdu",
+      "nearby": [
+        "xinduqiao",
+        "yuzixi",
+        "p04",
+        "p08",
+        "p13",
+        "tagong",
+        "p11",
+        "p10",
+        "p12",
+        "p07",
+        "p53"
+      ],
+      "inside_park": false
+    },
+    "p10": {
+      "name": "木雅大寺",
+      "region": "塔公·墨石·雅拉方向",
+      "aliases": [
+        "塔公木雅大寺"
+      ],
+      "highlight": "把镜头拉近，雅拉雪山仿佛就立在寺院背后。",
+      "tags": [
+        "寺院",
+        "雪山",
+        "建筑"
+      ],
+      "wiki_ids": [
+        "R15"
+      ],
+      "access": "木雅大寺附近",
+      "elevation_m": 3906,
+      "peaks": [
+        "雅拉雪山"
+      ],
+      "price_id": "muyadasi",
+      "nearby": [
+        "p13",
+        "p11",
+        "tagong",
+        "yuzixi",
+        "p09",
+        "p12",
+        "p07",
+        "p53"
+      ],
+      "inside_park": false
+    },
+    "p11": {
+      "name": "姑弄村",
+      "region": "塔公·墨石·雅拉方向",
+      "aliases": [
+        "塔公姑弄村",
+        "姑弄村溪边"
+      ],
+      "highlight": "溪水绕过草地，拍人像时可以把河湾留在身后。",
+      "tags": [
+        "溪流",
+        "草地",
+        "人像"
+      ],
+      "wiki_ids": [],
+      "access": "姑弄村附近",
+      "elevation_m": 3848,
+      "peaks": [],
+      "price_id": "p11",
+      "nearby": [
+        "p13",
+        "p10",
+        "tagong",
+        "yuzixi",
+        "p09",
+        "p12",
+        "p07",
+        "p53"
+      ],
+      "inside_park": false
+    },
+    "p12": {
+      "name": "雅拉雪山观景台",
+      "region": "塔公·墨石·雅拉方向",
+      "aliases": [
+        "亚拉雪山观景台",
+        "云绕亚拉"
+      ],
+      "highlight": "离雅拉山顶直线约七公里，适合细看山脊的纹理。",
+      "tags": [
+        "雪山",
+        "山脊",
+        "观景台"
+      ],
+      "wiki_ids": [
+        "X13"
+      ],
+      "access": "雅拉雪山观景台附近",
+      "elevation_m": 4469,
+      "peaks": [
+        "雅拉雪山",
+        "小贡嘎",
+        "嘉子峰",
+        "勒多曼因"
+      ],
+      "price_id": "yala",
+      "nearby": [
+        "p13",
+        "p11",
+        "p10",
+        "tagong",
+        "yuzixi",
+        "p09",
+        "p07",
+        "p53"
+      ],
+      "inside_park": false
+    },
+    "p13": {
+      "name": "塔公草原",
+      "region": "塔公·墨石·雅拉方向",
+      "aliases": [
+        "塔公大草原",
+        "塔公草原观景点"
+      ],
+      "highlight": "拍雅拉时多留些草地，让小小的人影衬出山高。",
+      "tags": [
+        "草原",
+        "雪山",
+        "人像"
+      ],
+      "wiki_ids": [
+        "C02",
+        "C04",
+        "T14",
+        "R06",
+        "R11",
+        "R19",
+        "R22",
+        "X07",
+        "X11"
+      ],
+      "access": "塔公草原附近",
+      "elevation_m": 3737,
+      "peaks": [
+        "雅拉雪山"
+      ],
+      "price_id": "tagong_grassland",
+      "nearby": [
+        "xinduqiao",
+        "yuzixi",
+        "p04",
+        "p08",
+        "p09",
+        "tagong",
+        "p11",
+        "p10",
+        "p12",
+        "p07",
+        "p53"
+      ],
+      "inside_park": false
+    },
+    "p53": {
+      "name": "龙灯草原",
+      "region": "塔公·墨石·雅拉方向",
+      "aliases": [
+        "道孚龙灯草原"
+      ],
+      "highlight": "草坡一直延伸到远山，云影掠过时明暗层次最丰富。",
+      "tags": [
+        "草原",
+        "云影",
+        "人像"
+      ],
+      "wiki_ids": [],
+      "access": "G350",
+      "elevation_m": 3849,
+      "peaks": [],
+      "price_id": "longdeng",
+      "nearby": [
+        "p13",
+        "p11",
+        "p10",
+        "tagong",
+        "yuzixi",
+        "p09",
+        "p12",
+        "p07"
+      ],
+      "inside_park": false
+    },
+    "p30": {
+      "name": "洛绒牛场",
+      "region": "亚丁景区",
+      "aliases": [
+        "亚丁洛绒牛场",
+        "洛绒牧场",
+        "稻城亚丁洛绒牛场"
+      ],
+      "highlight": "溪流穿过牛场，顺着草甸往西南看就是央迈勇。",
+      "tags": [
+        "草甸",
+        "溪流",
+        "雪山",
+        "徒步"
+      ],
+      "wiki_ids": [
+        "P02",
+        "T10",
+        "T11",
+        "T21",
+        "R17"
+      ],
+      "access": "亚丁游客中心",
+      "elevation_m": 4174,
+      "peaks": [
+        "央迈勇",
+        "仙乃日",
+        "夏诺多吉"
+      ],
+      "price_id": "yading",
+      "nearby": [
+        "p31",
+        "p32",
+        "p33"
+      ],
+      "inside_park": true
+    },
+    "p31": {
+      "name": "牛奶海",
+      "region": "亚丁景区",
+      "aliases": [
+        "亚丁牛奶海",
+        "稻城亚丁牛奶海"
+      ],
+      "highlight": "日光下，湖边一圈乳白渐渐过渡到湖心的蓝绿。",
+      "tags": [
+        "湖泊",
+        "雪山",
+        "徒步",
+        "长线"
+      ],
+      "wiki_ids": [
+        "T11",
+        "T21",
+        "R17"
+      ],
+      "access": "亚丁游客中心",
+      "elevation_m": 4480,
+      "peaks": [
+        "仙乃日",
+        "夏诺多吉"
+      ],
+      "price_id": "yading",
+      "nearby": [
+        "p30",
+        "p32",
+        "p33"
+      ],
+      "inside_park": true
+    },
+    "p32": {
+      "name": "亚丁珍珠海",
+      "region": "亚丁景区",
+      "aliases": [
+        "卓玛拉措",
+        "珍珠海",
+        "稻城亚丁珍珠海"
+      ],
+      "highlight": "风静时，仙乃日的倒影就落在林间这一汪湖水里。",
+      "tags": [
+        "湖泊",
+        "倒影",
+        "雪山",
+        "短线"
+      ],
+      "wiki_ids": [
+        "T09",
+        "T16"
+      ],
+      "access": "亚丁游客中心",
+      "elevation_m": 4159,
+      "peaks": [
+        "仙乃日"
+      ],
+      "price_id": "yading",
+      "nearby": [
+        "p30",
+        "p31",
+        "p33"
+      ],
+      "inside_park": true
+    },
+    "p33": {
+      "name": "亚丁冲古寺",
+      "region": "亚丁景区",
+      "aliases": [
+        "冲古寺",
+        "亚丁景区冲古寺",
+        "稻城亚丁冲古寺"
+      ],
+      "highlight": "寺院藏在林间，往东南看可以找夏诺多吉。",
+      "tags": [
+        "寺院",
+        "森林",
+        "雪山"
+      ],
+      "wiki_ids": [
+        "T10",
+        "T16",
+        "R14"
+      ],
+      "access": "亚丁游客中心",
+      "elevation_m": 4002,
+      "peaks": [
+        "仙乃日",
+        "夏诺多吉"
+      ],
+      "price_id": "yading",
+      "nearby": [
+        "p30",
+        "p31",
+        "p32"
+      ],
+      "inside_park": true
+    },
+    "p29": {
+      "name": "格聂之眼",
+      "region": "格聂山系",
+      "aliases": [
+        "理塘格聂之眼"
+      ],
+      "highlight": "草地里的小水塘像一只眼睛，远处是格聂主峰。",
+      "tags": [
+        "草地",
+        "湖泊",
+        "雪山",
+        "格聂南线"
+      ],
+      "wiki_ids": [
+        "C07"
+      ],
+      "access": "",
+      "elevation_m": 3893,
+      "peaks": [
+        "格聂主峰"
+      ],
+      "price_id": "genie",
+      "nearby": [
+        "p28",
+        "p35",
+        "p34"
+      ],
+      "inside_park": false
+    },
+    "p28": {
+      "name": "理塘勒通古镇",
+      "region": "318 海子山·理塘段",
+      "aliases": [
+        "勒通古镇",
+        "理塘千户藏寨",
+        "理塘勒通古镇景区"
+      ],
+      "highlight": "千户藏寨的小巷弯弯曲曲，老屋门窗值得细看。",
+      "tags": [
+        "古镇",
+        "藏寨",
+        "老街"
+      ],
+      "wiki_ids": [
+        "P08",
+        "R12",
+        "R16",
+        "R21",
+        "R22"
+      ],
+      "access": "",
+      "elevation_m": 3983,
+      "peaks": [],
+      "price_id": "letong",
+      "nearby": [
+        "p35",
+        "p34",
+        "p29"
+      ],
+      "inside_park": false
+    },
+    "p34": {
+      "name": "姊妹湖观景台",
+      "region": "318 海子山·理塘段",
+      "aliases": [
+        "姊妹海",
+        "巴塘海子山姊妹湖",
+        "姊妹湖",
+        "巴塘姊妹湖"
+      ],
+      "highlight": "从观景台俯瞰，两片高山湖泊并排躺在山脚下。",
+      "tags": [
+        "湖泊",
+        "全景",
+        "观景台",
+        "G318"
+      ],
+      "wiki_ids": [],
+      "access": "G318",
+      "elevation_m": 4530,
+      "peaks": [],
+      "price_id": "p34",
+      "nearby": [
+        "p28",
+        "p35",
+        "p29"
+      ],
+      "inside_park": false
+    },
+    "p00": {
+      "name": "成都 · 天府广场",
+      "region": "其他已登记机位",
+      "aliases": [
+        "天府广场",
+        "成都天府广场",
+        "成都"
+      ],
+      "highlight": "等广场亮灯，拍下成都夜色里的太阳神鸟图案。",
+      "tags": [
+        "城市",
+        "夜景",
+        "广场"
+      ],
+      "wiki_ids": [
+        "R02",
+        "R12",
+        "R20",
+        "R23"
+      ],
+      "access": "成都 · 西北绕城 G317 路口",
+      "elevation_m": 495,
+      "peaks": [],
+      "price_id": "p00",
+      "nearby": [],
+      "inside_park": false
+    },
+    "p01": {
+      "name": "康定 · 情歌广场",
+      "region": "其他已登记机位",
+      "aliases": [
+        "情歌广场",
+        "康定城区",
+        "康定",
+        "康定情歌广场"
+      ],
+      "highlight": "天色刚暗时，两山之间的康定城开始亮灯。",
+      "tags": [
+        "城市",
+        "夜景",
+        "河谷"
+      ],
+      "wiki_ids": [
+        "T20",
+        "R01",
+        "R02",
+        "R07",
+        "R12",
+        "R18",
+        "R20"
+      ],
+      "access": "沿河西路",
+      "elevation_m": 2526,
+      "peaks": [],
+      "price_id": "p01",
+      "nearby": [
+        "p05",
+        "p06",
+        "yuzixi",
+        "honghaizi",
+        "p03",
+        "xinduqiao",
+        "p20",
+        "p02"
+      ],
+      "inside_park": false
+    },
+    "p21": {
+      "name": "甲居藏寨三号观景台",
+      "region": "其他已登记机位",
+      "aliases": [
+        "甲居藏寨",
+        "甲居 3 号观景台",
+        "甲居藏寨3号观景台"
+      ],
+      "highlight": "从高处看，白色藏房散落在一层层田地之间。",
+      "tags": [
+        "藏寨",
+        "田园",
+        "观景台"
+      ],
+      "wiki_ids": [
+        "R01",
+        "R02",
+        "R11"
+      ],
+      "access": "甲居藏寨三号观景台附近",
+      "elevation_m": 2339,
+      "peaks": [],
+      "price_id": "jiaju",
+      "nearby": [
+        "p27"
+      ],
+      "inside_park": false
+    },
+    "p26": {
+      "name": "达瓦更扎-云顶",
+      "region": "其他已登记机位",
+      "aliases": [
+        "达瓦更扎",
+        "达瓦更扎云顶",
+        "达瓦更扎云顶观景台"
+      ],
+      "highlight": "脚下的云雾散开时，山谷里会露出一重重山脊。",
+      "tags": [
+        "山顶",
+        "云海",
+        "山脊"
+      ],
+      "wiki_ids": [],
+      "access": "",
+      "elevation_m": 3843,
+      "peaks": [
+        "幺妹峰"
+      ],
+      "price_id": "dawagengzha",
+      "nearby": [
+        "p55",
+        "p56"
+      ],
+      "inside_park": false
+    },
+    "p27": {
+      "name": "中路藏寨",
+      "region": "其他已登记机位",
+      "aliases": [
+        "丹巴中路",
+        "中路古碉藏寨"
+      ],
+      "highlight": "古碉楼高出藏房一截，晨光里尤其容易辨认。",
+      "tags": [
+        "藏寨",
+        "碉楼",
+        "晨光"
+      ],
+      "wiki_ids": [
+        "R01",
+        "R02",
+        "R11"
+      ],
+      "access": "中路藏寨附近",
+      "elevation_m": 2299,
+      "peaks": [],
+      "price_id": "zhonglu",
+      "nearby": [
+        "p21"
+      ],
+      "inside_park": false
+    },
+    "p35": {
+      "name": "天路十八弯观景台",
+      "region": "其他已登记机位",
+      "aliases": [
+        "天路十八弯",
+        "雅江十八弯"
+      ],
+      "highlight": "公路在山坡上层层折返，竖着拍更能看出落差。",
+      "tags": [
+        "公路",
+        "山路",
+        "观景台",
+        "G318"
+      ],
+      "wiki_ids": [],
+      "access": "G318",
+      "elevation_m": 4029,
+      "peaks": [],
+      "price_id": "shibawan",
+      "nearby": [
+        "p28",
+        "p34",
+        "p29"
+      ],
+      "inside_park": false
+    },
+    "p48": {
+      "name": "格萨尔王城",
+      "region": "其他已登记机位",
+      "aliases": [
+        "甘孜县格萨尔王城"
+      ],
+      "highlight": "藏式城楼和街巷，再现了格萨尔史诗里的王城。",
+      "tags": [
+        "城楼",
+        "藏式建筑",
+        "人文"
+      ],
+      "wiki_ids": [],
+      "access": "G317 / S455",
+      "elevation_m": 3339,
+      "peaks": [],
+      "price_id": "gesaer",
+      "nearby": [
+        "p52"
+      ],
+      "inside_park": false
+    },
+    "p49": {
+      "name": "雀儿山新路海",
+      "region": "其他已登记机位",
+      "aliases": [
+        "新路海",
+        "玉龙拉措"
+      ],
+      "highlight": "雀儿山下的湖畔长着密林，树梢之上是冰雪。",
+      "tags": [
+        "湖泊",
+        "森林",
+        "冰雪"
+      ],
+      "wiki_ids": [],
+      "access": "",
+      "elevation_m": 4021,
+      "peaks": [],
+      "price_id": "yulonglacuo",
+      "nearby": [
+        "p50"
+      ],
+      "inside_park": false
+    },
+    "p50": {
+      "name": "德格印经院",
+      "region": "其他已登记机位",
+      "aliases": [
+        "德格印经院外"
+      ],
+      "highlight": "印经院以木刻经版闻名，院外的红墙也很醒目。",
+      "tags": [
+        "寺院",
+        "木刻",
+        "红墙",
+        "人文"
+      ],
+      "wiki_ids": [
+        "R09"
+      ],
+      "access": "",
+      "elevation_m": 3273,
+      "peaks": [],
+      "price_id": "degeprinting",
+      "nearby": [
+        "p49"
+      ],
+      "inside_park": false
+    },
+    "p51": {
+      "name": "色达五明佛学院",
+      "region": "其他已登记机位",
+      "aliases": [
+        "喇荣五明佛学院",
+        "色达佛学院",
+        "色达喇荣五明佛学院"
+      ],
+      "highlight": "红色房舍沿山坡层层排开，顺着山势起伏。",
+      "tags": [
+        "建筑",
+        "山谷",
+        "人文"
+      ],
+      "wiki_ids": [
+        "R09",
+        "R21"
+      ],
+      "access": "",
+      "elevation_m": 3991,
+      "peaks": [],
+      "price_id": "seda",
+      "nearby": [],
+      "inside_park": false
+    },
+    "p52": {
+      "name": "卡萨湖观景台",
+      "region": "其他已登记机位",
+      "aliases": [
+        "炉霍卡萨湖",
+        "卡莎湖观景台",
+        "卡萨湖"
+      ],
+      "highlight": "从观景台望去，长条形的湖泊旁散落着村庄。",
+      "tags": [
+        "湖泊",
+        "村庄",
+        "观景台"
+      ],
+      "wiki_ids": [],
+      "access": "G227 / G317",
+      "elevation_m": 3704,
+      "peaks": [],
+      "price_id": "kasahu",
+      "nearby": [
+        "p48"
+      ],
+      "inside_park": false
+    },
+    "p54": {
+      "name": "亚青寺",
+      "region": "其他已登记机位",
+      "aliases": [
+        "白玉亚青寺"
+      ],
+      "highlight": "河流绕着寺院拐了个弯，两岸是开阔的草地。",
+      "tags": [
+        "寺院",
+        "河湾",
+        "草地"
+      ],
+      "wiki_ids": [],
+      "access": "",
+      "elevation_m": 3939,
+      "peaks": [],
+      "price_id": "p54",
+      "nearby": [],
+      "inside_park": false
+    },
+    "p55": {
+      "name": "碧峰峡景区",
+      "region": "其他已登记机位",
+      "aliases": [
+        "雅安碧峰峡",
+        "碧峰峡"
+      ],
+      "highlight": "瀑布从林间岩壁落进深谷，阴天也适合拍溪水。",
+      "tags": [
+        "峡谷",
+        "瀑布",
+        "溪流"
+      ],
+      "wiki_ids": [],
+      "access": "",
+      "elevation_m": 1107,
+      "peaks": [],
+      "price_id": "bifengxia",
+      "nearby": [
+        "p56",
+        "p26"
+      ],
+      "inside_park": true
+    },
+    "p56": {
+      "name": "二郎山喇叭河旅游景区",
+      "region": "其他已登记机位",
+      "aliases": [
+        "喇叭河",
+        "天全喇叭河",
+        "二郎山喇叭河"
+      ],
+      "highlight": "溪流穿过密林，运气好时能远远看见水鹿。",
+      "tags": [
+        "森林",
+        "溪流",
+        "水鹿"
+      ],
+      "wiki_ids": [],
+      "access": "",
+      "elevation_m": 2153,
+      "peaks": [],
+      "price_id": "labahe",
+      "nearby": [
+        "p55",
+        "p26"
+      ],
+      "inside_park": true
+    },
+    "p57": {
+      "name": "泸定桥",
+      "region": "其他已登记机位",
+      "aliases": [
+        "泸定铁索桥",
+        "大渡河泸定桥"
+      ],
+      "highlight": "顺着铁索望向对岸，桥下就是奔腾的大渡河。",
+      "tags": [
+        "铁索桥",
+        "河流",
+        "人文"
+      ],
+      "wiki_ids": [
+        "T13",
+        "R13",
+        "R18"
+      ],
+      "access": "河西街",
+      "elevation_m": 1320,
+      "peaks": [],
+      "price_id": "luding",
+      "nearby": [
+        "p18",
+        "p19"
+      ],
+      "inside_park": false
+    }
+  },
+  "corridors": [
+    {
+      "from": "成都",
+      "to": "康定",
+      "alternatives": [
+        "p57",
+        "p56",
+        "p55"
+      ]
+    },
+    {
+      "from": "成都",
+      "to": "四姑娘山镇",
+      "alternatives": [
+        "p58",
+        "p23",
+        "p24",
+        "p25"
+      ]
+    },
+    {
+      "from": "康定",
+      "to": "xinduqiao",
+      "alternatives": [
+        "p06",
+        "yuzixi",
+        "honghaizi",
+        "p03"
+      ]
+    },
+    {
+      "from": "康定",
+      "to": "雅江",
+      "alternatives": [
+        "p06",
+        "yuzixi",
+        "honghaizi"
+      ]
+    },
+    {
+      "from": "xinduqiao",
+      "to": "丹巴",
+      "alternatives": [
+        "p07",
+        "p11",
+        "p10",
+        "tagong"
+      ]
+    },
+    {
+      "from": "xinduqiao",
+      "to": "xinduqiao",
+      "alternatives": [
+        "yuzixi",
+        "p11",
+        "p10",
+        "p09"
+      ]
+    },
+    {
+      "from": "丹巴",
+      "to": "四姑娘山镇",
+      "alternatives": [
+        "p27",
+        "p73",
+        "p22"
+      ]
+    },
+    {
+      "from": "丹巴",
+      "to": "成都",
+      "alternatives": [
+        "p21",
+        "p27",
+        "p58"
+      ]
+    },
+    {
+      "from": "四姑娘山镇",
+      "to": "四姑娘山镇",
+      "alternatives": [
+        "p22",
+        "p23",
+        "p24",
+        "p25"
+      ]
+    },
+    {
+      "from": "康定",
+      "to": "康定",
+      "alternatives": [
+        "p01",
+        "p20",
+        "honghaizi",
+        "p02"
+      ]
+    },
+    {
+      "from": "雅江",
+      "to": "xinduqiao",
+      "alternatives": [
+        "p04",
+        "yuzixi",
+        "p08"
+      ]
+    },
+    {
+      "from": "雅江",
+      "to": "稻城",
+      "alternatives": [
+        "p35",
+        "p28"
+      ]
+    },
+    {
+      "from": "新龙",
+      "to": "稻城",
+      "alternatives": [
+        "p28"
+      ]
+    },
+    {
+      "from": "香格里拉镇",
+      "to": "香格里拉镇",
+      "alternatives": [
+        "p33",
+        "p32",
+        "p30",
+        "p31"
+      ]
+    },
+    {
+      "from": "成都",
+      "to": "理县",
+      "alternatives": [
+        "p62",
+        "p41",
+        "p40"
+      ]
+    },
+    {
+      "from": "理县",
+      "to": "理县",
+      "alternatives": [
+        "p62",
+        "p41",
+        "p60"
+      ]
+    },
+    {
+      "from": "理县",
+      "to": "马尔康",
+      "alternatives": [
+        "p41",
+        "p40"
+      ]
+    },
+    {
+      "from": "炉霍",
+      "to": "甘孜",
+      "alternatives": [
+        "p48"
+      ]
+    },
+    {
+      "from": "甘孜",
+      "to": "新龙",
+      "alternatives": [
+        "p48"
+      ]
+    }
+  ],
+  "scope": "nearby 和 corridors 为地理关联和沿线备选。是否顺路、能否开到由 travel-roads.json 计算。price_id 关联 scenic-prices.json，wiki_ids 关联 trip-wiki.json。"
+}

@@ -18,7 +18,7 @@ TRANSPORT = {
     "group": ("跟团", "团费"),
     "transit": ("公共交通", "公共交通费"),
 }
-INCLUDED = ("住宿", "餐饮", "门票", "观光车", "油费", "过路费", "停车费", "租车")
+INCLUDED = ("住宿", "餐饮", "门票", "观光车", "油费", "过路费", "停车费", "租车", "骑马", "摩托车", "清洁费", "接驳车", "索道")
 OXYGEN = {
     "chengdu": ("成都", 6, 9),
     "destination": ("目的地", 15, 20),
@@ -76,8 +76,15 @@ def _catalogue():
         if key in ids:
             raise ValueError("景点编号重复，请检查景点资料。")
         ids.add(key)
-        for name in [place["id"], place["name"], *place.get("aliases", [])]:
+        for name in [place["id"], place["name"], *place.get("aliases", []), *place.get("sites", []),
+                     *([place["site"]] if place.get("site") else [])]:
             names.setdefault(_name(name), {})[key] = place
+        for fee in place.get("fees", []):
+            url = urlsplit(fee["source"])
+            if url.scheme not in ("https", "http") or not url.hostname:
+                raise ValueError("景区项目缺少可核对的出处。")
+            if fee.get("low") is not None and _number(fee["high"]) < _number(fee["low"]):
+                raise ValueError("项目价格区间有误。")
         for rate in place.get("rates", []):
             url = urlsplit(rate.get("source") or "")
             if url.scheme not in ("https", "http") or not url.hostname:
@@ -95,7 +102,11 @@ def _quote(place, when, unknown, included):
     rates = place.get("rates", [])
     matching = [r for r in rates if when and _in_season(r, when)]
     selected = matching[0] if len(matching) == 1 else None
-    item.update(rates=rates, selected=selected, reference_per_person=None)
+    fees = [dict(fee) for fee in place.get("fees", []) if not when or
+            ((not fee.get("valid_from") or when >= _day(fee["valid_from"])) and
+             (not fee.get("valid_until") or when <= _day(fee["valid_until"])))]
+    item.update(rates=rates, selected=selected, reference_per_person=None,
+                visit_day=when.isoformat() if when else None, fees=fees)
     name = place["name"]
     if selected is None:
         if "门票" not in included:
@@ -149,6 +160,86 @@ def _admission(items, included, people):
     return low, low + optional * people
 
 
+def _toll_quote(legs, vehicles, day):
+    # Both the bundled Skill and the server load scripts by file path.
+    from importlib.util import module_from_spec, spec_from_file_location
+    spec = spec_from_file_location("_weather_tolls", Path(__file__).with_name("tolls.py"))
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.quote_tolls(legs, vehicles=vehicles, day=day)
+
+
+def _selected_services(items, choices, names, included, people, vehicles, parking, driving, unknown, add):
+    """Point-specific extras are separate from adult admission and shuttle tariffs."""
+    chosen = {}
+    lines = {}
+    for request in choices:
+        if not isinstance(request, dict):
+            raise ValueError("请逐项选择景点、项目和参加人数。")
+        matched = names.get(_name(request.get("place")), {})
+        if len(matched) != 1:
+            raise ValueError("选接驳项目时，请写明具体景点。")
+        place = next(iter(matched.values()))
+        row = next((v for v in items if v["id"] == place["id"]), None)
+        if not row:
+            raise ValueError("请一并填写要游览的景点。")
+        kind = request.get("kind")
+        candidates = [v for v in row["fees"] if v["kind"] == kind
+                      and (not request.get("label") or v["label"] == request["label"])
+                      and (not request.get("way") or v["way"] == request["way"])]
+        if len(candidates) != 1:
+            unknown.append(row["name"] + " · 请确认具体入口和单程或往返，暂未加这项费用")
+            continue
+        entry = candidates[0]
+        if entry.get("line") and lines.setdefault(row["id"], entry["line"]) != entry["line"]:
+            raise ValueError(row["name"]+"的不同入口请分开比较，不能叠加收费。")
+        units = vehicles if entry["unit"] == "car" else people
+        count = request.get("count") if request.get("count") is not None else units
+        if type(count) is not int or not 1 <= count <= units:
+            raise ValueError("使用数量不能超过本次人数或车辆数。")
+        key = (row["id"], entry.get("group") or entry["kind"])
+        if key in chosen and chosen[key] != (entry, count):
+            raise ValueError(row["name"] + "有两种替代方案，请选一种，或分开比较。")
+        chosen[key] = (entry, count)
+
+    coverage = {"parking": "停车费", "shuttle": "观光车", "ticket": "门票",
+                "horse": "骑马", "motorcycle": "摩托车", "cleaning": "清洁费",
+                "transfer": "接驳车", "cable": "索道"}
+    for row in items:
+        for fee in row["fees"]:
+            kind, label = fee["kind"], fee["label"]
+            fee["counted"] = False
+            option = chosen.get((row["id"], fee.get("group") or kind))
+            if option and option[0] is not fee:
+                continue
+            if fee["status"] == "unavailable":
+                if option:
+                    unknown.append(row["name"] + " · " + label + "当前不可选")
+                continue
+            if coverage[kind] in included or (kind == "parking" and (parking is not None or not driving)):
+                continue
+            if kind in ("ticket", "shuttle") and (row.get("selected") or {}).get(kind) is not None:
+                continue
+            if not option and not (fee["status"] == "required" and fee["source_type"] == "official"
+                                   and not fee.get("group") and row.get("visit_day")):
+                continue
+            lo, hi = fee.get("low"), fee.get("high")
+            if lo is None or hi is None:
+                unknown.append(row["name"] + " · " + label + "价格待确认")
+                continue
+            count = option[1] if option else (vehicles if fee["unit"] == "car" else people)
+            unit = {"person": "人", "car": "辆", "horse": "匹"}[fee["unit"]]
+            trip = {"one_way": "单程", "round_trip": "往返", "visit": "每次"}[fee["way"]]
+            ref = "游客参考价" if fee["source_type"] == "travel" else "参考价"
+            price = str(lo) if lo == hi else f"{lo}–{hi}"
+            add(row["name"] + " · " + label, _number(lo)*count, _number(hi)*count,
+                f"{trip} · {count} {unit} × {price} 元，{ref}")
+            fee.update(counted=True, count=count)
+            if kind in ("ticket","shuttle"):
+                unknown[:] = [s for s in unknown if not (s.startswith(row["name"]+" · ") and
+                            (("票价" in s or "门票" in s) if kind=="ticket" else "观光车" in s))]
+
+
 def lookup(places: list[str], day: str | None = None, people: int = 1,
            days: int | None = None, budget: float | None = None, km: float | None = None,
            fuel_l_per_100km: float | None = None, fuel_price: float | None = None,
@@ -157,11 +248,29 @@ def lookup(places: list[str], day: str | None = None, people: int = 1,
            tolls: float | None = None, parking: float | None = None,
            other: float | None = None, transport: str | None = None,
            transport_total: float | None = None, included: list[str] | None = None,
-           nights: int | None = None, oxygen_count: int = 0, oxygen_buy: str | None = None) -> dict:
+           nights: int | None = None, oxygen_count: int = 0, oxygen_buy: str | None = None,
+           people_per_room: int | None = None, hotel_range: list | None = None,
+           vehicles: int = 1, road_legs: list | None = None, visit_days: dict | None = None,
+           fee_choices: list | None = None, tolls_only: bool = False) -> dict:
     """Estimate one visit per unique attraction. All totals refer to the whole group."""
     if type(people) is not int or people < 1 or any(
-            v is not None and (type(v) is not int or v < 1) for v in (days, rooms)):
+            v is not None and (type(v) is not int or v < 1) for v in (days, rooms, people_per_room)):
         raise ValueError("人数、天数、房间数请填写正整数。")
+    if type(vehicles) is not int or not 1 <= vehicles <= 100:
+        raise ValueError("请填写实际用车数。")
+    if hotel_range is not None:
+        if hotel_per_room is not None:
+            raise ValueError("房价请填每间每晚的单价或区间，任选一种。")
+        if not isinstance(hotel_range, list) or len(hotel_range) != 2 or _number(hotel_range[1]) < _number(hotel_range[0]):
+            raise ValueError("每间每晚的房价请按从低到高填写，例如 100 到 300 元。")
+    if fee_choices is not None and not isinstance(fee_choices, list):
+        raise ValueError("请列出要计入的景区项目。")
+    if visit_days is not None and not isinstance(visit_days, dict):
+        raise ValueError("请按景点指定入园日期。")
+    if road_legs is not None and (not isinstance(road_legs, list) or any(
+            not isinstance(leg,(list,tuple)) or len(leg)!=2 or
+            not all(isinstance(k,str) and k.strip() for k in leg) for leg in road_legs)):
+        raise ValueError("每段高速需要起点和终点。")
     if not isinstance(places, list):
         raise ValueError("请逐个提供景点名称或编号。")
     if transport is not None and (not isinstance(transport, str) or transport not in TRANSPORT):
@@ -177,22 +286,28 @@ def lookup(places: list[str], day: str | None = None, people: int = 1,
         raise ValueError("便携氧气罐数请填全队计划购买的总罐数。")
     if oxygen_buy is not None and (not isinstance(oxygen_buy, str) or oxygen_buy not in OXYGEN):
         raise ValueError("购买地可选成都或目的地，未定请留空。")
+    if tolls_only and (not road_legs and tolls is None or places or transport_total is not None or transport not in (None,"self_drive","rental")):
+        raise ValueError("只查高速费时请提供自驾路段的起点和终点。")
     when = _day(day) if day is not None else None
     cap = _number(budget) if budget is not None else None
     for amount in (km, fuel_l_per_100km, fuel_price, rental_per_day, hotel_per_room,
                    food_per_person, tolls, parking, other, transport_total):
         if amount is not None:
             _number(amount)
-    browse = not places and not included and not oxygen_count and all(v is None for v in (
+    browse = not places and not road_legs and not fee_choices and not hotel_range and not people_per_room and not included and not oxygen_count and all(v is None for v in (
         days, km, budget, fuel_l_per_100km, fuel_price, rooms, rental_per_day, hotel_per_room,
         food_per_person, tolls, parking, other, transport, transport_total, nights, oxygen_buy))
-    journey = days is not None or km is not None or transport is not None or transport_total is not None
+    journey = bool(road_legs) or days is not None or km is not None or transport is not None or transport_total is not None
     transport = transport or ("rental" if rental_per_day is not None else "self_drive")
     driving = transport in ("self_drive", "rental")
     if nights is None and days is not None:
         nights = days - 1
     entries, names = _catalogue() if places or browse else ([], {})
     items, unknown, seen = [], [], set()
+    dated = {}
+    for key, stamp in (visit_days or {}).items():
+        for candidate in names.get(_name(key), {}).values():
+            dated.setdefault(candidate["id"], _day(stamp))
     for requested in places:
         matches = names.get(_name(requested), {})
         if not matches:
@@ -203,7 +318,7 @@ def lookup(places: list[str], day: str | None = None, people: int = 1,
             continue
         place = next(iter(matches.values()))
         if place["id"] not in seen:
-            items.append(_quote(place, when, unknown, included))
+            items.append(_quote(place, dated.get(place["id"], when), unknown, included))
             seen.add(place["id"])
 
     breakdown = []
@@ -223,15 +338,24 @@ def lookup(places: list[str], day: str | None = None, people: int = 1,
         if ticket_max > ticket_min:
             basis += "。低值仅含明确必选车费，高值含已列观光车"
         add(label, ticket_min, ticket_max, basis)
-    if "住宿" not in included:
+    _selected_services(items, fee_choices or [], names, included, people, vehicles, parking, driving, unknown, add)
+    lodging = None
+    if "住宿" not in included and not tolls_only:
         if nights:
-            count = rooms if rooms is not None else (people + 1) // 2
-            lo, hi = span(hotel_per_room, 180, 350)
+            share = people_per_room or 2
+            count = rooms if rooms is not None else (people + share - 1) // share
+            if rooms and people_per_room and rooms * people_per_room < people:
+                raise ValueError("按这个入住人数，房间还不够。请核对需要几间房。")
+            lo, hi = map(_number, hotel_range) if hotel_range else span(hotel_per_room, 180, 350)
+            assumed = not rooms and not people_per_room and people > 1
+            question = ("两个人住一间，还是各住一间？" if people == 2 else "住宿准备几人一间，或一共订几间？") if assumed else ""
+            lodging = dict(rooms=count, people_per_room=people_per_room if rooms else share, nights=nights,
+                           low=_yuan(lo), high=_yuan(hi), assumed=assumed, question=question)
             add("住宿", lo*count*nights, hi*count*nights,
                 f"{count} 间 × {nights} 晚 × 每间每晚 {unit(lo,hi)} 元")
-        elif nights is None and (hotel_per_room is not None or rooms is not None):
+        elif nights is None and (hotel_per_room is not None or rooms or people_per_room or hotel_range):
             unknown.append("缺住宿晚数，未估住宿")
-    if "餐饮" not in included:
+    if "餐饮" not in included and not tolls_only:
         if days is not None:
             lo, hi = span(food_per_person, 60, 100)
             add("餐饮", lo*people*days, hi*people*days,
@@ -243,30 +367,42 @@ def lookup(places: list[str], day: str | None = None, people: int = 1,
     if transport_total is not None:
         total = _number(transport_total)
         add(fare, total, total, "按全队全程报价")
-    elif transport == "rental" and "租车" not in included:
+    elif transport == "rental" and "租车" not in included and not tolls_only:
         if rental_per_day is not None and days is not None:
             daily = _number(rental_per_day)
-            add("租车", daily*days, daily*days, f"{days} 天 × 每天 {daily} 元")
+            add("租车", daily*days*vehicles, daily*days*vehicles, f"{vehicles} 辆 × {days} 天 × 每天 {daily} 元")
         elif rental_per_day is None:
             unknown.append("缺租车报价，未计租金")
         else:
             unknown.append("缺租车天数，未计租金")
     elif not driving:
         unknown.append("缺全队全程报价，未计" + fare)
-    if driving and "油费" not in included:
+    if driving and "油费" not in included and not tolls_only:
         if km is not None:
-            distance = _number(km)
+            distance = _number(km) * vehicles
             lo, hi = span(fuel_l_per_100km, 7, 10)
             a, b = span(fuel_price, 7, 9)
             add("油费", distance*lo*a/100, distance*hi*b/100,
-                f"{distance} 公里 · 百公里 {unit(lo,hi)} 升 · 每升 {unit(a,b)} 元")
+                f"{vehicles} 辆 × {km} 公里 · 百公里 {unit(lo,hi)} 升 · 每升 {unit(a,b)} 元")
         elif journey or fuel_l_per_100km is not None or fuel_price is not None:
             unknown.append("缺总里程，未计油费")
+    toll_quote = None
     for label, value in (("过路费", tolls), ("停车费", parking), ("其他费用", other)):
-        if label in included:
+        if label in included or (tolls_only and label != "过路费"):
             continue
         if value is not None:
             add(label, _number(value), _number(value), "按所填全队总额")
+        elif label == "过路费" and driving and road_legs:
+            toll_quote = _toll_quote(road_legs, vehicles, day)
+            if toll_quote["low"] is not None:
+                coverage = "只计有报价的路段" if toll_quote["unknown"] else "按已选路线"
+                add(label, _number(toll_quote["low"]), _number(toll_quote["high"]),
+                    f"{vehicles} 辆小客车，{coverage}，通行费以实际收费站为准")
+            gaps = toll_quote["unknown"]
+            if len(gaps) > 2:
+                unknown.append(f"另有 {len(gaps)} 段通行费待核对，详见分段明细")
+            else:
+                unknown.extend(gaps)
         elif label != "其他费用" and journey and driving:
             unknown.append(label + "未计")
     if oxygen_count:
@@ -281,19 +417,21 @@ def lookup(places: list[str], day: str | None = None, people: int = 1,
                   per_person_high=_yuan(high/people) if high is not None else None)
     note = ""
     if journey:
-        note = ("按一辆" + mode if driving else "按" + mode) + "估算。"
+        note = (("按一辆" if vehicles == 1 else f"按 {vehicles} 辆") + mode if driving else "按" + mode) + "估算。"
     if included:
         note += "已含" + "、".join(included) + "，不重复计算。"
     if transport == "group" and not included:
         note += "团费包含哪些项目尚未确认，请核对是否与单列费用重叠。"
-    if nights and rooms is None and "住宿" not in included:
-        note += "每两人一间，单数多留一间。"
+    if toll_quote and toll_quote["items"]:
+        note += "高速费按常用走法估算，实际金额看出入口和当天优惠。"
+    if lodging and lodging["assumed"]:
+        note += "暂按两人一间，单数多留一间。"
     if journey or nights:
         note += "未指定的单价按示例范围估算，实际价格以出行时为准。"
     if places:
         note += "景点价格以入园日官方售票页为准。"
     return dict(ok=True, offline=True, currency="CNY", day=day, people=people, days=days,
-                nights=nights, transport=transport, transport_total=transport_total, included=included,
+                nights=nights, vehicles=vehicles, lodging=lodging, toll_quote=toll_quote, transport=transport, transport_total=transport_total, included=included,
                 items=items, catalogue=[{"id": p["id"], "name": p["name"]} for p in entries] if browse else [],
                 ticket_reference=_yuan(ticket_min), breakdown=breakdown, totals=totals,
                 unknown=unknown, note="按景点名或编号查票价和特色。" if browse else note)
@@ -317,6 +455,12 @@ def _show(report):
             if r.get("note"):
                 lines.append("  " + r["note"])
             lines.append("  " + r["source"])
+        for fee in item["fees"]:
+            charge = "已计" if fee["counted"] else ("暂停" if fee["status"] == "unavailable" else "未计")
+            cost = price(fee["low"]) if fee["low"] == fee["high"] else f'{fee["low"]}–{fee["high"]} 元'
+            unit = {"person":"人","car":"辆","horse":"匹"}[fee["unit"]]
+            way = {"one_way":"单程","round_trip":"往返","visit":"每次"}[fee["way"]]
+            lines.append(f'  {fee["label"]} · {way} · {cost}/{unit} · {charge} · {fee["as_of"]} {fee["source"]}')
         if item["note"]:
             lines.append("  " + item["note"])
         if item["info_url"] and not item["rates"]:
@@ -325,6 +469,10 @@ def _show(report):
         return price(low) if low == high else price(low) + " 至 " + price(high)
     for row in report["breakdown"]:
         lines.append(row["label"] + "约 " + spread(row["low"], row["high"]) + " · " + row["basis"])
+    for leg in (report.get("toll_quote") or {}).get("items", []):
+        lines.append(f'  {leg["from"]} → {leg["to"]} · {spread(leg.get("low"), leg.get("high"))} {leg.get("source") or ""}')
+    if (report.get("lodging") or {}).get("question"):
+        lines.append(report["lodging"]["question"])
     t = report["totals"]
     if t["low"] is not None:
         lines.append("全队约 " + spread(t["low"], t["high"]) + " · 人均约 "
@@ -341,6 +489,13 @@ def main():
     parser.add_argument("--people", type=int, default=1)
     parser.add_argument("--days", type=int)
     parser.add_argument("--rooms", type=int)
+    parser.add_argument("--people-per-room", type=int, help="每间最多住几人，余数另开一间")
+    parser.add_argument("--hotel-range", nargs=2, type=float, metavar=("LOW", "HIGH"), help="每间每晚房价区间")
+    parser.add_argument("--vehicles", type=int, default=1)
+    parser.add_argument("--tolls-only", action="store_true", help="只查高速费，搭配 --road-leg 使用")
+    parser.add_argument("--road-leg", dest="road_legs", action="append", nargs=2, metavar=("FROM","TO"))
+    parser.add_argument("--fee-choices", type=json.loads, help="要计入的景区项目 JSON 列表")
+    parser.add_argument("--visit-days", type=json.loads, help="景点到游玩日期的 JSON 对照表")
     parser.add_argument("--nights", type=int, help="实际住宿晚数，默认比行程天数少一晚")
     parser.add_argument("--transport", choices=TRANSPORT, help="自驾、租车、包车、跟团或公共交通")
     parser.add_argument("--transport-total", type=float, help="已知的全队全程交通或团费总报价")

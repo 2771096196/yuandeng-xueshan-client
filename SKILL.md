@@ -13,7 +13,17 @@ description: 查询愿登雪山·川西的免费天气，比较机位和拍摄�
 
 由当前对话助手分析数据和取舍。客户端能离线读已保存的预报、做地形和光影模拟。在线问答需要网络，安装此 Skill 不会在客户端装入本地大模型。
 
+## 顺路景点与点位 Wiki
+
+从[点位索引](references/place-index.json)用机位编号或别名定位。每个点的 highlight、tags 和 peaks 帮你筛选拍摄目标，wiki_ids 指向[实地笔记](references/trip-wiki.json)，price_id 指向[景区费用](references/scenic-prices.json)。多个机位可以对应同一张门票。雪山名单只参考地形，实际云雾另查。
+
+用 `python -B scripts/road_distance.py --along 康定 新都桥` 比较途中能停的地点。指定候选时加 `--candidates p05 p06 p20 yuzixi`。按原路网插入备选点计算增量，extra_minutes 是额外车程，不含游玩和换乘。自动查找最多 8 处，额外行驶约 90 分钟以内，指定候选可更远。不要将所有候选同时塞进路线。
+
 ## 景点与出行费用
+
+已知路线时，通行费查[收费站及来源](references/road-tolls.json)。`python -B scripts/budget.py --tolls-only --road-leg 成都 康定 --road-leg 康定 成都 --vehicles 1 --json` 查来回的高速费用。只计有依据的部分，分开列出未知路段。实际走国道、收费站不同或有通行优惠时按实际价格调整。
+
+住房每间每晚区间和几人一间可用 `--people 5 --people-per-room 3 --hotel-range 100 300 --nights 2`。未说房间安排可先估，再问每间人数。按机位查票和景区交通用 `python -B scripts/budget.py 斯汀措 冷噶措 --people 2 --json`。可选项目先列出参考价、计费单位和来源，再根据游客选择用 `--fee-choices` 计入。不同入园日期可用 `--visit-days` 指定。
 
 在技能目录运行 `python -B scripts/budget.py --json` 查看[景点资料](references/scenic-prices.json)目录。查具体日期和成人票可用 `python -B scripts/budget.py 双桥沟 --day 2026-12-20 --people 2 --json`，改成实际日期和人数。按景区入园日逐项核对来源、票种与接驳。游客经验无法确认实时价格、余票、开放或通行。
 
