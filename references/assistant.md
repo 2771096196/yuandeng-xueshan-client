@@ -1,6 +1,6 @@
 # 其他助手接入
 
-## 可复制给豆包等文本助手
+## 给文本助手的示例提问
 
 > 请用「愿登雪山·川西」帮我看天气、选地点。沿用我说过的时间和偏好，能查的先查。告诉我哪个方案更合适，为什么。如果差一个条件就能拿主意，一次问我一件事。预报没查到或过期了请直说。
 
@@ -73,11 +73,11 @@ python -X utf8 scripts/query.py --site yuzixi --date 今天 --days 2 --kind weat
 
 ## 查旅行笔记
 
-在技能根目录运行 `python -B scripts/notes.py --topic photo 雪山 倒影`，默认输出最多五条 Markdown 笔记和原文链接。加 `--json` 读取 `result.items`。用 `--id P01` 查具体笔记，多个编号可重复传 `--id`。
+在技能根目录运行 `python -B scripts/notes.py --topic photo 雪山 倒影`，默认最多显示五条 Markdown 笔记。加 `--json` 读取 `result.items`。用 `--id P01` 指定一条笔记，查多条时重复传 `--id`。
 
 可选类别有 `cos`、`photo`、`travel`、`route`。类别和编号先限定范围，关键词按字面匹配，匹配任一词即可。按命中的不同词数排序，同分保留[笔记目录](trip-wiki.md)顺序。排序只反映文本相关性。找不到时 `items` 为空，`result.topics` 列出类别。
 
-用 `lesson` 理解经验，核对 `use` 和 `limit` 是否适合这次出行，引用 `url` 指向原文。攻略里的天气、路况和开放情况需要另查。
+先看 `lesson` 的经验，再读 `use` 和 `limit`，确认拍摄条件和行程是否合适。当天的天气要查预报，通行和开放情况要看当期公告。
 
 ## 按参数查询公开机位
 

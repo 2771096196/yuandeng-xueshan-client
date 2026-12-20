@@ -6,12 +6,12 @@ from pathlib import Path
 import re
 import sys
 import unicodedata
-from urllib.parse import urlsplit
 
 
 WIKI = Path(__file__).resolve().parents[1] / "references" / "trip-wiki.json"
 TOPICS = {"cos": "Cos 外景", "photo": "摄影", "travel": "旅行", "route": "路线"}
-FIELDS = ("title", "author", "area", "source", "lesson", "use", "limit")
+FIELDS = ("title", "area", "lesson", "use", "limit")
+RECORD = ("id", "topic", *FIELDS)
 
 
 def _norm(text):
@@ -34,15 +34,14 @@ def _records():
         raise ValueError("笔记目录格式有误。")
     seen = set()
     for row in rows:
-        if not isinstance(row, dict) or not all(isinstance(row.get(k), str)
-                                                for k in ("id", "topic", "title", "url")):
-            raise ValueError("笔记缺少编号、类别、标题或原文链接。")
+        if (not isinstance(row, dict) or set(row) != set(RECORD) or
+                not all(isinstance(row.get(k), str) and row[k].strip() and
+                        not re.search(r"(?:https?://|www\.|\]\(|javascript:)", row[k], re.I)
+                        for k in RECORD)):
+            raise ValueError("请检查攻略的地点、主题、建议和适用条件。")
         key = _norm(row["id"])
-        link = urlsplit(row["url"])
-        if (not key or key in seen or row["topic"] not in TOPICS or
-                link.scheme not in ("https", "http") or not link.hostname or
-                re.search(r"[\s<>]", row["url"])):
-            raise ValueError("请核对笔记的编号、类别和原文链接。")
+        if key in seen or row["topic"] not in TOPICS:
+            raise ValueError("请核对攻略的编号和类别。")
         seen.add(key)
     return rows
 
@@ -81,10 +80,10 @@ def markdown(rows):
     lines = []
     for row in rows:
         label = _plain(row["id"] + " · " + row["title"])
-        lines.append(f"### [{label}](<{row['url']}>)")
-        info = [TOPICS[row["topic"]], row.get("area"), row.get("author"), row.get("source")]
+        lines.append(f"### {label}")
+        info = [TOPICS[row["topic"]], row["area"]]
         lines.append(" · ".join(_plain(v) for v in info if v))
-        for field, name in (("lesson", "经验"), ("use", "用法"), ("limit", "限制")):
+        for field, name in (("lesson", "经验"), ("use", "建议"), ("limit", "注意")):
             if row.get(field):
                 lines.append(f"- **{name}**　{_plain(row[field])}")
         lines.append("")
@@ -92,7 +91,7 @@ def markdown(rows):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线查川西旅行笔记和原文链接。")
+    parser = argparse.ArgumentParser(description="按地点、拍摄目标或出行方式离线查川西攻略。")
     parser.add_argument("terms", nargs="*", help="按字面查找，多个关键词用空格分隔")
     parser.add_argument("--topic", choices=TOPICS, help="只看一个类别")
     parser.add_argument("--id", action="append", dest="ids", help="指定编号，可重复使用")

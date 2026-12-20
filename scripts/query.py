@@ -1353,7 +1353,7 @@ WIKI_TOPICS = {
     "大环线14天": "川西大环线 大环线 大小环线 14天 十四天 14日 十四日 两周 北进南出 北线进南线回 川藏北线 北线 g317 色达 马尔康 甘孜县 新龙",
     "通告单": "cos coser cosplay 旅拍 外景 选景 取景 通告 通告单 通告表 拍摄计划 排期 角色照 环境照 满月 月亮 雪山配月 月山同框",
     "拆分预算": "四人 4人 自驾 外拍 预算 成本 开销 花费 费用 分摊 aa 行李 装车 装载 后备箱 后备厢 车型",
-    "博主同款": "博主 同款 八云呱 实拍 复盘 照搬 小红书 xhs",
+    "同款构图": "同款 实拍 复盘 照搬 构图 复刻 参考图 同款能复刻 同款怎么拍",
 }
 
 
@@ -1522,6 +1522,26 @@ def _query(args):
         return {**response, "ok": False, "error": "官网预报暂不可用或未通过校验，请稍后再试。"}
 
 
+_WEB_LINK = re.compile(r"""(?:https?://|www\.)[^\s<>"'()\[\]，。、；！？]+""", re.I)
+
+
+def public_result(value):
+    """Do not re-export external references from older clients or online replies."""
+    if isinstance(value, dict):
+        return {k: public_result(v) for k, v in value.items()
+                if k not in ("source_url", "source_urls", "review_url", "info_url",
+                             "history_url", "notice_url", "outdoor_url", "author")}
+    if isinstance(value, list):
+        return [public_result(v) for v in value]
+    if not isinstance(value, str) or not _WEB_LINK.search(value):
+        return value
+    text = re.sub(r"\[([^\]\n]+)\]\(<?(?:https?://|www\.)[^)\n]+\)", r"\1", value, flags=re.I)
+    return _WEB_LINK.sub(lambda m: m[0] if (
+        m[0].startswith((BASE, RELEASE.removesuffix("/latest") + "/"))
+        or m[0] == MACOS_BAIDU_SHARE
+    ) else "", text).strip()
+
+
 class JsonParser(argparse.ArgumentParser):
     def error(self, message):
         text = "参数用法有误，请用 --help 查看选项。"
@@ -1568,7 +1588,7 @@ def main():
         response = {"ok": False, "error": "请用 1 到 180 个字提问，仅保留公开地名、时间和拍摄需求。"}
     if args.wiki is None:
         add_software_updates(response, args)
-    output = json.dumps(response, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    output = json.dumps(public_result(response), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     sys.stdout.buffer.write((output + "\n").encode("utf-8"))
     return 0 if response["ok"] else 1
 

@@ -19,3 +19,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Road data notice
+
+The MIT license above does not cover the road database.
+The road database in references/travel-roads.json contains data from
+OpenStreetMap, © OpenStreetMap contributors, and is made available under
+the Open Database License (ODbL) 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/

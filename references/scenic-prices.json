@@ -15,7 +15,6 @@
       "site": "p23",
       "highlight": "坐车到红杉林，再分站看雪山、海子和草坪。",
       "note": "三条沟分别售票。双桥沟坐观光车分站游览，漂流另付。停车先看当日指引。",
-      "info_url": "https://www.sgns.cn/info/weichat/6538-2026-06-05-03-17-07",
       "rates": [
         {
           "label": "旺季成人",
@@ -33,10 +32,10 @@
           "shuttle": 70,
           "required": true,
           "parking": null,
-          "source": "https://www.sgns.cn/play",
+          "source_type": "official",
           "published": null,
           "valid_until": null,
-          "note": "4 月至 11 月按官网常规价参考。车票与门票分别列价。"
+          "note": "4 月至 11 月按常规票价估算。车票与门票分别列价。"
         },
         {
           "label": "淡季成人参考",
@@ -50,14 +49,12 @@
           "shuttle": 70,
           "required": true,
           "parking": null,
-          "source": "https://travelnews.qunar.com/qa_strategy/siguniangshan-three-valleys-selection-guide",
+          "source_type": "travel",
           "published": "2026-10-26",
           "valid_until": null,
-          "note": "12 月至次年 3 月按旅行平台资料估算，以选定日期购票页为准。车票与门票分别列价。"
+          "note": "12 月至次年 3 月按淡季参考价估算，购票时核对当天价格。车票与门票分别列价。"
         }
       ],
-      "notice_url": "https://www.sgns.cn/info/notice/6897-2026-11-20-06-02-16",
-      "outdoor_url": "https://www.sgns.cn/info/notice/6891-2026-11-16-03-40-33",
       "fees": [
         {
           "kind": "parking",
@@ -67,10 +64,9 @@
           "high": 0,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.sgns.cn/info/notice/6663-2026-08-14-07-18-56",
           "source_type": "official",
           "as_of": "2026-08-14",
-          "note": "暑期便民公告列有小车免费泊位。出发前核实是否开放，其他停车场单独收费。",
+          "note": "暑期曾开放免费小车泊位。出发前核实是否仍可用，其他停车场单独收费。",
           "group": "sqg_car"
         },
         {
@@ -81,7 +77,6 @@
           "high": 20,
           "way": "visit",
           "status": "optional",
-          "source": "https://travelnews.qunar.com/qa_strategy/aba-siguniangshan-travel-guide",
           "source_type": "travel",
           "as_of": "2026-04-15",
           "note": "按停一天的封顶价预留，短停看现场计时规则。",
@@ -104,7 +99,6 @@
       "site": "p24",
       "highlight": "乘车到喇嘛寺附近，沿栈道穿过森林找幺妹峰。",
       "note": "观光车只到徒步起点。想骑马可在沟口按目的地购买马票，先问好来回范围和返程时间。",
-      "info_url": "https://www.sgns.cn/info/weichat/6538-2026-06-05-03-17-07",
       "rates": [
         {
           "label": "旺季成人",
@@ -122,10 +116,10 @@
           "shuttle": 20,
           "required": null,
           "parking": null,
-          "source": "https://www.sgns.cn/play",
+          "source_type": "official",
           "published": null,
           "valid_until": null,
-          "note": "4 月至 11 月按官网常规价参考。车票与门票分别列价。"
+          "note": "4 月至 11 月按常规票价估算。车票与门票分别列价。"
         },
         {
           "label": "淡季成人参考",
@@ -139,14 +133,12 @@
           "shuttle": 20,
           "required": null,
           "parking": null,
-          "source": "https://travelnews.qunar.com/qa_strategy/siguniangshan-three-valleys-selection-guide",
+          "source_type": "travel",
           "published": "2026-10-26",
           "valid_until": null,
-          "note": "12 月至次年 3 月按旅行平台资料估算，以选定日期购票页为准。车票与门票分别列价。"
+          "note": "12 月至次年 3 月按淡季参考价估算，购票时核对当天价格。车票与门票分别列价。"
         }
       ],
-      "notice_url": "https://www.sgns.cn/info/notice/6897-2026-11-20-06-02-16",
-      "outdoor_url": "https://www.sgns.cn/info/notice/6891-2026-11-16-03-40-33",
       "fees": [
         {
           "kind": "horse",
@@ -156,10 +148,9 @@
           "high": 100,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://www.sgns.cn/play/line",
           "source_type": "official",
           "as_of": "2026",
-          "note": "景区线路页参考价，现场看马票公示。和木骡子选一条。",
+          "note": "现场看马票公示。和木骡子选一条。",
           "group": "cp_route"
         },
         {
@@ -170,10 +161,9 @@
           "high": 320,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://www.sgns.cn/play/line",
           "source_type": "official",
           "as_of": "2026",
-          "note": "景区线路页参考价，骑行约 5 至 6 小时。先核实当天马道和收车时间。",
+          "note": "骑行约 5 至 6 小时。先核实当天马道和收车时间。",
           "group": "cp_route"
         }
       ]
@@ -193,7 +183,6 @@
       "site": "p25",
       "highlight": "从锅庄坪草甸看四座山连在一起，想走远需单独预留体力。",
       "note": "沟内徒步或骑马，出发前按终点确认马费、是否含往返和开放范围。",
-      "info_url": "https://www.sgns.cn/info/weichat/6538-2026-06-05-03-17-07",
       "rates": [
         {
           "label": "旺季成人",
@@ -211,10 +200,10 @@
           "shuttle": null,
           "required": false,
           "parking": null,
-          "source": "https://www.sgns.cn/play",
+          "source_type": "official",
           "published": null,
           "valid_until": null,
-          "note": "4 月至 11 月按官网常规价参考。沟内无观光车，骑马另付。"
+          "note": "4 月至 11 月按常规票价估算。沟内无观光车，骑马另付。"
         },
         {
           "label": "淡季成人参考",
@@ -228,14 +217,12 @@
           "shuttle": null,
           "required": false,
           "parking": null,
-          "source": "https://travelnews.qunar.com/qa_strategy/siguniangshan-three-valleys-selection-guide",
+          "source_type": "travel",
           "published": "2026-10-26",
           "valid_until": null,
-          "note": "12 月至次年 3 月按旅行平台资料估算，以选定日期购票页为准。沟内无观光车，骑马另付。"
+          "note": "12 月至次年 3 月按淡季参考价估算，购票时核对当天价格。沟内无观光车，骑马另付。"
         }
       ],
-      "notice_url": "https://www.sgns.cn/info/notice/6897-2026-11-20-06-02-16",
-      "outdoor_url": "https://www.sgns.cn/info/notice/6891-2026-11-16-03-40-33",
       "fees": [
         {
           "kind": "horse",
@@ -245,10 +232,9 @@
           "high": null,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.sgns.cn/info/weichat/6300-2025-05-30-01-23-13",
           "source_type": "official",
           "as_of": "2025-05-30",
-          "note": "景区仅说明另收费，未列不同终点的票价。"
+          "note": "骑马另收费，按实际终点询价。"
         }
       ]
     },
@@ -264,7 +250,6 @@
       "site": "p22",
       "highlight": "在三条沟外看四姑娘山全景，适合赶路时短停。",
       "note": "只看观景台不合并三沟票，停车费和可停位置看现场公示。",
-      "info_url": "https://www.sgns.cn/info/weichat/5586-2023-10-23-03-25-42",
       "rates": [
         {
           "label": "沟外观景台",
@@ -286,10 +271,10 @@
           "shuttle": null,
           "required": false,
           "parking": null,
-          "source": "https://www.sgns.cn/info/weichat/5586-2023-10-23-03-25-42",
+          "source_type": "official",
           "published": "2023-10-23",
           "valid_until": null,
-          "note": "管理局介绍此处为免费观景台，免费范围仅限观景台。"
+          "note": "免费范围仅限观景台。"
         }
       ]
     },
@@ -305,7 +290,6 @@
       "site": "p58",
       "highlight": "返程经过卧龙，可另留时间看大熊猫取食、爬树。",
       "note": "双桥沟和神树坪联票公告适用期为 2026 年 8 月 1 日至 12 月 31 日，联票 136 元，不含双桥沟观光车。不要与两张单票重复计费。",
-      "info_url": "https://www.sgns.cn/info/news/6649-2026-07-31-02-16-27",
       "rates": [
         {
           "label": "成人常规参考",
@@ -320,10 +304,10 @@
           "shuttle": null,
           "required": null,
           "parking": null,
-          "source": "https://www.sgns.cn/info/news/6649-2026-07-31-02-16-27",
+          "source_type": "official",
           "published": "2026-07-31",
           "valid_until": "2026-12-31",
-          "note": "仅取联票公告列明的神树坪单票原价，园内交通另核。",
+          "note": "仅计神树坪单票原价，园内交通另核。",
           "valid_from": "2026-08-01"
         }
       ]
@@ -341,7 +325,6 @@
       "site": "p07",
       "highlight": "灰黑石林和草地形成反差，适合用侧光拍纹理。",
       "note": "成人门票与园内观光车分开。购买套票或持优惠卡时，先核对已含项目和当日价格。",
-      "info_url": "https://www.gzdf.gov.cn/dfyx/article/693724",
       "rates": [],
       "fees": [
         {
@@ -352,10 +335,9 @@
           "high": 60,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.aayts.com/gt/1527.html",
           "source_type": "travel",
           "as_of": "2026-06-03",
-          "note": "旅行社列淡季 40 元、旺季 60 元。季节划分和折扣须向景区核实。"
+          "note": "淡季约 40 元、旺季约 60 元。换季日期和折扣请向景区核实。"
         },
         {
           "kind": "shuttle",
@@ -365,7 +347,6 @@
           "high": 20,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.aayts.com/gt/1527.html",
           "source_type": "travel",
           "as_of": "2026-06-03",
           "note": "按一次游览列价。先核对票面覆盖路段，已含在套票内不再加。"
@@ -378,10 +359,9 @@
           "high": 0,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.aayts.com/gt/1527.html",
           "source_type": "travel",
           "as_of": "2026-06-03",
-          "note": "旅行社攻略称入口停车免费，周边停车场和最新收费另查。"
+          "note": "入口曾可免费停车。周边停车场和最新收费请另查。"
         },
         {
           "kind": "cable",
@@ -391,10 +371,9 @@
           "high": null,
           "way": "visit",
           "status": "unavailable",
-          "source": "https://www.aayts.com/gt/1527.html",
           "source_type": "travel",
           "as_of": "2026-06-03",
-          "note": "攻略未列园内索道设施，不预算缆车费。"
+          "note": "未确认有园内索道，不预留缆车费。"
         }
       ]
     },
@@ -413,7 +392,6 @@
       "site": "p20",
       "highlight": "想拍倒影先看木格措湖面的风，山头被云遮住可换拍七色海和林间瀑布。",
       "note": "观光车和门票分开计。想去红海草原先问游船是否开航，冬季不把船费计入常规预算。",
-      "info_url": "https://www.kangding.gov.cn/kdcsjs/article/107034",
       "info_published": "2026-05-20",
       "rates": [
         {
@@ -432,10 +410,10 @@
           "shuttle": 90,
           "required": null,
           "parking": null,
-          "source": "https://touch.travel.qunar.com/poi/716312",
+          "source_type": "travel",
           "published": null,
           "valid_until": null,
-          "note": "4 月至 11 月，门票加车票按 195 元预留，具体看购票页。"
+          "note": "4 月至 11 月，门票加车票按 195 元预留，购票时再确认。"
         },
         {
           "label": "淡季成人参考",
@@ -449,10 +427,10 @@
           "shuttle": 90,
           "required": null,
           "parking": null,
-          "source": "https://touch.travel.qunar.com/poi/716312",
+          "source_type": "travel",
           "published": null,
           "valid_until": null,
-          "note": "12 月至次年 3 月，门票加车票按 165 元预留，具体看购票页。"
+          "note": "12 月至次年 3 月，门票加车票按 165 元预留，购票时再确认。"
         }
       ],
       "fees": [
@@ -464,7 +442,6 @@
           "high": 66,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://jadetour.net/zh/guide/2026000100000000090/",
           "source_type": "travel",
           "as_of": "2026",
           "note": "通常 4 月至 10 月开航，遇风浪或冬季停航要调整行程。含船票的联票无需另加。"
@@ -477,7 +454,6 @@
           "high": null,
           "way": "visit",
           "status": "optional",
-          "source": "https://travelnews.qunar.com/ugc/kangding-mugecuo-lakeside-horse-riding",
           "source_type": "travel",
           "as_of": "2026-03-24",
           "note": "价格与路线和时长有关，出发前确认费用。"
@@ -495,7 +471,6 @@
       "site": "tagong",
       "highlight": "寺院屋檐与山坡相衬，拍摄前请确认许可。",
       "note": "仅参观寺院时核对，不和塔公草原、木雅金塔混算。",
-      "info_url": "https://www.kangding.gov.cn/kdcsjs/article/107034",
       "rates": [],
       "fees": [
         {
@@ -506,10 +481,9 @@
           "high": 20,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.citscsc.com/lines/show_150.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社行程列为自选项目，是否开放、哪些区域收费以寺院公示为准。"
+          "note": "可自行选择是否入内，开放和收费区域以寺院公示为准。"
         }
       ]
     },
@@ -528,7 +502,6 @@
       "site": "p21",
       "highlight": "先到观景点看山腰上的红白藏房，再决定是否进村慢逛。",
       "note": "甲居和中路分开安排。进寨前先问私家车能否通行，再决定是否购买观光车票。",
-      "info_url": "https://www.danba.gov.cn/tzzc/article/665734",
       "info_published": "2025-08-31",
       "rates": [
         {
@@ -551,13 +524,12 @@
           "shuttle": null,
           "required": null,
           "parking": null,
-          "source": "https://www.danba.gov.cn/tzzc/article/665734",
+          "source_type": "official",
           "published": "2025-08-31",
           "valid_until": null,
-          "note": "以丹巴县公布的成人票作参考，观光车和停车未计入。"
+          "note": "按成人门票估算，观光车和停车未计入。"
         }
       ],
-      "notice_url": "https://www.danba.gov.cn/tzbs/article/700326",
       "fees": [
         {
           "kind": "shuttle",
@@ -567,10 +539,9 @@
           "high": 35,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://www.danba.gov.cn/lyzx/article/234361",
           "source_type": "official",
           "as_of": "2022-05-18",
-          "note": "丹巴县公布过的往返价，现价和自驾进寨条件请向景区确认。"
+          "note": "按以往往返价估算，现价和自驾进寨条件请向景区确认。"
         }
       ]
     },
@@ -586,7 +557,6 @@
       "site": "p05",
       "highlight": "翻山路上可观察云穿过山口、沿山脊移动的景象。",
       "note": "只在允许停车处短停。过境、公路停车和另进观景场地分开核对，提前查看当日路况。",
-      "info_url": "https://www.kangding.gov.cn/kdcsjs/article/107034",
       "rates": []
     },
     {
@@ -606,7 +576,6 @@
       "site": "p06",
       "highlight": "风小时可拍湖面与远山的倒影，和机场观景台分开选点。",
       "note": "先确认湖边开放和停车位置。入场费与清洁费可能是同一笔，请看现场公示，勿在机场设施附近违规停车。",
-      "info_url": null,
       "rates": [],
       "fees": [
         {
@@ -617,10 +586,9 @@
           "high": 30,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.citscsc.com/lines/show_150.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社行程列示每人 30 元。游记中也称入场费，已收过一项不要再加。"
+          "note": "按每人 30 元预留。也可能叫入场费，交过一项就不用重复算。"
         },
         {
           "kind": "parking",
@@ -630,10 +598,9 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://you.ctrip.com/travels/chengdu104/4151986.html",
           "source_type": "travel",
           "as_of": "2025-03-02",
-          "note": "现场游记只确认进场按人收费，未查到可核实的独立车位价格。"
+          "note": "进场按人收费，是否另收停车费待确认。"
         }
       ]
     },
@@ -649,7 +616,6 @@
       "site": "xinduqiao",
       "highlight": "沿河谷找白杨、溪流和藏房，清晨与傍晚适合拍侧光。",
       "note": "这是片区，具体拍摄场地、停车场和住宿要按所选地点分开核价。",
-      "info_url": "https://www.kangding.gov.cn/kdcsjs/article/107034",
       "rates": []
     },
     {
@@ -663,7 +629,6 @@
       "site": "p57",
       "highlight": "铁索横跨大渡河，桥头和两岸都能看桥的轮廓。",
       "note": "只在岸边看桥和购票上桥是两种安排。纪念馆和桥票分开，停车另算。",
-      "info_url": "https://www.luding.gov.cn/gzldx/c101737/201705/e860e300f30e4f459e5b325c476c8050.shtml",
       "rates": [
         {
           "label": "成人上桥票",
@@ -685,10 +650,10 @@
           "shuttle": null,
           "required": null,
           "parking": null,
-          "source": "https://www.scldq.cn/book/ticket/",
+          "source_type": "official",
           "published": null,
           "valid_until": null,
-          "note": "景区订票页成人上桥票。纪念馆另列免费，停车按实际发生。"
+          "note": "仅含成人上桥票。纪念馆免费参观，停车按实际发生。"
         }
       ],
       "fees": [
@@ -700,10 +665,9 @@
           "high": 10,
           "way": "visit",
           "status": "required",
-          "source": "https://www.scldq.cn/book/ticket/",
           "source_type": "official",
           "as_of": "2026",
-          "note": "景区订票页成人上桥票。纪念馆另列免费，停车按实际发生。"
+          "note": "仅含成人上桥票。纪念馆免费参观，停车按实际发生。"
         }
       ]
     },
@@ -720,7 +684,6 @@
       "site": "p14",
       "highlight": "想在高处看冰川，先核对索道运行和营地开放情况。",
       "note": "四号营地只能坐索道前往。去三号营地看冰川末端，可以步行或另买电瓶车票。",
-      "info_url": "https://www.hailuogou.com/zh/service-scenic",
       "rates": [
         {
           "label": "成人常规参考",
@@ -742,13 +705,12 @@
           "shuttle": 70,
           "required": null,
           "parking": null,
-          "source": "https://www.hailuogou.com/zh/service-scenic",
+          "source_type": "official",
           "published": null,
           "valid_until": null,
           "note": "成人常规价，观光车按往返票列出。索道与保险另核。"
         }
       ],
-      "notice_url": "https://www.hailuogou.com/zh/dynamic/1131382995681198080",
       "fees": [
         {
           "kind": "cable",
@@ -758,7 +720,6 @@
           "high": 135,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://www.hailuogou.com/zh/service-scenic",
           "source_type": "official",
           "as_of": "2026",
           "note": "前往四号营地须另买索道票。只玩三号营地可不买，先看当天运营公告。"
@@ -771,7 +732,6 @@
           "high": 20,
           "way": "one_way",
           "status": "optional",
-          "source": "https://www.hailuogou.com/zh/strategy/1023123252977516544",
           "source_type": "official",
           "as_of": "2025-12-30",
           "note": "与景区大巴分开售票。同一段按实际走法选一张。",
@@ -785,7 +745,6 @@
           "high": 30,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://www.hailuogou.com/zh/strategy/1023123252977516544",
           "source_type": "official",
           "as_of": "2025-12-30",
           "note": "与景区大巴分开售票。同一段按实际走法选一张。",
@@ -809,7 +768,6 @@
       "site": "p36",
       "highlight": "五花海适合看水底倒木，长海适合取山谷纵深。",
       "note": "五花海和长海在同一景区，只算一次门票。自驾先看酒店能否停车，再考虑沟口停车场。",
-      "info_url": "https://www.jiuzhai.com/intelligent-service/tickets",
       "rates": [
         {
           "label": "旺季成人",
@@ -827,7 +785,7 @@
           "shuttle": 90,
           "required": null,
           "parking": null,
-          "source": "https://www.jiuzhai.com/intelligent-service/tickets",
+          "source_type": "official",
           "published": null,
           "valid_until": null,
           "note": "每年 4 月 1 日至 11 月 15 日，含观光车参考 280 元。",
@@ -847,7 +805,7 @@
           "shuttle": 80,
           "required": null,
           "parking": null,
-          "source": "https://www.jiuzhai.com/intelligent-service/tickets",
+          "source_type": "official",
           "published": null,
           "valid_until": null,
           "note": "每年 11 月 16 日至次年 3 月 31 日，含观光车参考 160 元。",
@@ -864,10 +822,9 @@
           "high": 50,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.jutuvip.com/post/9051.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社给出多个停车场的一日预算，实际按所选停车场和停留时间结算。"
+          "note": "按沟口不同停车场的一天费用估算，实际看停车地点和时长。"
         }
       ],
       "sites": [
@@ -900,7 +857,6 @@
       "site": "p33",
       "highlight": "冲古寺、珍珠海、洛绒牛场和牛奶海分别查天气。赶时间可选短线，不要把所有点排成一趟平路。",
       "note": "2026 年 11 月 26 日至 2027 年 4 月 15 日，贡嘎措至牛奶海、五色海封闭，马帮停运。可选中线或短线，出发前确认两段车费。",
-      "info_url": "https://www.daocheng.gov.cn/jczwgkzwdt/article/727365",
       "info_published": "2026-08-19",
       "rates": [
         {
@@ -917,7 +873,7 @@
           "shuttle": null,
           "required": null,
           "parking": null,
-          "source": "https://www.cqnews.net/web/content_1574331173844901888.html",
+          "source_type": "travel",
           "published": "2026-11-20",
           "valid_until": "2027-04-15",
           "note": "仅计景区门票。长线部分封闭，车费另核。",
@@ -926,7 +882,6 @@
           "end_md": "04-15"
         }
       ],
-      "notice_url": "https://www.daocheng.gov.cn/fmxw/article/726022",
       "fees": [
         {
           "kind": "shuttle",
@@ -936,10 +891,9 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.cqnews.net/web/content_1574331173844901888.html",
           "source_type": "official",
           "as_of": "2026-11-20",
-          "note": "冬季公告公布了运营时间，未列票价。请核对预约页，夏季免票不能沿用。"
+          "note": "冬季车票价格待确认，夏季免票不能沿用。"
         },
         {
           "kind": "transfer",
@@ -949,7 +903,6 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.cqnews.net/web/content_1574331173844901888.html",
           "source_type": "official",
           "as_of": "2026-11-20",
           "note": "冬季视冰雪情况发车，价格另核。短线行程无需预留此段车费。"
@@ -962,7 +915,6 @@
           "high": null,
           "way": "visit",
           "status": "unavailable",
-          "source": "https://www.cqnews.net/web/content_1574331173844901888.html",
           "source_type": "official",
           "as_of": "2026-11-20",
           "note": "2026 年 11 月 26 日至 2027 年 4 月 15 日停运。其他日期须查恢复公告。"
@@ -991,7 +943,6 @@
       "site": "p62",
       "highlight": "入沟看湖泊、彩林和山谷雪景，山顶被云遮住时可拍林间溪水。",
       "note": "景区大巴到上海子，后面两段电瓶车可以分开买。两段都坐往返共 60 元，想边走边拍可以只买回程。",
-      "info_url": "https://www.ablixian.gov.cn/lxrmzf/c100050/202610/e1b3abd7748a4979bb3730b01d08e55a.shtml",
       "info_published": "2026-10-08",
       "rates": [
         {
@@ -1014,10 +965,10 @@
           "shuttle": 70,
           "required": true,
           "parking": null,
-          "source": "https://www.bipenggou.com/tickets/",
+          "source_type": "travel",
           "published": null,
           "valid_until": null,
-          "note": "2026 年 12 月旅行资料价。观光大巴到上海子，后续两段车费另算。"
+          "note": "按 2026 年 12 月价格估算。观光大巴到上海子，后续两段车费另算。"
         }
       ],
       "fees": [
@@ -1029,7 +980,6 @@
           "high": 20,
           "way": "one_way",
           "status": "optional",
-          "source": "https://travelnews.qunar.com/qa_strategy/bijiangou-winter-snow-day-trip-route",
           "source_type": "travel",
           "as_of": "2026-12-09",
           "note": "与景区大巴分开售票。同一段按实际走法选一张。",
@@ -1043,7 +993,6 @@
           "high": 30,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://travelnews.qunar.com/qa_strategy/bijiangou-winter-snow-day-trip-route",
           "source_type": "travel",
           "as_of": "2026-12-09",
           "note": "与景区大巴分开售票。同一段按实际走法选一张。",
@@ -1057,7 +1006,6 @@
           "high": 20,
           "way": "one_way",
           "status": "optional",
-          "source": "https://travelnews.qunar.com/qa_strategy/bijiangou-winter-snow-day-trip-route",
           "source_type": "travel",
           "as_of": "2026-12-09",
           "note": "与景区大巴分开售票。同一段按实际走法选一张。",
@@ -1071,7 +1019,6 @@
           "high": 30,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://travelnews.qunar.com/qa_strategy/bijiangou-winter-snow-day-trip-route",
           "source_type": "travel",
           "as_of": "2026-12-09",
           "note": "与景区大巴分开售票。同一段按实际走法选一张。",
@@ -1085,7 +1032,6 @@
           "high": 20,
           "way": "visit",
           "status": "optional",
-          "source": "https://travelnews.qunar.com/qa_strategy/bijiangou-winter-snow-day-trip-route",
           "source_type": "travel",
           "as_of": "2026-12-09",
           "note": "按停一天的封顶价预留，30 分钟内免收。"
@@ -1115,10 +1061,8 @@
       "site": "p60",
       "highlight": "理县一侧看峡谷和密林，小金一侧看大二普草甸和结斯藏寨。",
       "note": "理小路分段管理。先确认当天能否穿越，停车、垃圾清运和露营向各点分别问价。",
-      "info_url": "https://www.abazhou.gov.cn/abazhou/c101955/202508/a9406dc8cf724e9a9e2d674c96f96ac6.shtml",
       "info_published": "2025-08-14",
       "rates": [],
-      "notice_url": "https://www.abazhou.gov.cn/abazhou/c101960/202612/476f81d2c6cd44609bbdc1a7367660dd.shtml",
       "fees": [
         {
           "kind": "cleaning",
@@ -1128,7 +1072,6 @@
           "high": 10,
           "way": "visit",
           "status": "optional",
-          "source": "https://sichuan.scol.com.cn/ggxw/202508/83110160.html",
           "source_type": "travel",
           "as_of": "2025-08-29",
           "note": "这是理县段马槽沟停车场曾公示的日间小车价。收费点不在二道桥，不要沿全线逐站相加。"
@@ -1141,7 +1084,6 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://aba.scol.com.cn/aba.scol.com.cn/202611/83362602.html",
           "source_type": "travel",
           "as_of": "2026-11-24",
           "note": "2026 年 11 月曾对理县段实施冬管，通行动态调整。先核实当天放行与合法停靠点。"
@@ -1162,10 +1104,8 @@
       "site": "p63",
       "highlight": "两侧山坡收拢，适合用谷口溪流把视线引向远山。",
       "note": "沟口拍照和驾车进沟分开安排。遇到冬管先核准放行时间。",
-      "info_url": "https://www.abazhou.gov.cn/abazhou/c101955/202511/b75c0a8200a14d82b8f216330645fbee.shtml",
       "info_published": "2025-11-27",
       "rates": [],
-      "notice_url": "https://www.abazhou.gov.cn/abazhou/c101960/202612/476f81d2c6cd44609bbdc1a7367660dd.shtml",
       "fees": [
         {
           "kind": "cleaning",
@@ -1175,10 +1115,9 @@
           "high": 20,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.bipenggou.com/liangtaigou/",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "2026 年 10 月攻略列出进沟车辆参考价。只经过沟口时不默认收取，现场核对是否仍执行。"
+          "note": "按 2026 年 10 月进沟车辆价格估算。只经过沟口不计，现场核对是否仍收费。"
         }
       ]
     },
@@ -1195,10 +1134,8 @@
       "site": "p68",
       "highlight": "冷色溪水衬着红石，雪山不露面时也能拍近景。",
       "note": "先看当天是否允许停靠。垃圾清运费和停车费不能重复相加。",
-      "info_url": "https://www.ablixian.gov.cn/lxrmzf/c100051/202504/f54d944d264b4fe481591174314c726f.shtml",
       "info_published": "2025-04-28",
       "rates": [],
-      "notice_url": "https://www.abazhou.gov.cn/abazhou/c101960/202612/476f81d2c6cd44609bbdc1a7367660dd.shtml",
       "fees": [
         {
           "kind": "cleaning",
@@ -1208,10 +1145,9 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://sichuan.scol.com.cn/ggxw/202508/83110160.html",
           "source_type": "travel",
           "as_of": "2025-08-29",
-          "note": "报道核实此处收清运费后不另收停车费。现场小车报价待核，不直接套用马槽沟的标准。"
+          "note": "曾按垃圾清运费收费，不另收停车费。小车现价待核，不套用马槽沟的标准。"
         }
       ]
     },
@@ -1229,10 +1165,8 @@
       "site": "p69",
       "highlight": "让人物站在草甸和远山之间，小小的人影能衬出山谷尺度。",
       "note": "只看路边草甸和进入大二普营地分开。超过短停时限前，先看营地公示。",
-      "info_url": "https://www.abazhou.gov.cn/abazhou/c101955/202508/a9406dc8cf724e9a9e2d674c96f96ac6.shtml",
       "info_published": "2025-08-14",
       "rates": [],
-      "notice_url": "https://www.abazhou.gov.cn/abazhou/c101960/202612/476f81d2c6cd44609bbdc1a7367660dd.shtml",
       "fees": [
         {
           "kind": "parking",
@@ -1242,10 +1176,9 @@
           "high": 50,
           "way": "visit",
           "status": "optional",
-          "source": "https://travelnews.qunar.com/qa_strategy/lixiaolu-siguniangshan-two-days-one-night-summer-escape-driving-guide",
           "source_type": "travel",
           "as_of": "2026-07-17",
-          "note": "夏季攻略列出营地停留超过 30 分钟的收费参考。短停规则、露营与过夜另向经营方确认。"
+          "note": "夏季在营地停留超过 30 分钟的参考价。短停、露营与过夜费用另向经营方确认。"
         }
       ]
     },
@@ -1261,7 +1194,6 @@
       "site": "p72",
       "highlight": "藏寨、服饰和农耕体验可与大二普草甸组合。",
       "note": "在结斯乡看村景，进村体验和停车按经营点确认。向花村一组进沟的费用另看。",
-      "info_url": "https://abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml",
       "info_published": "2026-01-30",
       "rates": [],
       "fees": [
@@ -1273,10 +1205,9 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml",
           "source_type": "official",
           "as_of": "2026-01-30",
-          "note": "当地介绍了多处乡村体验，未发布此点统一的停车费。"
+          "note": "未核实此处的停车费，请以所选车位标价为准。"
         }
       ]
     },
@@ -1291,7 +1222,6 @@
       "site": "p70",
       "highlight": "在藏寨中寻找服饰纹样与传统建筑呼应的细节。",
       "note": "沿结斯沟往里走和到向花村街巷拍照分开安排，服饰、进屋参观先征求同意并问价。",
-      "info_url": "https://abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml",
       "info_published": "2026-01-30",
       "rates": [],
       "fees": [
@@ -1303,10 +1233,9 @@
           "high": 10,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.toutiao.com/article/7634719454387044910/",
           "source_type": "travel",
           "as_of": "2026-05-01",
-          "note": "游客记录按人收取，只作进沟参考，村口路过不追加。"
+          "note": "进沟按人估算，只路过村口无需加这笔。"
         }
       ]
     },
@@ -1322,7 +1251,6 @@
       "site": "p41",
       "highlight": "彩林和雪山相映，适合作为毕棚沟前后的住宿备选。",
       "note": "泡温泉先问酒店是否含票。镇上机关停车区和民营停车场各有规定。",
-      "info_url": "https://www.ablixian.gov.cn/lxrmzf/c100050/202611/aa108f16675348d5aaeaa8cf3c7f5c14.shtml",
       "info_published": "2026-11-24",
       "rates": [],
       "fees": [
@@ -1334,10 +1262,9 @@
           "high": 0,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.ablixian.gov.cn/lxrmzf/c100050/202611/aa108f16675348d5aaeaa8cf3c7f5c14.shtml",
           "source_type": "official",
           "as_of": "2026-11-24",
-          "note": "仅限镇上公告中提到的机关开放车位，营业场所或酒店的停车费另问。"
+          "note": "仅限镇上指定的机关开放车位，营业场所或酒店的停车费另问。"
         }
       ]
     },
@@ -1357,7 +1284,6 @@
       "site": "p38",
       "highlight": "从高处看钙化彩池层层铺开，五彩池与九寨沟内的同名景点分属两个景区。",
       "note": "索道和山上观光车分开售票。想少走上坡可只买上行索道，若计划走路下山，先留好体力和时间。",
-      "info_url": "https://www.songpan.gov.cn/spxrmzf/c100050/202606/3df8c02579764fbfa23a41d6d29a4fb0.shtml",
       "info_published": "2026-06-01",
       "rates": [
         {
@@ -1375,7 +1301,7 @@
           "shuttle": null,
           "required": null,
           "parking": null,
-          "source": "https://www.songpan.gov.cn/spxrmzf/c100134/202409/61ca141c067e4d67b419ea8def5b73e9.shtml",
+          "source_type": "official",
           "published": "2025-11-06",
           "valid_until": null,
           "note": "6 月 1 日至 12 月 15 日，索道、观光车另计。",
@@ -1396,7 +1322,7 @@
           "shuttle": null,
           "required": null,
           "parking": null,
-          "source": "https://www.songpan.gov.cn/spxrmzf/c100134/202409/61ca141c067e4d67b419ea8def5b73e9.shtml",
+          "source_type": "official",
           "published": "2025-11-06",
           "valid_until": null,
           "note": "12 月 16 日至次年 5 月 31 日，索道、观光车另计。",
@@ -1413,7 +1339,6 @@
           "high": 80,
           "way": "one_way",
           "status": "optional",
-          "source": "https://cd.bendibao.com/tour/20261215/216782.shtm",
           "source_type": "travel",
           "as_of": "2026-12-15",
           "note": "只买上行票时需自行安排下山。"
@@ -1426,7 +1351,6 @@
           "high": 40,
           "way": "one_way",
           "status": "optional",
-          "source": "https://cd.bendibao.com/tour/20261215/216782.shtm",
           "source_type": "travel",
           "as_of": "2026-12-15",
           "note": "上行票不含下行，先核对索道开放时间。"
@@ -1439,7 +1363,6 @@
           "high": 15,
           "way": "one_way",
           "status": "optional",
-          "source": "https://cd.bendibao.com/tour/20261215/216782.shtm",
           "source_type": "travel",
           "as_of": "2026-12-15",
           "note": "去程或返程任选一段。两段都坐可选往返票。",
@@ -1453,7 +1376,6 @@
           "high": 20,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://cd.bendibao.com/tour/20261215/216782.shtm",
           "source_type": "travel",
           "as_of": "2026-12-15",
           "note": "往返含去程和回程，单程票无需另外买。",
@@ -1473,8 +1395,7 @@
       ],
       "site": "p59",
       "highlight": "逛古城街巷、登城墙看城内屋顶，适合在黄龙或九寨沟前后短停。",
-      "note": "县政府报道城墙免费开放，实际开放时间看当天公告。停车、旅拍和店内消费另计。",
-      "info_url": "https://www.songpan.gov.cn/spxrmzf/c100050/202610/e241af2182f34cacbfff1e6fc6f8da7f.shtml",
+      "note": "古城墙曾免费开放，实际开放时间看当天公告。停车、旅拍和店内消费另计。",
       "info_published": "2026-10-21",
       "rates": [
         {
@@ -1497,7 +1418,7 @@
           "shuttle": null,
           "required": false,
           "parking": null,
-          "source": "https://www.songpan.gov.cn/spxrmzf/c100050/202610/e241af2182f34cacbfff1e6fc6f8da7f.shtml",
+          "source_type": "official",
           "published": "2026-10-21",
           "valid_until": null,
           "note": "免费范围只指古城墙常规参观。"
@@ -1519,11 +1440,8 @@
       "site": "p39",
       "highlight": "高处看冰川和群山，云雾较多时可改看沿途林海。",
       "note": "上 4860 米平台另看索道是否运营。冬季参考为门票、观光车和索道合计 310 元，别把索道再加一次。",
-      "info_url": "https://www.dgbc.cn/news/168",
       "info_published": "2026-03-03",
       "rates": [],
-      "notice_url": "https://abazhou.gov.cn/abazhou/c101960/202612/79dcf7b13d934acd8c2e881c44cef8b4.shtml",
-      "history_url": "https://abazhou.gov.cn/abazhou/c109755/202205/caedf2d5745a4ff0a27cfa2d2c8684a6.shtml",
       "fees": [
         {
           "kind": "ticket",
@@ -1533,10 +1451,9 @@
           "high": 120,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.abatour.com/upfiles/2024-08-09/39d84d400c0b496e8a68006aa52a16b50.pdf#page=3",
           "source_type": "official",
           "as_of": "2024-08-09",
-          "note": "阿坝旅游网列出的优惠门票参考。常规入园不含上山索道，优惠和检修时间另查。"
+          "note": "按优惠门票估算。常规入园不含上山索道，优惠和检修时间另查。"
         },
         {
           "kind": "shuttle",
@@ -1546,7 +1463,6 @@
           "high": 70,
           "way": "round_trip",
           "status": "unknown",
-          "source": "https://player-travel.com/zh/dagu-glacier-guide",
           "source_type": "travel",
           "as_of": "2026",
           "note": "冬季常规观光车参考，选套票先看是否已经包含。",
@@ -1561,7 +1477,6 @@
           "high": 120,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://aba.scol.com.cn/jrab/202609/83327980.html",
           "source_type": "travel",
           "as_of": "2026-09-21",
           "note": "仅限 2026 年 10 月 1 日至 2027 年 3 月 31 日，乘索道上山另计。",
@@ -1577,7 +1492,6 @@
           "high": 100,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://aba.scol.com.cn/jrab/202609/83327980.html",
           "source_type": "travel",
           "as_of": "2026-09-21",
           "note": "仅限 2027 年 4 月 1 日至 9 月 30 日，乘索道上山另计。",
@@ -1600,7 +1514,6 @@
       "site": "p43",
       "highlight": "从栈道看草甸、芦苇和湿地水鸟，风小更容易拍到倒影。",
       "note": "门票与往返观光车分开。先确认当季是否开放，保险按实际选择。",
-      "info_url": "https://www.ruoergai.gov.cn/regxrmzf/c102317/202512/b6041fdf68eb4c48abaa15c00bd741b5.shtml",
       "info_published": "2025-12-29",
       "rates": [
         {
@@ -1623,10 +1536,10 @@
           "shuttle": 30,
           "required": null,
           "parking": null,
-          "source": "https://www.ruoergai.gov.cn/regxrmzf/c102317/202512/b6041fdf68eb4c48abaa15c00bd741b5.shtml",
+          "source_type": "official",
           "published": "2025-12-29",
           "valid_until": null,
-          "note": "县政府在免门票政策答复中列出往返车费，成人门票和是否必乘需再核实。"
+          "note": "按往返车费估算，成人门票和是否必乘需再核实。"
         }
       ],
       "fees": [
@@ -1638,10 +1551,9 @@
           "high": 75,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.aayts.com/gt/2417.html",
           "source_type": "travel",
           "as_of": "2026-06-21",
-          "note": "旅行社公布的旺季参考，景区旺季公告也曾列这一价。淡季和冬季开放另核。",
+          "note": "仅供旺季估算，淡季价格和冬季是否开放请另查。",
           "valid_from": "2026-05-01",
           "valid_until": "2026-10-20"
         },
@@ -1653,10 +1565,9 @@
           "high": 30,
           "way": "round_trip",
           "status": "unknown",
-          "source": "https://www.ruoergai.gov.cn/regxrmzf/c102317/202512/b6041fdf68eb4c48abaa15c00bd741b5.shtml",
           "source_type": "official",
           "as_of": "2025-12-29",
-          "note": "县政府在免门票政策答复中单列车费，购票前确认是否必须乘车。"
+          "note": "免门票期间车费另计，购票前确认是否必须乘车。"
         }
       ]
     },
@@ -1674,7 +1585,6 @@
       "site": "p44",
       "highlight": "从高处看黄河弯道反射晚霞，日落前要给上坡留出时间。",
       "note": "单买门票、上行扶梯和套票分开计价。备好下山时间，现场只选一种购票方案。",
-      "info_url": "https://www.ruoergai.gov.cn/regxrmzf/c102317/202512/b6041fdf68eb4c48abaa15c00bd741b5.shtml",
       "info_published": "2025-12-29",
       "rates": [],
       "fees": [
@@ -1686,10 +1596,9 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.aayts.com/gt/1082.html",
           "source_type": "travel",
           "as_of": "2026-05-26",
-          "note": "不同资料的单票价格不一致。若买含扶梯的套票，不重复加收。",
+          "note": "单票价格有浮动。若买含扶梯的套票，不重复加收。",
           "group": "jiuqu_package"
         },
         {
@@ -1700,10 +1609,9 @@
           "high": null,
           "way": "one_way",
           "status": "unknown",
-          "source": "https://www.ruoergai.gov.cn/regxrmzf/c102317/202512/b6041fdf68eb4c48abaa15c00bd741b5.shtml",
           "source_type": "official",
           "as_of": "2025-12-29",
-          "note": "县政府答复中列过 40 元上行，另购扶梯与套票差额可能不同，需查当天票种。",
+          "note": "上行曾为 40 元，单买和套票差价可能不同，需查当天票种。",
           "group": "jiuqu_package"
         },
         {
@@ -1714,10 +1622,9 @@
           "high": 105,
           "way": "visit",
           "status": "optional",
-          "source": "https://travelnews.qunar.com/qa_strategy/ruoergai-jiuqu-huanghe-first-bay-cloudy-travel-guide",
           "source_type": "travel",
           "as_of": "2026-08-03",
-          "note": "旅行攻略的散客套票参考，不能再加上行扶梯或单独门票。",
+          "note": "散客套票参考价，已含上行扶梯和门票。",
           "group": "jiuqu_package"
         }
       ]
@@ -1735,10 +1642,8 @@
       "site": "p45",
       "highlight": "湖面平静时，能把锯齿形石峰和倒影放在同一幅画面里。",
       "note": "到扎尕尔措和到盘羊坪走的线路不同。自驾可达范围、换乘点和冬季停运安排先问景区。",
-      "info_url": "https://www.abaxian.gov.cn/abxrmzf/c100050/202610/a870f823ee894453abff54e2f76ae8b0.shtml",
       "info_published": "2026-10-06",
       "rates": [],
-      "history_url": "https://abazhou.gov.cn/abazhou/c101955/202104/5a801651397b48e2938e76decf7f6be6.shtml",
       "fees": [
         {
           "kind": "ticket",
@@ -1748,10 +1653,9 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://abazhou.gov.cn/abazhou/c101955/202104/5a801651397b48e2938e76decf7f6be6.shtml",
           "source_type": "official",
           "as_of": "2021-04-12",
-          "note": "早期旺季公告列 120 元，现价及季节分界待核实。"
+          "note": "旺季票价曾为 120 元，现价及换季日期待核实。"
         },
         {
           "kind": "shuttle",
@@ -1761,7 +1665,6 @@
           "high": null,
           "way": "round_trip",
           "status": "unknown",
-          "source": "https://www.abaxian.gov.cn/abxrmzf/ggwhfw/202311/9f418871307f434e82694b9e8ebc49fc.shtml",
           "source_type": "official",
           "as_of": "2023-06-13",
           "note": "试运营旧价为单程 10 元、往返 20 元，不能套到全景区或当作当前票价。"
@@ -1779,10 +1682,8 @@
       "site": "p46",
       "highlight": "白河从草原上绕出弯月，适合在侧光下拍河道的形状。",
       "note": "想拍月牙形河道先确认观光塔、换乘车是否开放。买套票要先核对所含项目。",
-      "info_url": "https://www.hongyuan.gov.cn/hyxrmzf/c100135/201703/bfd08f44798c474eb820cafe5cd89126.shtml",
       "info_published": "2017-03-21",
       "rates": [],
-      "notice_url": "https://www.hongyuan.gov.cn/hyxrmzf/c100134/202205/31f515dab79e4945ab5a5b460332c6d6.shtml",
       "fees": [
         {
           "kind": "ticket",
@@ -1792,10 +1693,9 @@
           "high": 30,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.aayts.com/gt/1563.html",
           "source_type": "travel",
           "as_of": "2026-06-04",
-          "note": "旅行社列出的单独登塔参考，按当期票务公示核实。"
+          "note": "仅计登塔费，现场核对当日票价。"
         },
         {
           "kind": "shuttle",
@@ -1805,7 +1705,6 @@
           "high": 38,
           "way": "round_trip",
           "status": "unknown",
-          "source": "https://www.aayts.com/gt/1563.html",
           "source_type": "travel",
           "as_of": "2026-06-04",
           "note": "部分套票已经含车票，路边远望另行判断。"
@@ -1818,7 +1717,6 @@
           "high": 80,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.aayts.com/gt/1563.html",
           "source_type": "travel",
           "as_of": "2026-06-04",
           "note": "按一匹马骑一小时估算，现场确认计时、牵马与骑行范围。"
@@ -1837,7 +1735,6 @@
       "site": null,
       "highlight": "折多山西侧的草原和寺院可作人像背景，天气好时再把远山纳入画面。",
       "note": "木雅圣地在折多山西侧，和塔公木雅大寺分开。买含观光车的套票时，别再加一次车费。",
-      "info_url": "https://www.kangding.gov.cn/kdkdmj/article/107143",
       "info_published": "2020-12-07",
       "rates": [
         {
@@ -1860,10 +1757,10 @@
           "shuttle": 60,
           "required": true,
           "parking": null,
-          "source": "https://www.aayts.com/gt/1592.html",
+          "source_type": "travel",
           "published": "2026-06-04",
           "valid_until": null,
-          "note": "旅行社列出的门市参考价。车费一栏包含保险，线上套票可能更低。"
+          "note": "按门市价估算。车费一栏包含保险，预订套票可能更便宜。"
         }
       ],
       "fees": []
@@ -1885,7 +1782,6 @@
       "site": "p12",
       "highlight": "隔山看雅拉和进景区走到高山湖边，看到的山形和景物不同。",
       "note": "只在外围观景台远望无需套用进沟票价。入园通常买观光车套票，冬季如预约自驾则改看自驾票。",
-      "info_url": "https://www.gzdf.gov.cn/dfyx/article/270088",
       "info_published": "2026-01-12",
       "rates": [],
       "fees": [
@@ -1897,7 +1793,6 @@
           "high": 150,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.aayts.com/gt/1737.html",
           "source_type": "travel",
           "as_of": "2026",
           "note": "仅进沟时计。套票已含景区车，和预约自驾票二选一。",
@@ -1911,7 +1806,6 @@
           "high": 150,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.aayts.com/gt/1737.html",
           "source_type": "travel",
           "as_of": "2026",
           "note": "按人计，至少两人起订。仅限开放自驾的时段和车辆，提前一天查余位。",
@@ -1925,10 +1819,9 @@
           "high": 150,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://www.aayts.com/gt/1737.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社参考价，先看当天开放路线和马帮公示。",
+          "note": "先看当天开放路线和马帮公示。",
           "group": "yala_horse"
         },
         {
@@ -1939,10 +1832,9 @@
           "high": 300,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://www.aayts.com/gt/1737.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社参考价。按目的地选一种马票。",
+          "note": "按目的地选一种马票。",
           "group": "yala_horse"
         },
         {
@@ -1953,7 +1845,6 @@
           "high": 350,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://www.aayts.com/gt/1737.html",
           "source_type": "travel",
           "as_of": "2026",
           "note": "确认覆盖景点和往返终点，避免重复买分段票。",
@@ -1973,11 +1864,9 @@
       ],
       "site": "yuzixi",
       "highlight": "山脊上可分别看向雅拉和贡嘎群山。",
-      "note": "先确认开放、车辆通行和停车安排。清洁费有按人、按车两种记录，只采用现场一种。中转车不是所有自驾游客都要付。",
-      "info_url": "https://www.kangding.gov.cn/xzdt/article/711506",
+      "note": "先确认开放、车辆通行和停车安排。清洁费按人或按车只算一种，自驾不一定需要中转车。",
       "info_published": "2026-05-09",
       "rates": [],
-      "notice_url": "https://www.kangding.gov.cn/kdyw/article/532807",
       "fees": [
         {
           "kind": "cleaning",
@@ -1987,10 +1876,9 @@
           "high": 30,
           "way": "visit",
           "status": "optional",
-          "source": "https://post.smzdm.com/p/arzwq0wg/",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "按人计的攻略报价。另有按车计费记录，先问采用哪一种。",
+          "note": "按人计价。也可能按车收费，先确认采用哪一种。",
           "group": "yuzixi_entry"
         },
         {
@@ -2001,10 +1889,9 @@
           "high": 20,
           "way": "visit",
           "status": "optional",
-          "source": "https://travel.sina.cn/2026-07-11/detail-inihmkwz8297207.d.html?vt=4",
           "source_type": "travel",
           "as_of": "2026-07-11",
-          "note": "曲莫贡的按车收费记录，不和按人报价叠加。",
+          "note": "曲莫贡按车计价时，不再加按人收取的费用。",
           "group": "yuzixi_entry"
         },
         {
@@ -2015,7 +1902,6 @@
           "high": 20,
           "way": "visit",
           "status": "optional",
-          "source": "https://post.smzdm.com/p/arzwq0wg/",
           "source_type": "travel",
           "as_of": "2026",
           "note": "按车计。先确认是否已含在场地费里。"
@@ -2028,10 +1914,9 @@
           "high": 100,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.citscsc.com/lines/show_150.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社行程报价为淡季每人 60 元，暑期或节假日 100 元。核对上下车点和返程是否包含，已包车请勿重复计费。"
+          "note": "淡季每人约 60 元，暑期或节假日约 100 元。核对上下车点和返程是否包含，包车已含时不再加。"
         }
       ]
     },
@@ -2047,7 +1932,6 @@
       "site": "p27",
       "highlight": "从古碉和藏房之间看田园层次，阴雨天可另问藏房书屋是否开放。",
       "note": "到村里、登碉楼和进入私人院落分开问价，卫生费以村口公示为准。",
-      "info_url": "https://www.danba.gov.cn/xzdt/article/673697",
       "info_published": "2025-10-06",
       "rates": [],
       "fees": [
@@ -2059,10 +1943,9 @@
           "high": 20,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.chuanxitravel.com/static/article/99.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "游客攻略的按人参考价，现场核对适用区域。停车和入户参观另计。"
+          "note": "按人估算，现场核对适用区域。停车和入户参观另计。"
         }
       ]
     },
@@ -2080,7 +1963,6 @@
       "site": "p51",
       "highlight": "山谷两侧的建筑层层叠起，适合从允许参观的区域远望。",
       "note": "进喇荣沟先选上车点。两条接驳线只选一条，班次和预约以当天通知为准。未获许可不要进教学和居住区拍摄。",
-      "info_url": "https://www.gzzsdxrmzf.gov.cn/seda/c103068/202005/164592834550404f96cbd78c34470c27.shtml",
       "info_published": "2020-05-14",
       "rates": [],
       "fees": [
@@ -2092,10 +1974,9 @@
           "high": 48,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://www.sina.cn/gc/article/nivqyip6827012.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "县城一侧上车，按当期预约页面核实。与洛若线二选一。",
+          "note": "县城一侧上车，预约时核对费用。与洛若线二选一。",
           "group": "seda_bus"
         },
         {
@@ -2106,7 +1987,6 @@
           "high": 30,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://www.sina.cn/gc/article/nivqyip6827012.html",
           "source_type": "travel",
           "as_of": "2026",
           "note": "洛若镇一侧上车，先确认现场购票方式、余票和班次。与县城线二选一。",
@@ -2125,7 +2005,6 @@
       "site": "p29",
       "highlight": "水面和草甸能衬出格聂东坡，拍日照金山前先查山体受光。",
       "note": "格聂南线需要单独留出行车和停留时间。先确认当日通行及保护范围，别为拍照驶离允许道路。",
-      "info_url": "https://www.gzlt.gov.cn/ltfg/article/590297",
       "info_published": "2024-06-03",
       "rates": []
     },
@@ -2143,7 +2022,6 @@
       "site": "p28",
       "highlight": "沿仁康古街看藏房和手工艺，阴天也适合慢拍。",
       "note": "公共街巷、博物馆单票和联票分开问价，买了联票后先核对所含场馆。",
-      "info_url": "https://www.gzlt.gov.cn/ltfg/article/592205",
       "info_published": "2024-06-11",
       "rates": [],
       "fees": [
@@ -2155,10 +2033,9 @@
           "high": 0,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.aayts.com/gt/1619.html",
           "source_type": "travel",
           "as_of": "2026-06-04",
-          "note": "旅行社攻略列出街巷免费，另收费的院馆不包含在内。",
+          "note": "公共街巷可免费游览，另收费的院馆不包含在内。",
           "group": "letong_entry"
         },
         {
@@ -2169,7 +2046,6 @@
           "high": 20,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.aayts.com/gt/1619.html",
           "source_type": "travel",
           "as_of": "2026-06-04",
           "note": "单馆票参考，已持适用联票不要再计。",
@@ -2187,7 +2063,6 @@
       "site": "p48",
       "highlight": "以城楼、街巷和格萨尔文化展陈为主，可作阴天备选。",
       "note": "公共街巷和进入王宫参观分开看。拍摄演出、进入展厅先核实开放时段和票种。",
-      "info_url": "https://www.ganzi.gov.cn/bmdt/article/673520",
       "info_published": "2025-10-01",
       "rates": [],
       "fees": [
@@ -2199,10 +2074,9 @@
           "high": 20,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.aayts.com/gt/1696.html",
           "source_type": "travel",
           "as_of": "2026-06-05",
-          "note": "旅行社记录主体区域免费，王宫内部参观单独购票。"
+          "note": "主体区域曾免费开放，王宫内部参观单独购票。"
         }
       ]
     },
@@ -2234,10 +2108,9 @@
           "high": 30,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.yoojia.com/dongtai/8837423002",
           "source_type": "travel",
           "as_of": "2025-11-05",
-          "note": "帮木吉德方向的个人记录，按人计算。不同年份有变化，不和 B 线清洁费叠加。",
+          "note": "帮木吉德方向按人估算。不同年份有变化，不和 B 线清洁费叠加。",
           "group": "lengga_entry",
           "line": "A"
         },
@@ -2249,14 +2122,10 @@
           "high": 20,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.bjnews.com.cn/detail/171880220819149.html",
           "source_type": "travel",
           "as_of": "2024-06-19",
-          "note": "同一方向有未收取和按车收费两种记录。停车位置不同，先向现场问价。",
-          "line": "A",
-          "wiki_ids": [
-            "X16"
-          ]
+          "note": "停车位置不同，有的免费，有的按车收费，先现场问价。",
+          "line": "A"
         },
         {
           "kind": "horse",
@@ -2266,7 +2135,6 @@
           "high": 200,
           "way": "one_way",
           "status": "optional",
-          "source": "https://www.yoojia.com/dongtai/8837423002",
           "source_type": "travel",
           "as_of": "2025-11-05",
           "note": "按人单程，先问终点、返程、牵马费和载重限制，不能默认包含返程。",
@@ -2281,10 +2149,9 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.yoojia.com/dongtai/8837423002",
           "source_type": "travel",
           "as_of": "2025-11-05",
-          "note": "旧记录提过摩托，未核实当前运营、资质和价格，不纳入预算。",
+          "note": "摩托车接送的运营、资质和价格均未核实，不纳入预算。",
           "group": "lengga_a_ride",
           "line": "A"
         },
@@ -2296,7 +2163,6 @@
           "high": 200,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://www.xiaohongshu.com/explore/6b0c319a0000000018029592",
           "source_type": "travel",
           "as_of": "2026-11-29",
           "note": "按往返参考价估算。核实接驳终点、返程班次和收费。",
@@ -2311,10 +2177,9 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://bbs.8264.com/thread-5762274-1-1.html",
           "source_type": "travel",
           "as_of": "2026-05-05",
-          "note": "2026 年 5 月论坛仍提过摩托可达，11 月记录为面包车。现行合法客运和价格未核实，不列旧报价。",
+          "note": "2026 年 5 月曾有摩托接送，11 月有面包车接送。当前客运许可和价格未核实，不按旧价计费。",
           "group": "lengga_b_vehicle",
           "line": "B"
         },
@@ -2326,7 +2191,6 @@
           "high": 90,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://post.smzdm.com/p/axkd09z4/",
           "source_type": "travel",
           "as_of": "2026-11-09",
           "note": "面包车下车点至观景台的短途，可选。不是全程马费，不含湖边接送。和单程报价二选一。",
@@ -2341,7 +2205,6 @@
           "high": 50,
           "way": "one_way",
           "status": "optional",
-          "source": "https://post.smzdm.com/p/a70nx5dg/",
           "source_type": "travel",
           "as_of": "2026-09-14",
           "note": "只算停车点到垭口一段，往返另有报价。",
@@ -2356,10 +2219,9 @@
           "high": 30,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.cddewh.com/News_read_id_3701.shtml",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社按人列费，11 月转引的 B 线体验只写另收 30 元，未标单位。现场核对，不重复算门票。",
+          "note": "暂按人估算。11 月 B 线另收的 30 元计费单位不明，请现场核对，别重复算门票。",
           "group": "lengga_entry",
           "line": "B"
         },
@@ -2373,14 +2235,12 @@
           "way": "one_way",
           "status": "optional",
           "unit": "person",
-          "source": "https://www.xiaohongshu.com/explore/6b0c319a0000000018029592",
           "source_type": "travel",
           "as_of": "2026-11-29",
           "note": "从湖边返回垭口的另一个上坡路段。与停车点到垭口分开计价，当天以开放及运营情况为准。"
         }
       ],
-      "rates": [],
-      "info_url": null
+      "rates": []
     },
     {
       "id": "honghaizi",
@@ -2403,10 +2263,9 @@
           "high": 30,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.citscsc.com/lines/show_148.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社列为进场参考价，路过不应默认收取。先问是否包含停车。"
+          "note": "只路过不计入场费。进场前先问是否包含停车。"
         },
         {
           "kind": "parking",
@@ -2416,14 +2275,12 @@
           "high": 10,
           "way": "visit",
           "status": "optional",
-          "source": "https://travel.sina.cn/2026-07-11/detail-inihmkwz8297207.d.html?vt=4",
           "source_type": "travel",
           "as_of": "2026-07-11",
-          "note": "夏季攻略记录每车 10 元。现场若与场地费合收，只计一次。"
+          "note": "夏季曾按每车 10 元收费。与场地费合收时只计一次。"
         }
       ],
-      "rates": [],
-      "info_url": null
+      "rates": []
     },
     {
       "id": "zimeiyakou",
@@ -2447,7 +2304,6 @@
           "high": 150,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.sccjsg.com/page137.html?product_id=57",
           "source_type": "travel",
           "as_of": "2026",
           "note": "小团行程按每人分摊报价，未注明是否含返程，不能按整车套用。",
@@ -2461,7 +2317,6 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.thepaper.cn/newsDetail_forward_34412124",
           "source_type": "travel",
           "as_of": "2026-11-05",
           "note": "通行信息不代表摩托车客运许可。未核实当前是否运营和价格，不据此安排。",
@@ -2475,14 +2330,12 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.kangding.gov.cn/jczwgkzcwj/article/680657",
           "source_type": "official",
           "as_of": "2025-12-01",
           "note": "先查本期封山和交通规定，开放及车位收费未确认。"
         }
       ],
-      "rates": [],
-      "info_url": null
+      "rates": []
     },
     {
       "id": "yahayakou",
@@ -2495,7 +2348,7 @@
         "贡嘎雅哈垭口"
       ],
       "highlight": "远眺贡嘎北侧群山的山口。",
-      "note": "有封闭施工记录。未核实重新开放前不安排前往，先查甲根坝当地最新通行和防火通告。",
+      "note": "曾封闭施工。未确认重新开放前不安排前往，先查甲根坝当地最新通行和防火通告。",
       "fees": [
         {
           "kind": "ticket",
@@ -2505,10 +2358,9 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://post.smzdm.com/p/a6zle50e/",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "施工管制记录没有票价或复开承诺。不要按免费开放安排。"
+          "note": "施工后复开时间及票价待确认，请勿按免费开放安排。"
         },
         {
           "kind": "parking",
@@ -2518,14 +2370,12 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.kangding.gov.cn/jczwgkzcwj/article/680657",
           "source_type": "official",
           "as_of": "2025-12-01",
           "note": "历史封山令不能证明当前可通行，未查到可靠的现行停车价格。"
         }
       ],
-      "rates": [],
-      "info_url": null
+      "rates": []
     },
     {
       "id": "gedilamu",
@@ -2548,10 +2398,9 @@
           "high": 30,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.citscsc.com/lines/show_148.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社列为现场收费参考，先确认有无套票。"
+          "note": "现场收费参考价，先确认有无套票。"
         },
         {
           "kind": "transfer",
@@ -2561,7 +2410,6 @@
           "high": 60,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.citscsc.com/lines/show_148.html",
           "source_type": "travel",
           "as_of": "2026",
           "note": "按人列价，接送范围和返程另问，已付给包车司机时不重收。两地联程包价不能重复叠加。"
@@ -2574,14 +2422,12 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://gs.ctrip.com/html5/you/travels/2141912/4176952.html",
           "source_type": "travel",
           "as_of": "2025",
-          "note": "游记记录了中转费，没有核实独立的自驾停车价格。"
+          "note": "中转费和自驾停车分开核对，停车费待确认。"
         }
       ],
-      "rates": [],
-      "info_url": null
+      "rates": []
     },
     {
       "id": "xiner_gongga",
@@ -2603,10 +2449,9 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://you.ctrip.com/sight/kangding344/5067139.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "有游客提到徒步时收过清洁费。收费单位和现价未核实，不能套用到整个新都桥。"
+          "note": "此处徒步曾收取清洁费，计费单位和现价未核实，不适用于整个新都桥。"
         },
         {
           "kind": "horse",
@@ -2616,14 +2461,12 @@
           "high": null,
           "way": "visit",
           "status": "optional",
-          "source": "https://you.ctrip.com/sight/kangding344/5067139.html",
           "source_type": "travel",
           "as_of": "2026",
           "note": "先问路线和上下山价格。"
         }
       ],
-      "rates": [],
-      "info_url": null
+      "rates": []
     },
     {
       "id": "niubeishan",
@@ -2658,7 +2501,7 @@
           "shuttle": 0,
           "required": false,
           "parking": null,
-          "source": "https://www.167trip.com/line/871/",
+          "source_type": "travel",
           "published": null,
           "valid_until": null,
           "note": "按普通全票估算，部分预售票更低。乾坤岭至山顶的另选交通、领航和停车未计。"
@@ -2673,10 +2516,9 @@
           "high": 0,
           "way": "one_way",
           "status": "optional",
-          "source": "https://sichuan.scol.com.cn/ggxw/202610/83338056.html",
           "source_type": "travel",
           "as_of": "2026-10-12",
-          "note": "县文旅局答复可免费乘观光车上山。终点为中转站，不含山顶段。"
+          "note": "免费观光车只到中转站，不含山顶段。"
         },
         {
           "kind": "transfer",
@@ -2686,7 +2528,6 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://sichuan.scol.com.cn/ggxw/202610/83338056.html",
           "source_type": "travel",
           "as_of": "2026-10-12",
           "note": "自驾上山另收费，核实当日领航费和准入条件。"
@@ -2699,10 +2540,9 @@
           "high": 180,
           "way": "one_way",
           "status": "optional",
-          "source": "https://www.167trip.com/line/871/",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社线路参考，按车辆计价。若选步行，不加这笔费用。",
+          "note": "按车辆计价。步行无需加这笔费用。",
           "group": "niubei_utv"
         },
         {
@@ -2713,10 +2553,9 @@
           "high": 360,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://www.167trip.com/line/871/",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社线路参考，按车辆计价。若选步行，不加这笔费用。",
+          "note": "按车辆计价。步行无需加这笔费用。",
           "group": "niubei_utv"
         },
         {
@@ -2727,10 +2566,9 @@
           "high": 280,
           "way": "one_way",
           "status": "optional",
-          "source": "https://www.167trip.com/line/871/",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社线路参考，按车辆计价。若选步行，不加这笔费用。",
+          "note": "按车辆计价。步行无需加这笔费用。",
           "group": "niubei_utv"
         },
         {
@@ -2741,14 +2579,12 @@
           "high": 560,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://www.167trip.com/line/871/",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社线路参考，按车辆计价。若选步行，不加这笔费用。",
+          "note": "按车辆计价。步行无需加这笔费用。",
           "group": "niubei_utv"
         }
-      ],
-      "info_url": null
+      ]
     },
     {
       "id": "dawagengzha",
@@ -2783,10 +2619,10 @@
           "shuttle": 80,
           "required": null,
           "parking": null,
-          "source": "https://touch.piao.qunar.com/touch/detail.htm?id=475506",
+          "source_type": "travel",
           "published": null,
           "valid_until": null,
-          "note": "成人门票加观光车合计 140 元。平台也列出单项票，买单票前请核实能否按计划上山。"
+          "note": "成人门票加观光车合计 140 元。也有单项票，购买前先确认能否按计划上山。"
         }
       ],
       "fees": [
@@ -2798,13 +2634,11 @@
           "high": 80,
           "way": "round_trip",
           "status": "unknown",
-          "source": "https://www.wingontravel.com/things-to-do/detail?bid=26&cid=1&city_id=21202&did=seo_nlbs_city_21202_type_1&product_id=37520861",
           "source_type": "travel",
           "as_of": "2026",
           "note": "日出和日常班次分开预约，买了含车套票就不用再加。"
         }
-      ],
-      "info_url": null
+      ]
     },
     {
       "id": "bifengxia",
@@ -2840,10 +2674,10 @@
           "shuttle": 0,
           "required": false,
           "parking": null,
-          "source": "https://touch.piao.qunar.com/touch/detail.htm?id=9085",
+          "source_type": "travel",
           "published": null,
           "valid_until": null,
-          "note": "含熊猫基地、大巴车和封闭式电梯。平台提前订票见 95 元档，按下单日期复核。"
+          "note": "含熊猫基地、大巴车和封闭式电梯。提前订票曾有 95 元档，按下单日期复核。"
         }
       ],
       "fees": [
@@ -2855,7 +2689,6 @@
           "high": 0,
           "way": "visit",
           "status": "optional",
-          "source": "https://touch.piao.qunar.com/touch/detail.htm?id=9085",
           "source_type": "travel",
           "as_of": "2026",
           "note": "已含在该票种内，熊猫基地内另选代步项目不在此列。"
@@ -2868,13 +2701,11 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.ly.com/scenery/BookSceneryTicket_7665.html",
           "source_type": "travel",
           "as_of": "2026-03-15",
           "note": "2026 年 3 月 15 日起单独收费，现场确认价格。"
         }
-      ],
-      "info_url": null
+      ]
     },
     {
       "id": "labahe",
@@ -2910,7 +2741,7 @@
           "shuttle": null,
           "required": false,
           "parking": null,
-          "source": "https://m.028-cts.com/lines/show_428.html",
+          "source_type": "travel",
           "published": null,
           "valid_until": null,
           "note": "只算首道门票。东线徒步不需观光车，西线另加观光车，索道另选。"
@@ -2925,7 +2756,6 @@
           "high": 35,
           "way": "visit",
           "status": "optional",
-          "source": "https://m.028-cts.com/lines/show_428.html",
           "source_type": "travel",
           "as_of": "2026",
           "note": "选西线需乘车，东线徒步不加。套票含车时跳过。"
@@ -2938,7 +2768,6 @@
           "high": null,
           "way": "round_trip",
           "status": "unavailable",
-          "source": "https://sight.qunar.com/15984",
           "source_type": "travel",
           "as_of": "2026-11-30",
           "note": "检修期间暂停运营，后续以恢复公告为准。",
@@ -2953,14 +2782,12 @@
           "high": 110,
           "way": "round_trip",
           "status": "optional",
-          "source": "https://m.028-cts.com/lines/show_428.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社和票务平台所列正常往返参考价，检修后先确认复运。部分套票有优惠。",
+          "note": "按正常往返价估算，检修后先确认复运。部分套票有优惠。",
           "valid_from": "2026-12-25"
         }
-      ],
-      "info_url": null
+      ]
     },
     {
       "id": "balangshengdu",
@@ -2974,7 +2801,7 @@
         "360 度八郎观景台",
         "八郎生都观景平台"
       ],
-      "note": "清洁费与末段换乘分开问。旅行社报价可能只到新都桥，核实原车能否上山及是否另收转场费。",
+      "note": "清洁费与末段换乘分开问。团费可能只含到新都桥的车程，核实原车能否上山及是否另收转场费。",
       "highlight": "适合拍草坡和远处雪山，走山路和等落日都要留时间。",
       "rates": [],
       "fees": [
@@ -2986,10 +2813,9 @@
           "high": 30,
           "way": "visit",
           "status": "unknown",
-          "source": "https://m.citscsc.com/lines/show_20.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社按人报价，散客当天收费请向当地确认。"
+          "note": "按团体每人费用估算，散客当天收费请向当地确认。"
         },
         {
           "kind": "transfer",
@@ -2999,13 +2825,11 @@
           "high": 60,
           "way": "visit",
           "status": "unknown",
-          "source": "https://m.citscsc.com/lines/show_20.html",
           "source_type": "travel",
           "as_of": "2026",
           "note": "团线按人参考，是否换车及含不含返程要向承运方核实。"
         }
-      ],
-      "info_url": null
+      ]
     },
     {
       "id": "degeprinting",
@@ -3033,10 +2857,10 @@
           "shuttle": null,
           "required": false,
           "parking": null,
-          "source": "https://feng.ifeng.com/c/8yJd3sXaulx",
+          "source_type": "travel",
           "published": null,
           "valid_until": "2027-03-01",
-          "note": "限公告列出的免费时段。讲解和停车未计。",
+          "note": "限冬季免票时段。讲解和停车未计。",
           "valid_from": "2026-11-12"
         }
       ],
@@ -3049,15 +2873,13 @@
           "high": 0,
           "way": "visit",
           "status": "required",
-          "source": "https://cbgc.scol.com.cn/news/8174567",
           "source_type": "travel",
           "as_of": "2026-11-26",
           "note": "冬游限时免票，不能沿用为全年票价。",
           "valid_from": "2026-11-12",
           "valid_until": "2027-03-01"
         }
-      ],
-      "info_url": null
+      ]
     },
     {
       "id": "yulonglacuo",
@@ -3083,10 +2905,9 @@
           "high": 80,
           "way": "visit",
           "status": "optional",
-          "source": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_area%3Dmpd_recommend_sight&id=528552",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "票务平台成人套票，已含观光车。如自行选徒步票应另查当日价格。",
+          "note": "成人套票已含观光车。如选徒步票应另查当日价格。",
           "group": "yulong_entry"
         },
         {
@@ -3097,14 +2918,12 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://cbgc.scol.com.cn/news/8174567",
           "source_type": "travel",
           "as_of": "2026-11-26",
-          "note": "冬春季公告列有徒步票，价格需在购票处确认。",
+          "note": "冬春季曾提供徒步票，价格需在购票处确认。",
           "group": "yulong_entry"
         }
-      ],
-      "info_url": null
+      ]
     },
     {
       "id": "geerdi",
@@ -3131,13 +2950,11 @@
           "high": 30,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.sohu.com/a/1010522135_121124401",
           "source_type": "travel",
           "as_of": "2026-04-16",
-          "note": "2026 年旅行团资料按人报价，散客票价和峡谷范围以现场公示为准。"
+          "note": "按 2026 年团体每人费用估算，散客票价和峡谷范围以现场公示为准。"
         }
-      ],
-      "info_url": null
+      ]
     },
     {
       "id": "muyadasi",
@@ -3159,10 +2976,9 @@
           "high": 16,
           "way": "visit",
           "status": "unknown",
-          "source": "https://cdscyts.com/line.aspx?uin=2465",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "按旅行社报价列出，尚未核实散客是否统一收费。"
+          "note": "按团体费用估算，尚未核实散客是否统一收费。"
         },
         {
           "kind": "transfer",
@@ -3172,13 +2988,11 @@
           "high": 30,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.028-cts.com/lines/show_228.html",
           "source_type": "travel",
           "as_of": "2026",
           "note": "团线按人另收小交通，能否步行、是否含回程需现场确认。"
         }
-      ],
-      "info_url": null
+      ]
     },
     {
       "site": "p35",
@@ -3197,17 +3011,15 @@
           "high": 0,
           "way": "visit",
           "status": "unknown",
-          "source": "https://touch.go.qunar.com/poi/35951475",
           "source_type": "travel",
           "as_of": "2022-04-06",
-          "note": "早期游客记录为免参观票。停车、卫生间等费用按当日公示。"
+          "note": "曾免参观票。停车、卫生间等费用按当日公示。"
         }
       ],
       "note": "观景平台停留与服务区停车分开核对，只在允许停靠的位置停车。",
       "rates": [],
       "name": "天路十八弯观景台",
-      "highlight": "公路在山坡上层层折返，竖着拍更能看出落差。",
-      "info_url": null
+      "highlight": "公路在山坡上层层折返，竖着拍更能看出落差。"
     },
     {
       "site": "p42",
@@ -3225,17 +3037,15 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://post.smzdm.com/talk/p/aqm2v82k/",
           "source_type": "travel",
           "as_of": "2023-10-07",
-          "note": "游客曾记录部分平台不收门票，不代表所有停车场和观景台通用。"
+          "note": "部分观景台曾免门票，不适用于所有停车场和观景台。"
         }
       ],
       "note": "叠溪海子沿路有多处观景位置，不套用叠溪松坪沟的入园票价。",
       "rates": [],
       "name": "叠溪海子",
-      "highlight": "两岸山坡陡峭，碧绿的湖水沿着峡谷拐了个弯。",
-      "info_url": null
+      "highlight": "两岸山坡陡峭，碧绿的湖水沿着峡谷拐了个弯。"
     },
     {
       "site": "p52",
@@ -3254,10 +3064,9 @@
           "high": 0,
           "way": "visit",
           "status": "unknown",
-          "source": "https://club.autohome.com.cn/bbs/thread/b45c8976feb2a642/116214076-1.html",
           "source_type": "travel",
           "as_of": "2026-09-22",
-          "note": "自驾游客记录该次停靠未收门票，其他点位另核。"
+          "note": "该停靠点曾免门票，其他点位另核。"
         },
         {
           "kind": "parking",
@@ -3267,17 +3076,15 @@
           "high": 0,
           "way": "visit",
           "status": "unknown",
-          "source": "https://club.autohome.com.cn/bbs/thread/b45c8976feb2a642/116214076-1.html",
           "source_type": "travel",
           "as_of": "2026-09-22",
-          "note": "仅为当次停车记录，并非长期免费承诺。"
+          "note": "该车位曾可免费停放，出发前再问是否仍免费。"
         }
       ],
       "note": "在观景台远看湖面和水鸟，遇到临时限行先核对开放范围。",
       "rates": [],
       "name": "卡萨湖观景台",
-      "highlight": "从观景台望去，长条形的湖泊旁散落着村庄。",
-      "info_url": null
+      "highlight": "从观景台望去，长条形的湖泊旁散落着村庄。"
     },
     {
       "site": "p53",
@@ -3296,17 +3103,15 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.gzdf.gov.cn/dfmj/article/693711",
           "source_type": "official",
           "as_of": "2026-01-15",
-          "note": "县政府介绍了赛马活动，未核实游客骑乘费用，请向场方确认牵引与时长。"
+          "note": "赛马活动与骑马体验分开，骑乘费用待核实，先问是否有人牵马和可骑多久。"
         }
       ],
       "note": "经过龙灯草原、进入牧场和参加活动是不同安排。现场核对开放区域及骑马价格。",
       "rates": [],
       "name": "龙灯草原",
-      "highlight": "草坡一直延伸到远山，云影掠过时明暗层次最丰富。",
-      "info_url": null
+      "highlight": "草坡一直延伸到远山，云影掠过时明暗层次最丰富。"
     },
     {
       "site": "p61",
@@ -3324,7 +3129,6 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.ablixian.gov.cn/lxrmzf/c100052/202605/5a5b5ddab7a24ac889b21c6100c56eb9.shtml",
           "source_type": "official",
           "as_of": "2026",
           "note": "朴头镇机关停车区域的节假日开放不适用于村里所有车位。"
@@ -3333,8 +3137,7 @@
       "note": "从村里观景和购票进毕棚沟分开核对。住店先确认停车是否含在房费里。",
       "rates": [],
       "name": "毕棚沟庄房村",
-      "highlight": "山脚下的村落沿河谷铺开，清晨看阳光慢慢下移。",
-      "info_url": null
+      "highlight": "山脚下的村落沿河谷铺开，清晨看阳光慢慢下移。"
     },
     {
       "site": "p64",
@@ -3352,7 +3155,6 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://sichuan.scol.com.cn/ggxw/202508/83110160.html",
           "source_type": "travel",
           "as_of": "2025-08-29",
           "note": "理县段不同停车场与营地分别计费，尚未核实此处的停车价格。"
@@ -3361,8 +3163,7 @@
       "note": "路过时先找允许停车的位置。停车和商业拍摄收费另核。",
       "rates": [],
       "name": "飞天瀑布段",
-      "highlight": "顺着山崖找飞天瀑布，竖着拍更能看出落差。",
-      "info_url": null
+      "highlight": "顺着山崖找飞天瀑布，竖着拍更能看出落差。"
     },
     {
       "site": "p65",
@@ -3380,7 +3181,6 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://sichuan.scol.com.cn/ggxw/202508/83110160.html",
           "source_type": "travel",
           "as_of": "2025-08-29",
           "note": "理县段不同停车场与营地分别计费，尚未核实此处的停车价格。"
@@ -3389,8 +3189,7 @@
       "note": "停靠看河谷、进营地搭帐篷和留宿的收费不同，到达前问清场地与停车费。",
       "rates": [],
       "name": "岩之友营地",
-      "highlight": "用林缘做前景，留出山谷由近到远的层次。",
-      "info_url": null
+      "highlight": "用林缘做前景，留出山谷由近到远的层次。"
     },
     {
       "site": "p66",
@@ -3410,7 +3209,6 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://sichuan.scol.com.cn/ggxw/202508/83110160.html",
           "source_type": "travel",
           "as_of": "2025-08-29",
           "note": "理县段不同停车场与营地分别计费，尚未核实此处的停车价格。"
@@ -3419,8 +3217,7 @@
       "note": "在开放区域看溪流，别把附近营地的收费套到公路停靠点。",
       "rates": [],
       "name": "原始森林瀑布段",
-      "highlight": "树影里找一段亮水，流水和深色密林正好相衬。",
-      "info_url": null
+      "highlight": "树影里找一段亮水，流水和深色密林正好相衬。"
     },
     {
       "site": "p67",
@@ -3438,7 +3235,6 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://sichuan.scol.com.cn/ggxw/202508/83110160.html",
           "source_type": "travel",
           "as_of": "2025-08-29",
           "note": "理县段不同停车场与营地分别计费，尚未核实此处的停车价格。"
@@ -3447,8 +3243,7 @@
       "note": "先看路段是否放行及停车标志。看瀑布和付费露营分开。",
       "rates": [],
       "name": "雷神王瀑布",
-      "highlight": "水量足时看瀑布顺崖而下，近看水雾和岩壁。",
-      "info_url": null
+      "highlight": "水量足时看瀑布顺崖而下，近看水雾和岩壁。"
     },
     {
       "site": "p71",
@@ -3467,17 +3262,15 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml",
           "source_type": "official",
           "as_of": "2026-01-30",
-          "note": "当地介绍了多处乡村体验，未发布此点统一的停车费。"
+          "note": "未核实此处的停车费，请以所选车位标价为准。"
         }
       ],
       "note": "停在允许的车位。到河谷拍照和进入牧场的收费另核。",
       "rates": [],
       "name": "结斯沟长河坝",
-      "highlight": "沿河看山坡的转折，河水和村庄可以一起入画。",
-      "info_url": null
+      "highlight": "沿河看山坡的转折，河水和村庄可以一起入画。"
     },
     {
       "site": "p73",
@@ -3498,17 +3291,15 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml",
           "source_type": "official",
           "as_of": "2026-01-30",
-          "note": "当地介绍了多处乡村体验，未发布此点统一的停车费。"
+          "note": "未核实此处的停车费，请以所选车位标价为准。"
         }
       ],
       "note": "驿站休息与进沟游览分别安排，查好开放时段和停车公示。",
       "rates": [],
       "name": "结斯沟口理小路驿站",
-      "highlight": "结斯沟在这里接入大河谷，适合回望一路走来的群山。",
-      "info_url": null
+      "highlight": "结斯沟在这里接入大河谷，适合回望一路走来的群山。"
     },
     {
       "site": "p00",
@@ -3528,17 +3319,15 @@
           "high": 5,
           "way": "visit",
           "status": "optional",
-          "source": "https://www.cdmuseum.com/zhinan/",
           "source_type": "official",
           "as_of": "2026",
-          "note": "成都博物馆参观指南列出前两小时 5 元，之后每小时 2 元。此处只含首两小时，按实际停车时间复核。"
+          "note": "前两小时约 5 元，之后每小时约 2 元。此处只含首两小时，按实际停车时间复核。"
         }
       ],
       "note": "在天府广场地下停车场短停按前两小时计价，超过两小时另算。不同车库不要共用同一报价。",
       "rates": [],
       "name": "成都 · 天府广场",
-      "highlight": "等广场亮灯，拍下成都夜色里的太阳神鸟图案。",
-      "info_url": null
+      "highlight": "等广场亮灯，拍下成都夜色里的太阳神鸟图案。"
     },
     {
       "site": "p01",
@@ -3559,17 +3348,15 @@
           "high": 6,
           "way": "visit",
           "status": "optional",
-          "source": "https://travelnews.qunar.com/qa_strategy/chuanxi-small-ring-4days-3nights-self-driving-travel-guide",
           "source_type": "travel",
           "as_of": "2026-07-20",
-          "note": "自驾攻略列出体育馆停车场首小时 6 元，超出后每小时 2 元。与情歌广场其他车位分别核价。"
+          "note": "体育馆停车场首小时约 6 元，超出后每小时约 2 元。情歌广场其他车位另核。"
         }
       ],
       "note": "老城停车场分散，先找可用车位或问住处能否停车。体育馆报价只适用于该停车场。",
       "rates": [],
       "name": "康定 · 情歌广场",
-      "highlight": "天色刚暗时，两山之间的康定城开始亮灯。",
-      "info_url": null
+      "highlight": "天色刚暗时，两山之间的康定城开始亮灯。"
     },
     {
       "site": "p02",
@@ -3589,17 +3376,15 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://you.ctrip.com/travels/kangding344/4153363.html",
           "source_type": "travel",
           "as_of": "2024-12-19",
-          "note": "游客仅记录部分住宿含停车，未核实村里其他车位的收费。"
+          "note": "部分住宿包含停车，村里其他车位的收费待核实。"
         }
       ],
       "note": "看溪谷和到旅店泡温泉是两种安排。先向住处确认停车、泡池及日间使用价格。",
       "rates": [],
       "name": "S434 笔架山段 · 中谷村",
-      "highlight": "中谷村藏在山谷里，公路和溪流一路相伴。",
-      "info_url": null
+      "highlight": "中谷村藏在山谷里，公路和溪流一路相伴。"
     },
     {
       "site": "p03",
@@ -3620,17 +3405,15 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://travelnews.qunar.com/qa_strategy/chuanxi-g318-kangding-to-xinduqiao-travel-guide",
           "source_type": "travel",
           "as_of": "2026-08-05",
-          "note": "这份沿途攻略提到观景点，未列停车价格。"
+          "note": "此处观景点的停车费待确认。"
         }
       ],
       "note": "机场路观景点和航站楼停车场分开核价。只在允许停靠与拍摄的范围活动。",
       "rates": [],
       "name": "康定机场观景台",
-      "highlight": "天气通透时，往南能望见一整排贡嘎群山。",
-      "info_url": null
+      "highlight": "天气通透时，往南能望见一整排贡嘎群山。"
     },
     {
       "site": "p04",
@@ -3650,17 +3433,15 @@
           "high": 20,
           "way": "visit",
           "status": "unknown",
-          "source": "https://post.smzdm.com/p/arzpxddz/",
           "source_type": "travel",
           "as_of": "2026-08-19",
-          "note": "游客记录为每人 20 元，仅供已获准上山时核价，不代表当前开放。"
+          "note": "每人 20 元仅供获准上山时核价，不代表当前开放。"
         }
       ],
       "note": "垭口与寺院本身是两个位置。临行前核对山路开放、车辆限制和现场收费公示。",
       "rates": [],
       "name": "居里寺垭口",
-      "highlight": "山路在草坡上来回折转，远处是河谷里的村庄。",
-      "info_url": null
+      "highlight": "山路在草坡上来回折转，远处是河谷里的村庄。"
     },
     {
       "site": "p08",
@@ -3679,7 +3460,6 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://cbgc.scol.com.cn/news/7816318",
           "source_type": "travel",
           "as_of": "2026-08-02",
           "note": "此前收费点曾关停整治，未核实恢复情况和收费标准。"
@@ -3692,10 +3472,9 @@
           "high": null,
           "way": "round_trip",
           "status": "unknown",
-          "source": "https://www.douyin.com/video/7664990877652490374",
           "source_type": "travel",
           "as_of": "2026-07-21",
-          "note": "早期游客记录在整治之前，原有车费不作为现价。"
+          "note": "整治前的车费不作为现价。"
         },
         {
           "kind": "motorcycle",
@@ -3705,17 +3484,15 @@
           "high": null,
           "way": "round_trip",
           "status": "unknown",
-          "source": "https://club.autohome.com.cn/bbs/thread/afe2cad8440591e5/115624719-1.html",
           "source_type": "travel",
           "as_of": "2026-07-16",
-          "note": "整治前的出行记录不能证明现在可乘，未核实运营、许可和价格。"
+          "note": "整治后能否乘车、运营许可和价格均待核实。"
         }
       ],
       "note": "甲根坝镇曾将泽桑拉列入关停整治范围。先向当地确认是否恢复开放，未确认就不安排上山。",
       "rates": [],
       "name": "泽桑拉空中花园",
-      "highlight": "从小贡嘎望向贡嘎主峰，草坡后是连绵的雪山。",
-      "info_url": null
+      "highlight": "从小贡嘎望向贡嘎主峰，草坡后是连绵的雪山。"
     },
     {
       "site": "p11",
@@ -3734,10 +3511,9 @@
           "high": 20,
           "way": "visit",
           "status": "optional",
-          "source": "https://travelnews.qunar.com/qa_strategy/kangding-gunongcun-may-travel-guide",
           "source_type": "travel",
           "as_of": "2026-04-30",
-          "note": "攻略记录部分场地按车收费。只对选定的收费停车区按次参考。"
+          "note": "部分场地按车收费。只在选定的收费停车区按次估算。"
         },
         {
           "kind": "ticket",
@@ -3747,17 +3523,15 @@
           "high": 0,
           "way": "visit",
           "status": "unknown",
-          "source": "https://club.m.autohome.com.cn/bbs/thread/07ed5b67534e1cb9/116540006-1.html",
           "source_type": "travel",
           "as_of": "2026-10-27",
-          "note": "自驾游客记录当次游览未收费，不含停车、露营及私人场地。"
+          "note": "此处曾免参观费，不含停车、露营及私人场地。"
         }
       ],
       "note": "不同停车区和营地各自管理。路过、停车、进营地三项分别确认，别按全村统一收费。",
       "rates": [],
       "name": "姑弄村",
-      "highlight": "溪水绕过草地，拍人像时可以把河湾留在身后。",
-      "info_url": null
+      "highlight": "溪水绕过草地，拍人像时可以把河湾留在身后。"
     },
     {
       "site": "p19",
@@ -3776,10 +3550,9 @@
           "high": 0,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.dahuanxian.com.cn/luding-huanxian-zijia-wenda/",
           "source_type": "travel",
           "as_of": "2026-11-01",
-          "note": "攻略核对的古镇公共区域免费，进入其他景区和场馆按对应票种。"
+          "note": "古镇公共区域可免费游览，景区和场馆按对应票种另算。"
         },
         {
           "kind": "parking",
@@ -3789,7 +3562,6 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.dahuanxian.com.cn/luding-huanxian-zijia-wenda/",
           "source_type": "travel",
           "as_of": "2026-11-01",
           "note": "先问住宿是否提供车位以及收费，停车场按实际停留时间结算。"
@@ -3798,8 +3570,7 @@
       "note": "逛磨西老街和进入海螺沟景区要分开安排。住宿、温泉、进沟门票和景区交通分别核价。",
       "rates": [],
       "name": "磨西古镇",
-      "highlight": "顺着老街的青石板路，能找到一座百年教堂。",
-      "info_url": null
+      "highlight": "顺着老街的青石板路，能找到一座百年教堂。"
     },
     {
       "site": "p34",
@@ -3821,10 +3592,9 @@
           "high": 0,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.tibet3.com/news/zangqu/sch/2026-05/06/content_500450937.html",
           "source_type": "travel",
           "as_of": "2026-05-06",
-          "note": "甘孜日报报道湖区免费开放，未说明所有停车位和附加服务免费。"
+          "note": "湖区曾免费开放，停车位和附加服务需另核。"
         },
         {
           "kind": "parking",
@@ -3834,17 +3604,15 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.modiauto.com.cn/parking/h57433.html",
           "source_type": "travel",
           "as_of": "2026-10-22",
-          "note": "停车场位置有公开记录，页面没有可靠的计费标准。"
+          "note": "此处有停车场，收费标准待核实。"
         }
       ],
       "note": "在德达乡公路观景台看双湖。停靠优先找指定车位，湖边店铺消费另计。",
       "rates": [],
       "name": "姊妹湖观景台",
-      "highlight": "从观景台俯瞰，两片高山湖泊并排躺在山脚下。",
-      "info_url": null
+      "highlight": "从观景台俯瞰，两片高山湖泊并排躺在山脚下。"
     },
     {
       "site": "p54",
@@ -3862,17 +3630,15 @@
           "high": null,
           "way": "visit",
           "status": "unknown",
-          "source": "https://www.baiyu.gov.cn/byxrmzf/c102278/201912/a18d184326124af8b1062c57f3f544a0.shtml",
           "source_type": "official",
           "as_of": "2019-12-17",
-          "note": "县政府只列出地点介绍，不能据此判断今天是否能参观或需要购票。"
+          "note": "当天能否参观、是否需要购票均待核实。"
         }
       ],
       "note": "先向当地确认当天对外开放、预约和拍摄要求。未确认开放时先选别的点位。",
       "rates": [],
       "name": "亚青寺",
-      "highlight": "河流绕着寺院拐了个弯，两岸是开阔的草地。",
-      "info_url": null
+      "highlight": "河流绕着寺院拐了个弯，两岸是开阔的草地。"
     },
     {
       "id": "tagong_grassland",
@@ -3886,7 +3652,6 @@
       "site": "p13",
       "highlight": "以起伏的草甸和木雅金塔作前景，远望雅拉雪山。",
       "note": "过路远眺、进入收费草场、参观塔公寺和木雅金塔分别核对。场地可能把清洁费称作进场费，不重复算。",
-      "info_url": "https://www.kangding.gov.cn/kdcsjs/article/107034",
       "rates": [],
       "fees": [
         {
@@ -3897,10 +3662,9 @@
           "high": 35,
           "way": "visit",
           "status": "optional",
-          "source": "https://k.sina.com.cn/article_7857141524_1d452771401903cmzg.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "旅行社暑期单列的卫生费，不代表全镇统一售票。有些骑马项目会含进场费。"
+          "note": "暑期部分草场单收卫生费。有些骑马项目已含进场费。"
         },
         {
           "kind": "horse",
@@ -3910,10 +3674,9 @@
           "high": 120,
           "way": "visit",
           "status": "optional",
-          "source": "https://club.autohome.com.cn/bbs/thread/732447e37169bcbf/112373202-1.html",
           "source_type": "travel",
           "as_of": "2025-07-24",
-          "note": "游客记录为每人一圈，曾包含进场费。先确认时长、范围和是否已含场地费。"
+          "note": "按每人一圈估算，曾包含进场费。先确认时长、范围和是否已含场地费。"
         },
         {
           "kind": "parking",
@@ -3923,10 +3686,9 @@
           "high": 0,
           "way": "visit",
           "status": "optional",
-          "source": "https://you.ctrip.com/sight/kangding344/14836.html",
           "source_type": "travel",
           "as_of": "2026",
-          "note": "仅适用于携程列出的塔公镇政府东北侧草原停车场，超时参考每小时 5 元，其他停车场另核。"
+          "note": "仅适用于塔公镇政府东北侧草原停车场，超时每小时约 5 元，其他停车场另核。"
         }
       ]
     }

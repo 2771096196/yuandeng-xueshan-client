@@ -6,11 +6,15 @@ import json
 from pathlib import Path
 import sys
 import unicodedata
-from urllib.parse import urlsplit
 
 
 WIKI = Path(__file__).resolve().parents[1] / "references" / "scenic-prices.json"
 CENT = Decimal("0.01")
+REFERENCE = {"official": "官方参考", "travel": "出行参考"}
+RATE_FIELDS = ("label", "months", "ticket", "shuttle", "required", "parking",
+               "published", "valid_from", "valid_until", "start_md", "end_md", "note")
+FEE_FIELDS = ("kind", "label", "unit", "low", "high", "way", "status", "as_of",
+              "group", "line", "valid_from", "valid_until", "note")
 TRANSPORT = {
     "self_drive": ("自备车", "自驾交通费"),
     "rental": ("租车自驾", "租车"),
@@ -29,7 +33,10 @@ OXYGEN = {
 def _name(s):
     if not isinstance(s, str) or not s.strip() or not s.isprintable():
         raise ValueError("请用简短的文字填写景点名称。")
-    return unicodedata.normalize("NFKC", s).casefold().strip()
+    name = unicodedata.normalize("NFKC", s).casefold().strip()
+    if "://" in name or "www." in name:
+        raise ValueError("请填写景点名称或编号。")
+    return name
 
 
 def _number(n):
@@ -68,10 +75,30 @@ def _in_season(rate, when):
     return when.month in (rate.get("months") or [])
 
 
+def _public_price(row, fields):
+    """Keep cost attributes only, including when loading an older catalogue."""
+    item = {k: row[k] for k in fields if k in row}
+    # Legacy notes included publisher names and links. Never treat an
+    # unclassified old price as confirmed for automatic mandatory charges.
+    if "source" in row:
+        item["note"] = "历史参考价，出行前请核对收费条件。"
+    item["source_type"] = row.get("source_type", "travel")
+    if item["source_type"] not in REFERENCE:
+        raise ValueError("请核对景区价格的参考类型。")
+    return item
+
+
 def _catalogue():
-    entries = json.loads(WIKI.read_text(encoding="utf-8-sig"))["places"]
-    names, ids = {}, set()
-    for place in entries:
+    catalogue = json.loads(WIKI.read_text(encoding="utf-8-sig"))["places"]
+    entries, names, ids = [], {}, set()
+    for raw in catalogue:
+        place = {k: raw[k] for k in ("id", "name", "site", "sites", "aliases", "highlight",
+                                    "note", "info_published") if k in raw}
+        if any(k.endswith("_url") for k in raw):
+            place["note"] = "请核对当天开放范围和收费条件。"
+        place["rates"] = [_public_price(r, RATE_FIELDS) for r in raw.get("rates", [])]
+        place["fees"] = [_public_price(f, FEE_FIELDS) for f in raw.get("fees", [])]
+        entries.append(place)
         key = _name(place["id"])
         if key in ids:
             raise ValueError("景点编号重复，请检查景点资料。")
@@ -79,26 +106,24 @@ def _catalogue():
         for name in [place["id"], place["name"], *place.get("aliases", []), *place.get("sites", []),
                      *([place["site"]] if place.get("site") else [])]:
             names.setdefault(_name(name), {})[key] = place
-        for fee in place.get("fees", []):
-            url = urlsplit(fee["source"])
-            if url.scheme not in ("https", "http") or not url.hostname:
-                raise ValueError("景区项目缺少可核对的出处。")
-            if fee.get("low") is not None and _number(fee["high"]) < _number(fee["low"]):
+        for fee in place["fees"]:
+            if ((fee.get("low") is None) != (fee.get("high") is None)
+                    or fee.get("low") is not None and _number(fee["high"]) < _number(fee["low"])):
                 raise ValueError("项目价格区间有误。")
-        for rate in place.get("rates", []):
-            url = urlsplit(rate.get("source") or "")
-            if url.scheme not in ("https", "http") or not url.hostname:
-                raise ValueError("请补全景区价格来源链接。")
+        for rate in place["rates"]:
             if rate.get("required") is not None and type(rate["required"]) is not bool:
                 raise ValueError("需要核实观光车是否必选。")
             for field in ("ticket", "shuttle", "parking"):
                 if rate.get(field) is not None:
                     _number(rate[field])
+    public = json.dumps(entries, ensure_ascii=False).casefold()
+    if "://" in public or "www." in public:
+        raise ValueError("景点资料格式有误，请核对本地价格表。")
     return entries, names
 
 
 def _quote(place, when, unknown, included):
-    item = {k: place.get(k) for k in ("id", "name", "site", "highlight", "note", "info_url", "notice_url", "outdoor_url")}
+    item = {k: place.get(k) for k in ("id", "name", "site", "highlight", "note", "info_published")}
     rates = place.get("rates", [])
     matching = [r for r in rates if when and _in_season(r, when)]
     selected = matching[0] if len(matching) == 1 else None
@@ -242,7 +267,7 @@ def _selected_services(items, choices, names, included, people, vehicles, parkin
             count = option[1] if option else (vehicles if fee["unit"] == "car" else people)
             unit = {"person": "人", "car": "辆", "horse": "匹"}[fee["unit"]]
             trip = {"one_way": "单程", "round_trip": "往返", "visit": "每次"}[fee["way"]]
-            ref = "游客参考价" if fee["source_type"] == "travel" else "参考价"
+            ref = REFERENCE[fee["source_type"]] + "价"
             price = str(lo) if lo == hi else f"{lo}–{hi}"
             add(row["name"] + " · " + label, _number(lo)*count, _number(hi)*count,
                 f"{trip} · {count} {unit} × {price} 元，{ref}")
@@ -474,30 +499,28 @@ def _show(report):
     for item in report["items"]:
         lines.append(item["name"] + " · " + (item["highlight"] or ""))
         for r in [item["selected"]] if item["selected"] else item["rates"]:
-            lines.append(f"  {r['label']} · 成人门票 {price(r.get('ticket'))} · 观光车 {price(r.get('shuttle'))}")
+            lines.append(f"  {r['label']} · 成人门票 {price(r.get('ticket'))} · 观光车 {price(r.get('shuttle'))}"
+                         f" · {REFERENCE[r['source_type']]}")
             if r.get("parking") is not None:
                 lines.append("  停车另计 " + price(r["parking"]))
             if r.get("valid_until"):
                 lines.append("  公告有效至 " + r["valid_until"])
             if r.get("note"):
                 lines.append("  " + r["note"])
-            lines.append("  " + r["source"])
         for fee in item["fees"]:
             charge = "已计" if fee["counted"] else ("暂停" if fee["status"] == "unavailable" else "未计")
             cost = price(fee["low"]) if fee["low"] == fee["high"] else f'{fee["low"]}–{fee["high"]} 元'
             unit = {"person":"人","car":"辆","horse":"匹"}[fee["unit"]]
             way = {"one_way":"单程","round_trip":"往返","visit":"每次"}[fee["way"]]
-            lines.append(f'  {fee["label"]} · {way} · {cost}/{unit} · {charge} · {fee["as_of"]} {fee["source"]}')
+            lines.append(f'  {fee["label"]} · {way} · {cost}/{unit} · {charge} · {fee["as_of"]} · {REFERENCE[fee["source_type"]]}')
         if item["note"]:
             lines.append("  " + item["note"])
-        if item["info_url"] and not item["rates"]:
-            lines.append("  " + item["info_url"])
     def spread(low, high):
         return price(low) if low == high else price(low) + " 至 " + price(high)
     for row in report["breakdown"]:
         lines.append(row["label"] + "约 " + spread(row["low"], row["high"]) + " · " + row["basis"])
     for leg in (report.get("toll_quote") or {}).get("items", []):
-        lines.append(f'  {leg["from"]} → {leg["to"]} · {spread(leg.get("low"), leg.get("high"))} {leg.get("source") or ""}')
+        lines.append(f'  {leg["from"]} → {leg["to"]} · {spread(leg.get("low"), leg.get("high"))} · {leg["basis"]}')
     if (report.get("lodging") or {}).get("question"):
         lines.append(report["lodging"]["question"])
     t = report["totals"]

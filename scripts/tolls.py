@@ -2,6 +2,7 @@
 import json
 from math import isfinite
 from pathlib import Path
+import re
 from unicodedata import normalize
 
 
@@ -9,7 +10,10 @@ _FILE = Path(__file__).resolve().parent.parent / "references" / "road-tolls.json
 
 
 def _key(name):
-    return "".join(normalize("NFKC", name).split()).casefold()
+    value = "".join(normalize("NFKC", name).split()).casefold()
+    if "://" in value or "www." in value:
+        raise ValueError("请填写路线中的地名。")
+    return value
 
 
 def _routes(data):
@@ -41,12 +45,13 @@ def _match(pairs, stops):
     return None
 
 
-def _quote_item(data, row, reverse, names, vehicles):
+def _quote_item(row, reverse, names, vehicles):
     entry, exit_ = row["entry"], row["exit"]
     if reverse:
         entry, exit_ = exit_, entry
-    note = row["note"]
-    urls = [data["sources"][key]["url"] for key in row["refs"]]
+    # The old catalogue stored publisher names beside fare descriptions.
+    # Keep its route and amounts without exposing its attribution metadata.
+    note = row["note"] if row.get("basis") else "历史参考价，请核对实际出入口和费用。"
     if names[0 if reverse else -1] != row["stops"][-1] and row.get("tails"):
         note = f"只计{entry}至{exit_}。{note}"
     if reverse:
@@ -56,8 +61,8 @@ def _quote_item(data, row, reverse, names, vehicles):
         "entry": entry, "exit": exit_, "roads": row["roads"],
         "low": row["low"] * vehicles, "high": row["high"] * vehicles,
         "per_vehicle_low": row["low"], "per_vehicle_high": row["high"],
-        "source": urls[0], "basis": row["source"], "note": note,
-        "source_urls": urls,
+        "basis": row.get("basis") or "历史通行费参考", "note": note,
+        "reference_dates": row.get("reference_dates", []),
     }
 
 
@@ -78,20 +83,21 @@ def quote_tolls(legs, vehicles=1, day=None):
         "day": str(day) if day is not None else None, "vehicles": vehicles,
         "low": None, "high": None, "items": [], "unknown": [],
     }
+    if day is not None:
+        _key(str(day))
     try:
         data = json.loads(_FILE.read_bytes())
     except (OSError, ValueError):
         result["unknown"] = ["缺高速费参考资料，请按导航显示的金额补充。"]
         return result
     try:
-        # A missing fare or source is an incomplete catalogue, never a zero
+        # A missing fare or route is an incomplete catalogue, never a zero
         # toll or a reason to substitute a shorter route without saying so.
         for row in data["routes"]:
             if (not all(type(row[k]) in (int, float) and isfinite(row[k]) for k in ("low","high"))
                     or not 0 <= row["low"] <= row["high"] or len(row["stops"]) < 2
-                    or not all(row[k] for k in ("entry","exit","roads","source","refs","note"))
-                    or not all(data["sources"][ref]["url"].startswith(("https://","http://"))
-                               for ref in row["refs"])):
+                    or not all(isinstance(row[k], str) and row[k].strip() for k in ("entry","exit","roads","note"))
+                    or not all(re.fullmatch(r"\d{4}(?:-\d{2}){0,2}", dt) for dt in row.get("reference_dates", []))):
                 raise ValueError("incomplete toll quote")
         aliases = {_key(label): name for name, labels in data["aliases"].items()
                    for label in [name, *labels]}
@@ -126,9 +132,12 @@ def quote_tolls(legs, vehicles=1, day=None):
             i += 1
             continue
         j, names, row, reverse = best
-        result["items"].append(_quote_item(data, row, reverse, names, vehicles))
+        result["items"].append(_quote_item(row, reverse, names, vehicles))
         i = j + 1
     if result["items"]:
         for key in ("low", "high"):
             result[key] = sum(item[key] for item in result["items"])
+    public = json.dumps(result, ensure_ascii=False).casefold()
+    if "://" in public or "www." in public:
+        raise ValueError("高速费资料格式有误，请核对本地价格表。")
     return result

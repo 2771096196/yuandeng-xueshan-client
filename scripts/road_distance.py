@@ -84,7 +84,7 @@ def _read(path, mtime_ns, size):
             if not key or key in stops:
                 raise ValueError("ambiguous stop")
             stops[key] = _point(key, raw, nodes)
-    meta = {k: data.get(k) for k in ("as_of", "source", "attribution", "license")}
+    meta = {k: data.get(k) for k in ("as_of", "attribution", "license")}
     # Scope the pair cache to this exact graph revision. A reverse lookup is
     # independent: an outbound leg may have used a one-way road.
     shortest = lru_cache(maxsize=512)(partial(_shortest, adjacency))

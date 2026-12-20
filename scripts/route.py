@@ -471,7 +471,7 @@ def main(argv=None):
         args = parse(argv)
         report = run(args, datetime.now(query.BEIJING))
         query.add_software_updates(report, args)
-        output = json.dumps(report, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        output = json.dumps(query.public_result(report), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         success = report["ok"]
     except Problem as exc:
         output = json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)

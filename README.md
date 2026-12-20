@@ -59,7 +59,7 @@ python -X utf8 scripts/query.py --wiki "双人 COS 换装和试拍"
 
 1. 从[百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip) 下载 **ChuanxiWeather-Windows-x64.zip**。GitHub 自动列出的 Source code 只有 Skill，不能启动桌面程序。
 2. 将 ZIP 完整解压至独立文件夹，保留 data、site 和其他随包文件。双击 **ChuanxiWeather.exe**。升级前退出旧程序，新版单独解压。
-3. 使用 Windows 10/11 x64，需 .NET Framework 4.8 与 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。可在底部「页面」进入 3D 取景，用时间轴找出太阳和银河相对雪山的方向。
+3. 使用 Windows 10/11 x64，需 .NET Framework 4.8 与 Microsoft Edge WebView2 Runtime。可在底部「页面」进入 3D 取景，用时间轴找出太阳和银河相对雪山的方向。
 
 客户端可以独立启动，无需 AI 账号、Skill 或公告服务。随包资料可离线浏览。新的天气需要联网，本机逐时天气和 3D 云层可以直接访问气象服务。区域综合简报由官网更新。关闭「页面 → 自动同步官网六日预报」仍可手动检查。请留意取数时间和有效期。
 
@@ -67,8 +67,8 @@ python -X utf8 scripts/query.py --wiki "双人 COS 换装和试拍"
 
 只导入 **yuandeng-weather.zip**。Windows 大包留给电脑解压。
 
-- [豆包工作](https://www.feishu.cn/content/article/7677519271848610746)　打开电脑版的工作入口，在「技能」里添加本地技能。选择下载的小包，若界面只接受文件夹，先解压，选含 SKILL.md 的那一层。要联动桌面窗口，请用本地电脑模式。
-- [WorkBuddy](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)　进入「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」，选择小包，在已安装列表中确认启用。
+- 豆包工作　打开电脑版的工作入口，在「技能」里添加本地技能。选择下载的小包，若界面只接受文件夹，先解压，选含 SKILL.md 的那一层。要联动桌面窗口，请用本地电脑模式。
+- WorkBuddy　进入「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」，选择小包，在已安装列表中确认启用。
 
 使用文件夹导入时，解压 [yuandeng-weather.zip](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)，把整个 `yuandeng-weather` 文件夹放进助手支持的技能目录，保留 [SKILL.md](SKILL.md) 与 scripts、references 的相对位置。支持 Python 3.10+ 的助手可执行查询，无需安装第三方 Python 包。仅文本助手可用[简版提示词和查询链接](references/assistant.md)。
 
@@ -114,4 +114,4 @@ python -X utf8 scripts/query.py '比较塔公草原、鱼子西明天和后天�
 
 ## 许可
 
-本仓库仅包含 **yuandeng-weather 查询 Skill** 的源码和说明，使用 [MIT 许可](LICENSE)。Windows 与 macOS 客户端均作为免费编译包在 Releases 提供，客户端、图像、地形与第三方资源不适用本仓库的 MIT 许可，请查阅安装包内的声明。气象数据由 [Open-Meteo](https://open-meteo.com/en/terms) 等提供，使用时遵守各自的许可、署名和请求额度。
+本仓库的 **yuandeng-weather 查询 Skill** 代码使用 [MIT 许可](LICENSE)。随包路网 © OpenStreetMap contributors，采用 ODbL 1.0 许可。Windows 与 macOS 客户端均作为免费编译包在 Releases 提供，客户端、图像、地形与第三方资源不适用本仓库的 MIT 许可，请查阅安装包内的声明。气象数据由 Open-Meteo 等提供，使用时遵守各自的许可、署名和请求额度。

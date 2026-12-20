@@ -27,11 +27,11 @@ description: 查询愿登雪山·川西的逐时天气，比较观景点与拍�
 
 ## 景点与出行费用
 
-已知路线时，通行费查[收费站及来源](references/road-tolls.json)。`python -B scripts/budget.py --tolls-only --road-leg 成都 康定 --road-leg 康定 成都 --vehicles 1 --json` 查来回的高速费用。只计有依据的部分，分开列出未知路段。实际走国道、收费站不同或有通行优惠时按实际价格调整。
+已知路线时，通行费查[通行费参考](references/road-tolls.json)。`python -B scripts/budget.py --tolls-only --road-leg 成都 康定 --road-leg 康定 成都 --vehicles 1 --json` 查来回的高速费用。只计有依据的部分，分开列出未知路段。实际走国道、收费站不同或有通行优惠时按实际价格调整。
 
-住房每间每晚区间和几人一间可用 `--people 5 --people-per-room 3 --hotel-range 100 300 --nights 2`。未说房间安排可先估，再问每间人数。按机位查票和景区交通用 `python -B scripts/budget.py 斯汀措 冷噶措 --people 2 --json`。可选项目先列出参考价、计费单位和来源，再根据游客选择用 `--fee-choices` 计入。不同入园日期可用 `--visit-days` 指定。
+住房每间每晚区间和几人一间可用 `--people 5 --people-per-room 3 --hotel-range 100 300 --nights 2`。未说房间安排可先估，再问每间人数。按机位查票和景区交通用 `python -B scripts/budget.py 斯汀措 冷噶措 --people 2 --json`。可选项目先列出参考价、计费单位和适用条件，再根据游客选择用 `--fee-choices` 计入。不同入园日期可用 `--visit-days` 指定。
 
-在技能目录运行 `python -B scripts/budget.py --json` 查看[景点资料](references/scenic-prices.json)目录。查具体日期和成人票可用 `python -B scripts/budget.py 双桥沟 --day 2026-12-20 --people 2 --json`，改成实际日期和人数。按景区入园日逐项核对来源、票种与接驳。游客经验无法确认实时价格、余票、开放或通行。
+在技能目录运行 `python -B scripts/budget.py --json` 查看[景点资料](references/scenic-prices.json)目录。查具体日期和成人票可用 `python -B scripts/budget.py 双桥沟 --day 2026-12-20 --people 2 --json`，改成实际日期和人数。按景区入园日逐项核对有效期、票种与接驳。游客经验无法确认实时价格、余票、开放或通行。
 
 参考[行程开销与省钱思路](references/expense-notes.md)。用 `python -B scripts/budget.py --people 2 --days 3 --budget 2000 --km 840 --json` 粗估整趟和人均花销，里程换成路网工具给出的往返数据。优先用游客提供的房价、油耗等；缺少的项目区分估算假设和未计入费用。回答先给范围，再点出影响最大的花费和一个可行的省钱办法。
 
@@ -47,7 +47,7 @@ description: 查询愿登雪山·川西的逐时天气，比较观景点与拍�
 
 自驾时先核对能否自由安排行程。需要估算时，在技能目录用 `python -B scripts/road_distance.py --places` 查看可用城镇，再用 `python -B scripts/road_distance.py --stops 成都 p01 xinduqiao p13` 等命令查看所选地点之间的道路。按同一方向的路段依次累计，结合用户出发时刻、停车时长和接驳需求，查预计抵达前后各一小时的预报。周六、周日要换算成明确日期。中途停留不确定时请说明假设。缺少路网的段不报距离或抵达时间。跟团时使用团里的停靠和集合时间。
 
-道路数据来自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，[随包路网](references/travel-roads.json)按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 单独许可。仅覆盖部分道路，车程未计拥堵、管制和实际导航转向，不代表道路或景区已开放。
+[随包路网](references/travel-roads.json)采用 OpenStreetMap 数据，© OpenStreetMap contributors，按 ODbL 1.0 单独许可，详见[许可说明](LICENSE)。仅覆盖部分道路，车程未计拥堵、管制和实际导航转向，不代表道路或景区已开放。
 
 - [川西大小环线](references/western-loops.md)列出不同走法。问区别就讲景色和节奏，问反穿就沿用原来的日期、天数和必去点，用从哪里进、从哪里出来说明方向。
 - [徒步与风光摄影](references/hiking-photo.md)用于选沟、踩点、折返和构图。只问某处能否看见山顶，直接查机位和雪山。两地直线距离无法说明车程。
@@ -66,20 +66,20 @@ python -X utf8 scripts/roadbook.py --route small --days 7 --style cos --directio
 
 `roadbook.py` 只生成草案。另用 `scripts/query.py` 或 `scripts/route.py` 核对天气，按实际行程修改。若在线回答附有 `result.itinerary.markdown`，可直接保存全文。
 
-[川西观景与旅拍 Wiki](references/field-guide.md)涵盖预约、末班车、倒影、拍摄许可和露营。注意资料的适用日期，过期公告只作查询入口。
+[川西观景与旅拍 Wiki](references/field-guide.md)涵盖预约、末班车、倒影、拍摄许可和露营。注意资料的适用日期，过期信息不用于判断当前开放情况。
 
-想参考别人的实拍或旅行经验，可以读[川西旅行笔记](references/trip-wiki.md)，也可以在技能目录离线查原文出处。
+[川西取景与旅行攻略](references/trip-wiki.md)按地点和出行目标整理。需要选机位、调整路线或安排换装时，可以离线查找相关建议。
 
 ~~~sh
 python -B scripts/notes.py --topic cos 取景 换装 --limit 3
 python -B scripts/notes.py --id C01 --id P01 --json
 ~~~
 
-类别为 `cos` 外景、`photo` 摄影、`travel` 旅行、`route` 路线，可省略。用地名或关键词找相似经历，结合这次的目标和实际预报再判断。引用时附原文，说明适用条件。没有匹配就换词或查目录。
+类别为 `cos` 外景、`photo` 摄影、`travel` 旅行、`route` 路线，可省略。用地名或关键词查找相关建议，结合这次的目标和实际预报判断。只说与当前决定有关的要点和适用条件。没有匹配就换词或查目录。
 
 从技能根目录运行 `python -X utf8 scripts/query.py --wiki` 可离线列出问题。加关键词可查正文，例如 `python -X utf8 scripts/query.py --wiki "双桥沟末班车"`。该选项单独使用，不联网、不检查版本、不启动客户端。
 
-读取 `result.items` 的 `file`、`section`、`question`，关键词查询还返回 `body`。按用户目标挑选匹配段落，保留来源、适用日期和待核事项。若 `result.count` 为 0，改用地名或主题重查。需要天气时另发机位查询，勿将离线攻略当作实时预报。
+读取 `result.items` 的 `file`、`section`、`question`，关键词查询还返回 `body`。按用户目标挑选匹配段落，保留适用日期和待核事项。若 `result.count` 为 0，改用地名或主题重查。需要天气时另发机位查询，勿将离线攻略当作实时预报。
 
 用户希望交流拍摄需求时，提供[愿登雪山AI助手](https://thoudreamer.com/weather/outlook#assistant)。支持推荐备选机位、比较天气和连续追问。用户要反馈问题或许愿时，提供[许愿与工单](https://thoudreamer.com/weather/outlook#wish)，由用户自己确认提交。用户询问联系作者时，可告知作者微信号 **wxthou**。不要主动发送消息，也不要随查询收集联系方式。
 
