@@ -120,17 +120,10 @@ def file_edition(path):
 
 
 def resolve(stations, name):
-    if query.lixiao_filter(stations, name) is not None:
-        try:
-            return query.select_site(stations,name)
-        except query.StructuredError as exc:
-            raise Problem(str(exc)) from exc
-    exact = [s for s in stations if s["id"] == name or s["name"] == name]
-    hits = exact or [s for s in stations if len(name) >= 2 and name in s["name"]]
-    if len(hits) != 1:
-        choices = "、".join(f'{s["name"]}({s["id"]})' for s in hits[:6])
-        raise Problem("机位有歧义，请指定 ID。" + choices if hits else "机位未收录，请用登记名或 ID。")
-    return hits[0]
+    try:
+        return query.select_site(stations,name)
+    except query.StructuredError as exc:
+        raise Problem(str(exc)) from exc
 
 
 def client_edition(path, stops, today):
@@ -171,35 +164,24 @@ def valid(v, low=-100, high=100):
     return type(v) in (int, float) and math.isfinite(v) and low <= v <= high
 
 
-def sample(brief, moment, model):
+def sample(brief, moment, model, *, now=None, expiry=None, solar=None):
     weather = brief.get("weather") or {}
-    hourly = weather.get("hourly_models") or {}
-    packet = hourly.get(model) or {}
-    raw = next((row for row in packet.get("samples", []) if row[0] == moment.hour), None)
-    fetched = packet.get("fetched")
-    if not hourly and weather.get("samples"):
-        # Older mixed reports have three cloud columns, but only one wind/temperature source.
-        legacy = next((r for r in weather["samples"] if r[0] == moment.hour), None)
-        if legacy and len(legacy) >= 4:
-            raw = [moment.hour, legacy[1 + query.MODELS.index(model)], None, None, None]
-            fetched = (weather.get("sources") or {}).get(model.upper())
-    _, cloud, temp, wind, rain = raw if raw and len(raw) == 5 else [None] * 5
-    return {
-        "time": moment.isoformat(timespec="minutes"),
-        "fetched": fetched,
-        "cloud_pct": cloud if valid(cloud, 0, 100) else None,
-        "temp_c": temp if valid(temp) else None,
-        "wind_m_s": wind if valid(wind, 0, 200) else None,
-        "precip_mm": rain if valid(rain, 0, 1000) else None,
-    }
+    fetched, cutoff, samples = query.model_hours(weather, model, str(moment.date()), now=now, expiry=expiry,
+                                                 hour=moment.hour)
+    if solar and fetched and query.solar_status(solar, moment, fetched, now, cutoff) != "forecast":
+        samples = {}
+    return {"time": moment.isoformat(timespec="minutes"), "fetched": fetched,
+            **dict(zip(query.WEATHER_FIELDS, samples.get(moment.hour, [None] * 4)))}
 
 
 def window(briefs, day, kind, model, now, expiry):
     item = briefs.get(day, {}).get(kind) or {}
     solar = kind in ("sunrise", "sunset")
     by_model = solar or kind == "weather"
-    start = item.get("start") or item.get("ridge_at") or item.get("at")
-    end = item.get("end") or start
+    start = item.get("ridge_at") or item.get("at")
+    if not solar:
+        start = item.get("start") or start
+    end = start if solar else item.get("end") or start
     if kind == "weather":
         start, end = day + "T08:00+08:00", day + "T18:00+08:00"
     result = {
@@ -224,7 +206,10 @@ def window(briefs, day, kind, model, now, expiry):
         if item.get("ridge_status") == "blocked":
             result.update(status="unavailable", reason="山脊挡住了太阳" if solar else "目标被前山挡住")
         return result
-    first, last = query.instant(start), query.instant(end)
+    first, last = query.weather_time(start), query.weather_time(end)
+    if not first or not last:
+        result.update(status="missing", reason="预报时段不完整")
+        return result
     overnight = kind in ("galaxy", "moon", "meteor")
     offset = (first.date() - date.fromisoformat(day)).days
     if (
@@ -235,10 +220,10 @@ def window(briefs, day, kind, model, now, expiry):
         result.update(status="missing", reason="预报时段不完整")
         return result
     result["cross_day"] = str(first.date()) != day or str(last.date()) != day
-    if last < now:
+    if last < now or item.get("status") == "past":
         result.update(status="past", reason="拍摄时段已过", advice="请改选另一天")
         return result
-    if expiry and last > expiry:
+    if (expiry and last > expiry) or item.get("status") in ("expired", "outside"):
         result.update(status="missing", reason="窗口超出预报有效期")
         return result
     # A night belongs to its evening, even if the whole window is after midnight.
@@ -251,39 +236,49 @@ def window(briefs, day, kind, model, now, expiry):
     # event use its published hourly sample, not the daily mean.
     first = max(first, now).replace(minute=0, second=0, microsecond=0)
     if solar:
-        if not item.get("sample_at"):
+        first = last = query.solar_hour(item, day)
+        if not first:
             result.update(status="missing", reason="缺少日出日落对应的整点样本")
-            return result
-        first = last = query.instant(item["sample_at"])
-        if first.date().isoformat() != day or first.minute or first.second:
-            result.update(status="missing", reason="太阳时段与样本日期不一致")
             return result
     if expiry and first > expiry:
         result.update(status="missing", reason="整点样本超出预报有效期")
         return result
     rows = result["hourly"]
     while first <= last:
-        rows.append(sample(briefs.get(str(first.date()), {}), first, model))
+        row = sample(briefs.get(str(first.date()), {}), first, model, now=now, expiry=expiry,
+                     solar=item if solar else None)
+        taken = query.weather_time(row["fetched"])
+        if taken and taken > first:
+            # A batch collected after the current whole hour cannot describe that hour in advance.
+            if kind == "weather" and not rows:
+                first += HOUR
+                result["start"] = first.isoformat(timespec="minutes")
+                continue
+            result.update(status="missing", reason="部分时刻早于取数时间，暂不评分", best=None, best_source=None)
+            return result
+        rows.append(row)
         first += HOUR
-    if not rows or any(
+    if not rows or any(not query.weather_time(r["fetched"]) for r in rows) or any(
         r[key] is None for r in rows for key in ("cloud_pct", "wind_m_s", "precip_mm", "temp_c")
     ):
-        result.update(status="missing", reason="所选模式部分小时缺测，暂不评分")
+        result.update(status="missing", reason="所选模式部分小时或取数时间缺失，暂不评分", best=None, best_source=None)
         return result
-    cloud = round(sum(r["cloud_pct"] for r in rows) / len(rows), 1)
+    if kind == "weather" and len(rows) == 1:
+        result.update(status="missing", reason="仅有一个整点可供参考，暂不评分")
+        return result
+    if kind == "weather":
+        result["start"] = rows[0]["time"]
+    mean_cloud = sum(r["cloud_pct"] for r in rows) / len(rows)
+    cloud = round(mean_cloud, 1)
     wind = max(r["wind_m_s"] for r in rows)
+    wet = any(r["precip_mm"] > 0 for r in rows)
     rain = round(sum(r["precip_mm"] for r in rows), 2)
     result.update(cloud_pct=cloud, max_wind_m_s=wind, precip_mm=rain)
     # The old regional grade can mix several models. Reproduce weatherFor and
     # forecastItem using the same source as the hourly values shown in this result.
     if by_model:
-        if solar and (
-            not rows[0]["fetched"] or query.instant(rows[0]["fetched"]) > query.instant(start)
-        ):
-            result.update(status="missing", reason="缺少日出日落前取得的预报，暂不评分")
-            return result
-        pct = math.floor(cloud + 0.5)
-        if pct >= 80 or (kind == "weather" and rain > 0):
+        pct = math.floor(mean_cloud + 0.5)
+        if pct >= 80 or (kind == "weather" and wet):
             result["grade"] = "poor"
         else:
             result["grade"] = "fair" if pct <= 35 else "marginal"
@@ -294,8 +289,9 @@ def window(briefs, day, kind, model, now, expiry):
         result.update(status="missing", reason="缺少拍摄窗口判断，暂不评分")
         return result
     sky = 3 if cloud <= 20 else 2 if cloud <= 40 else 1 if cloud < 80 else 0
-    score = min(grade, sky, 1 if rain > 0 or wind >= 10 else 3)
-    note = [f"平均云量 {cloud}%", f"逐时风速最高 {wind} m/s", f"累计降水 {rain} mm"]
+    score = min(grade, sky, 1 if wet or wind >= 10 else 3)
+    rain_note = "微量降水" if wet and not rain else f"累计降水 {rain} mm"
+    note = [f"平均云量 {cloud}%", f"逐时风速最高 {wind} m/s", rain_note]
     if not by_model:
         note.insert(0, result["reason"])
     result.update(status="ok", score=score, reason="，".join(note), advice=ADVICE[score])

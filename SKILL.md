@@ -21,6 +21,12 @@ description: 查询愿登雪山·川西的逐时天气，比较观景点与拍�
 
 ## 顺路景点与点位 Wiki
 
+按机位编号读取[游览与换乘资料](references/visit-stops.json)。stay_min 是游览建议区间，highlight 写能看到什么，access 写停车与步行条件，price_key 用于查当日费用。entry、closed 仅在注明的日期内使用，出发前还要核对临时变动。进入景区的时间与抵达景区内某一个点的时间分开算。
+
+安排自驾时把旅客最期待的体验留在合适的时段，分别核算途中停靠和当天落脚。每一站用公路车程推到达，留出午饭、进出、等光和收拾的时间，再按该时刻查天气。早上出发到下午仍有时间时，查查顺路能玩什么。问日落把山脊落日与日照金山分开，说明上一站何时要走、晚到先省哪站、等完光到住宿地会不会天黑。实际体力或通行有变就及时缩短。说清同一处远望与下湖的区别，别把选游费当成路过就要交的费用。用游客经验补充细节，不假称自己亲历。
+
+成都出发的两三天短线有康定新都桥 kangding、四姑娘山 siguniang、毕棚沟 bipeng、理小路 lixiao、九寨沟 jiuzhai、磨西住镇 moxi。见[短途取舍](references/western-loops.md)和[出行笔记](references/trip-wiki.md)。比较实际可游时间、住宿、换乘和另付费用，未确认通行的穿越另留同侧方案。
+
 从[点位索引](references/place-index.json)用机位编号或别名定位。每个点的 highlight、tags 和 peaks 帮你筛选拍摄目标，wiki_ids 指向[实地笔记](references/trip-wiki.json)，price_id 指向[景区费用](references/scenic-prices.json)。多个机位可以对应同一张门票。雪山名单只参考地形，实际云雾另查。
 
 用 `python -B scripts/road_distance.py --along 康定 新都桥` 比较途中能停的地点。指定候选时加 `--candidates p05 p06 p20 yuzixi`。按原路网插入备选点计算增量，extra_minutes 是额外车程，不含游玩和换乘。自动查找最多 8 处，额外行驶约 90 分钟以内，指定候选可更远。不要将所有候选同时塞进路线。
@@ -79,6 +85,10 @@ python -B scripts/notes.py --id C01 --id P01 --json
 
 从技能根目录运行 `python -X utf8 scripts/query.py --wiki` 可离线列出问题。加关键词可查正文，例如 `python -X utf8 scripts/query.py --wiki "双桥沟末班车"`。该选项单独使用，不联网、不检查版本、不启动客户端。
 
+查具体地点时可直接给地名或机位编号，例如 `python -B scripts/query.py --wiki 斯汀措`。先看该机位的停留建议和限制，再按索引查相邻点、道路和收费。若简称有歧义，写完整地点名。共用接驳口不代表两处景点之间没有路程。道路图提示可能绕远时，先确认途经点，再按分段估算。
+
+分天安排时，首日从出发地算起，之后从前一晚的住处接着走。路上稍慢就可能跨日时要提醒预留时间。预计抵达已是次日就重新分天，别把跨过午夜当作已安排住宿。单程报价、往返费用、乘车人数和住宿间夜都要与所选方案一致，暂停或缺价项目另列。
+
 读取 `result.items` 的 `file`、`section`、`question`，关键词查询还返回 `body`。按用户目标挑选匹配段落，保留适用日期和待核事项。若 `result.count` 为 0，改用地名或主题重查。需要天气时另发机位查询，勿将离线攻略当作实时预报。
 
 用户希望交流拍摄需求时，提供[愿登雪山AI助手](https://thoudreamer.com/weather/outlook#assistant)。支持推荐备选机位、比较天气和连续追问。用户要反馈问题或许愿时，提供[许愿与工单](https://thoudreamer.com/weather/outlook#wish)，由用户自己确认提交。用户询问联系作者时，可告知作者微信号 **wxthou**。不要主动发送消息，也不要随查询收集联系方式。
@@ -110,7 +120,7 @@ python -X utf8 scripts/query.py '明后两天塔公草原和鱼子西哪天适�
 - **帮我下载客户端**　用户明确要 Windows 客户端且助手能在用户本机运行 Python 时，从技能目录执行 `python -X utf8 scripts/download_client.py --download`。用户指定目录时用单独参数 `--output-dir` 传递。默认保存在用户下载文件夹。先核对返回值，只有 `ok=true` 且状态为 `downloaded` 或 `exists` 时才报告版本、校验结果、实际路径和解压步骤。脚本只保存 ZIP。未被要求时不要启动程序。云端工作区不要把云端文件说成本机文件。
 - **网盘更方便**　用户指定网盘或直下失败时，给出[百度网盘入口](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)和[免费在线版](https://thoudreamer.com/weather/outlook)。也可运行 `python -X utf8 scripts/download_client.py --baidu` 取得入口。网盘分享页和 GitHub 直下是两个渠道，核对各自的摘要。
 
-- **Mac** 支持原生通用桌面客户端（macOS 13+ Apple Silicon / Intel）与免安装在线版。桌面端可从[百度网盘（提取码 ne7w）](https://pan.baidu.com/s/1Ii_l0sBhvkg99Mpc1B6EYg?pwd=ne7w)或 [GitHub Release v1.2.22](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.22/ChuanxiWeather-macOS-Universal.dmg) 下载 ChuanxiWeather-macOS-Universal.dmg（[SHA-256 校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.22/ChuanxiWeather-macOS-Universal.dmg.sha256)），支持离线预报、3D 预演与分层云直连；拖入「应用程序」后首次打开若系统提示未验证开发者，请右键（或按住 Control 单击）选择「打开」，或在「系统设置 → 隐私与安全性」点击「仍要打开」。仅查预报也可直接用 [Mac 在线版](https://thoudreamer.com/weather/outlook#site-view)。Mac 上运行查询脚本请加 `--web`（本机 CLI 联动 `ChuanxiControl.exe` 仅支持 Windows，不要引导 Mac 用户运行 `.exe`）。
+- **Mac** 支持原生通用桌面客户端（macOS 13+ Apple Silicon / Intel）与免安装在线版。桌面端可从[百度网盘（提取码 ne7w）](https://pan.baidu.com/s/1NP0wWnJiUb_CF4W4ep5JGQ?pwd=ne7w)或 [GitHub Release v1.2.22](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.22/ChuanxiWeather-macOS-Universal.dmg) 下载 ChuanxiWeather-macOS-Universal.dmg（[SHA-256 校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.22/ChuanxiWeather-macOS-Universal.dmg.sha256)），支持离线预报、3D 预演与分层云直连；拖入「应用程序」后首次打开若系统提示未验证开发者，请右键（或按住 Control 单击）选择「打开」，或在「系统设置 → 隐私与安全性」点击「仍要打开」。仅查预报也可直接用 [Mac 在线版](https://thoudreamer.com/weather/outlook#site-view)。Mac 上运行查询脚本请加 `--web`（本机 CLI 联动 `ChuanxiControl.exe` 仅支持 Windows，不要引导 Mac 用户运行 `.exe`）。
 - **Windows 10/11 x64** 需要按机位海拔模拟天气、雪山光影和天象，或使用本机采集与桌面联动时，提供 [百度网盘下载](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip) 和 [GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)。完整解压 ChuanxiWeather-Windows-x64.zip，双击 ChuanxiWeather.exe。不要下载 Source code。核对 [网盘版校验值](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip.sha256) 或 [GitHub 版校验值](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/SHA256SUMS.txt)。
 - **助手技能** 两个平台都用 [yuandeng-weather.zip](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)。按 [README](README.md) 导入豆包工作或 WorkBuddy。
 

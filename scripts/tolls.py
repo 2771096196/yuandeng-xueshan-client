@@ -1,5 +1,6 @@
 """Offline one-way passenger-car budgets for explicitly supplied road legs."""
 import json
+from datetime import date
 from math import isfinite
 from pathlib import Path
 import re
@@ -13,6 +14,8 @@ def _key(name):
     value = "".join(normalize("NFKC", name).split()).casefold()
     if "://" in value or "www." in value:
         raise ValueError("请填写路线中的地名。")
+    if "车牌" in value or re.search(r"[京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼][a-z][a-z0-9]{5,6}", re.sub(r"[·.-]", "", value)):
+        raise ValueError("估算高速费只需地名和车辆数，不用填写车牌。")
     return value
 
 
@@ -27,8 +30,12 @@ def _routes(data):
         for tail in row.get("tails", []):
             variants.extend(path + tail[:n] for n in range(1, len(tail) + 1))
         for variant in variants:
-            for start in [variant[0], *row.get("starts", [])]:
-                for end in [variant[-1], *row.get("ends", [])]:
+            starts = dict.fromkeys([variant[0], *row.get("starts", []), row["entry"]])
+            ends = dict.fromkeys([variant[-1], *row.get("ends", [])])
+            if variant == path:
+                ends[row["exit"]] = None
+            for start in starts:
+                for end in ends:
                     middle = variant[1:-1]
                     pairs.setdefault((start, end), []).append((row, middle, False))
                     pairs.setdefault((end, start), []).append((row, middle[::-1], True))
@@ -84,7 +91,15 @@ def quote_tolls(legs, vehicles=1, day=None):
         "low": None, "high": None, "items": [], "unknown": [],
     }
     if day is not None:
-        _key(str(day))
+        try:
+            visit = date.fromisoformat(str(day))
+        except ValueError:
+            visit = None
+        if visit is None or visit.isoformat() != str(day):
+            raise ValueError("日期请按 YYYY-MM-DD 填写。")
+    if not legs:
+        result["unknown"] = ["请补充高速起点和终点。"]
+        return result
     try:
         data = json.loads(_FILE.read_bytes())
     except (OSError, ValueError):
@@ -99,8 +114,17 @@ def quote_tolls(legs, vehicles=1, day=None):
                     or not all(isinstance(row[k], str) and row[k].strip() for k in ("entry","exit","roads","note"))
                     or not all(re.fullmatch(r"\d{4}(?:-\d{2}){0,2}", dt) for dt in row.get("reference_dates", []))):
                 raise ValueError("incomplete toll quote")
-        aliases = {_key(label): name for name, labels in data["aliases"].items()
-                   for label in [name, *labels]}
+        aliases = {}
+        for name, labels in data["aliases"].items():
+            for label in [name, *labels]:
+                if aliases.setdefault(_key(label), name) != name:
+                    raise ValueError("ambiguous toll station")
+        # Keep named highway entrances distinct. The two Chengdu entrances
+        # do not justify using one another's fares.
+        for row in data["routes"]:
+            for name in (row["entry"], row["exit"]):
+                aliases.setdefault(_key(name), name)
+        covered = set(aliases.values())
         pairs = _routes(data)
         result.update(currency=data["currency"], vehicle_class=data["class"],
                       checked=data["checked"], note=data["note"])
@@ -108,6 +132,20 @@ def quote_tolls(legs, vehicles=1, day=None):
         result["unknown"] = ["高速费资料不完整，请按导航显示的金额补充。"]
         return result
     normalized = [tuple(aliases.get(_key(s), s.strip()) for s in leg) for leg in legs]
+    # Resolve display names for uncovered points only. They must never
+    # extend a known toll corridor or cause a guessed local toll.
+    places = None
+    def display(stop):
+        nonlocal places
+        if stop in covered:
+            return stop
+        if places is None:
+            try:
+                places = json.loads(_FILE.with_name("place-index.json").read_bytes())["places"]
+            except (OSError, ValueError, TypeError, KeyError):
+                places = {}
+        info = places.get(_key(stop)) if isinstance(places, dict) else None
+        return (info.get("name") or stop) if isinstance(info, dict) else stop
     i = 0
     while i < len(normalized):
         # Stop at a discontinuity or turn. With distinct stops the scan is
@@ -116,7 +154,7 @@ def quote_tolls(legs, vehicles=1, day=None):
         best = None
         for j in range(i, len(normalized)):
             start, end = normalized[j]
-            if start != chain[-1] or end not in data["aliases"]:
+            if start != chain[-1] or end not in covered:
                 break
             # A town and the lookout in that town may share the same exit.
             if end != start:
@@ -128,7 +166,7 @@ def quote_tolls(legs, vehicles=1, day=None):
                 best = (j, chain.copy(), *match)
         if best is None:
             start, end = normalized[i]
-            result["unknown"].append(f"{start}到{end}的过路费未计")
+            result["unknown"].append(f"{display(start)}到{display(end)}的过路费未计")
             i += 1
             continue
         j, names, row, reverse = best

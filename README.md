@@ -6,7 +6,7 @@
 
 [川西观景与旅拍 Wiki](references/field-guide.md)　出行前核对门票、站点、返程、拍摄许可、换装时间和备选地点。
 
-**[macOS 通用版 · 百度网盘](https://pan.baidu.com/s/1Ii_l0sBhvkg99Mpc1B6EYg?pwd=ne7w)　·　[macOS · GitHub](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.22/ChuanxiWeather-macOS-Universal.dmg)　·　[免费查官网 · 不用安装](https://thoudreamer.com/weather/outlook)　·　[下载开源 Skill](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)　·　[Windows 客户端 · 百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)　·　[GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)**
+**[macOS 通用版 · 百度网盘](https://pan.baidu.com/s/1NP0wWnJiUb_CF4W4ep5JGQ?pwd=ne7w)　·　[macOS · GitHub](https://github.com/2771096196/yuandeng-xueshan-client/releases/download/v1.2.22/ChuanxiWeather-macOS-Universal.dmg)　·　[免费查官网 · 不用安装](https://thoudreamer.com/weather/outlook)　·　[下载开源 Skill](https://thoudreamer.com/weather/skills/current/yuandeng-weather.zip)　·　[Windows 客户端 · 百度网盘](https://thoudreamer.com/weather/windows/ChuanxiWeather-Windows-x64.zip)　·　[GitHub 备用下载](https://github.com/2771096196/yuandeng-xueshan-client/releases/latest/download/ChuanxiWeather-Windows-x64.zip)**
 
 ## 给助手发一句话
 
@@ -51,7 +51,7 @@ python -X utf8 scripts/query.py --wiki "双人 COS 换装和试拍"
 
 **Mac（macOS 13+ · Apple Silicon / Intel 通用版）**
 
-1. 从[百度网盘（提取码 ne7w）](https://pan.baidu.com/s/1Ii_l0sBhvkg99Mpc1B6EYg?pwd=ne7w)或 [GitHub Mac 发行页 v1.2.22](https://github.com/2771096196/yuandeng-xueshan-client/releases/tag/v1.2.22) 的 Assets 下载 **ChuanxiWeather-macOS-Universal.dmg**（内含离线预报、3D 现场与分层云直连）。
+1. 从[百度网盘（提取码 ne7w）](https://pan.baidu.com/s/1NP0wWnJiUb_CF4W4ep5JGQ?pwd=ne7w)或 [GitHub Mac 发行页 v1.2.22](https://github.com/2771096196/yuandeng-xueshan-client/releases/tag/v1.2.22) 的 Assets 下载 **ChuanxiWeather-macOS-Universal.dmg**（内含离线预报、3D 现场与分层云直连）。
 2. 双击打开 DMG，将「愿登雪山·川西」拖入 `Applications`（应用程序）。因未做苹果商业开发者签名，首次打开若提示拦截，请**右键（或按住 Control 单击）应用 → 选择「打开」**，或在 **系统设置 → 隐私与安全性** 点击 **「仍要打开」**（DMG 内附 `首次打开说明.txt`）。
 3. 仅查六日预报或手机/网页使用，可直接打开[在线版](https://thoudreamer.com/weather/outlook#site-view)。Mac 上运行查询脚本请加 `--web`。
 

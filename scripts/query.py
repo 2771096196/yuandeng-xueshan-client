@@ -2,6 +2,7 @@
 import argparse
 from contextlib import closing
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 import gzip
 import hashlib
 from http.client import HTTPException
@@ -26,7 +27,7 @@ import zlib
 BASE = "https://thoudreamer.com/weather/"
 # Match the assistant's browser and desktop limits. A complete itinerary can
 # include several forecasts per day, two directions and the road segments.
-AGENT_TIMEOUT = 60
+AGENT_TIMEOUT = 335
 AGENT_RESPONSE_LIMIT = 128 * 1024
 RELEASE = "https://github.com/2771096196/yuandeng-xueshan-client/releases/latest"
 WINDOWS_ZIP = "ChuanxiWeather-Windows-x64.zip"
@@ -34,7 +35,7 @@ MACOS_DMG = "ChuanxiWeather-macOS-Universal.dmg"
 # Desktop releases may be asynchronous. Keep a working DMG until the next is published.
 MACOS_RELEASE = "1.2.22"
 MACOS_DOWNLOAD = RELEASE.removesuffix("/latest") + "/download/v" + MACOS_RELEASE + "/" + MACOS_DMG
-MACOS_BAIDU_SHARE = "https://pan.baidu.com/s/1Ii_l0sBhvkg99Mpc1B6EYg?pwd=ne7w"
+MACOS_BAIDU_SHARE = "https://pan.baidu.com/s/1NP0wWnJiUb_CF4W4ep5JGQ?pwd=ne7w"
 
 
 def install_guide():
@@ -659,7 +660,243 @@ def view_summary(value):
     return " · ".join(captions.get(part, part) for part in value.split(" · "))
 
 
-def peak_window(w, *, full_profile=False):
+def _gold_time(value):
+    """Require an explicit offset for archived evidence, not the host timezone."""
+    if isinstance(value, str):
+        try:
+            return instant(value)
+        except (ValueError, OverflowError):
+            pass
+    return None
+
+
+def _gold_number(value, low=0, high=100):
+    return type(value) in (int, float) and low <= value <= high
+
+
+def assess_light_path(values, *, uncertain=False):
+    """Qualitative reading of a lit face's six rays. Missing values stay in their slots."""
+    if not isinstance(values, (tuple, list)) or len(values) != 6:
+        return None
+    limits = (50, 45, 45, 50, 50, 50)
+    known = [i for i, value in enumerate(values) if _gold_number(value)]
+    risks = [i for i in known if values[i] > limits[i]]
+    sight = any(i < 3 for i in known)
+    sun = any(i >= 3 for i in known)
+    if risks:
+        index = max(risks, key=lambda i: values[i] - limits[i])
+        summary = ("眼前有雾的可能", "途中云可能挡山", "峰顶可能被云遮住",
+                   "太阳方向的云可能挡光")[min(index, 3)]
+        basis = "risk"
+    elif sight and sun:
+        basis = "both"
+        summary = "有机会，仍需确认" if uncertain or len(known) < 6 else "有机会"
+    elif sight:
+        basis, summary = "sight", "眼前到山顶这边云少"
+    elif sun:
+        basis, summary = "sun", "太阳方向云少"
+    else:
+        basis, summary = "geometry", "山面可能被照亮"
+
+    missing = [name for i, name in enumerate(("眼前", "途中", "山顶")) if i not in known]
+    if not sight:
+        missing = ["眼前到山顶"]
+    km = [str(d) for i, d in enumerate((20, 50, 90), 3) if i not in known]
+    if km:
+        missing.append("太阳方向" + (" " + "、".join(km) + " 公里处" if sun else ""))
+    tip = ""
+    if missing:
+        tip = "缺" + "、".join(missing[:-1]) + ("和" if len(missing) > 1 else "") + missing[-1] + "的云量。"
+    if uncertain:
+        tip += "峰顶贴近前山，换个站位再确认。"
+    return dict(summary=summary, tip=tip, basis=basis, known=len(known), total=6)
+
+
+def _gold_layers(window, expiry):
+    """Return the six aligned height samples, never the column above the camera."""
+    trace = window.get("light_profile")
+    if not isinstance(trace, dict) or trace.get("source") != "GFS":
+        return None
+    at = _gold_time(trace.get("at"))
+    if (not at or not expiry or at > expiry or at != _gold_time(window.get("at"))
+            or str(at.date()) != window.get("date")
+            or any(trace[k] != window.get(k) for k in ("site_id", "peak_id", "date", "period") if k in trace)):
+        return None
+    hour = at.replace(minute=0, second=0, microsecond=0)
+    expected = [hour] if at == hour else [hour, hour + timedelta(hours=1)]
+    times = trace.get("times")
+    values, heights = trace.get("values"), trace.get("heights_m")
+    if (trace.get("status") not in ("partial", "sampled" if at == hour else "interpolated")
+            or not isinstance(times, list) or len(times) != len(expected) or expected[-1] > expiry
+            or any(_gold_time(t) != stamp for t, stamp in zip(times, expected))
+            or not isinstance(values, list) or not isinstance(heights, list) or len(values) != 6 or len(heights) != 6):
+        return None
+    return [v if _gold_number(h, 0, 18000) and _gold_number(v) else None
+            for h, v in zip(heights, values)]
+
+
+def _gold_path_available(window, expiry):
+    """A matching height sample may explain the forecast. It cannot supply a vote."""
+    return any(v is not None for v in (_gold_layers(window, expiry) or ()))
+
+
+def golden_assessment(card, window, now, expiry, *, uncertain=False):
+    """Assess this specific lit interval without weakening probability eligibility."""
+    if not isinstance(window, dict) or window.get("geometry") not in ("candidate", "view_uncertain"):
+        return None
+    keys = (("site_id", "id"), ("peak_id", "peakId"), ("date", "day"), ("period", "kind"))
+    start, end, at = (_gold_time(window.get(k)) for k in ("start", "end", "at"))
+    if not (start and end and at and expiry and start < end and start <= at <= end and now <= end <= expiry
+            and str(start.date()) == str(end.date()) == card.get("day")
+            and card.get("kind") in ("morning", "evening")
+            and all(window.get(k) and window[k] == card.get(v) for k, v in keys)):
+        return None
+    lit = window.get("face_lit_pct")
+    if lit is not None and (not _gold_number(lit) or lit == 0):
+        return None
+    evidence = window.get("evidence")
+    evidence = evidence if isinstance(evidence, dict) else {}
+    stamps = evidence.get("path_fetched")
+    fresh = stamps is None or (isinstance(stamps, list) and bool(stamps) and
+            all((t := _gold_time(s)) and t < start and t <= now and now - t <= timedelta(hours=36)
+                for s in stamps))
+    values = None
+    if fresh and "light_profile" in window:
+        values = _gold_layers(window, expiry)
+    elif fresh:
+        # Only older archives store the hourly path without an event profile.
+        # Its first cell measures all cloud above the site, not at eye level.
+        hour = (at + timedelta(minutes=30)).replace(minute=0, second=0, microsecond=0)
+        path = window.get("cloud_path")
+        model = window.get("path_model")
+        if (isinstance(model, str) and "GFS" in model.upper().split()
+                and hour <= expiry and hour.date() == at.date() and _gold_time(window.get("path_time")) == hour
+                and ("valid_time" not in evidence or _gold_time(evidence["valid_time"]) == hour)
+                and isinstance(path, list) and 1 <= len(path) <= 6):
+            values = [None, *path[1:], *([None] * (6 - len(path)))]
+
+    info = assess_light_path(values or [None] * 6,
+                             uncertain=uncertain or window["geometry"] == "view_uncertain")
+    # A known cloud obstruction on the illuminated slopes outranks sparse rays.
+    profile = window.get("light_profile") if values else None
+    clear = profile.get("face_clear_pct") if isinstance(profile, dict) else None
+    if info["basis"] != "risk" and lit and _gold_number(clear) and clear == 0:
+        info.update(summary="云可能挡住受光的山面", basis="risk")
+    elif info["basis"] != "risk" and values and window.get("recommendation_grade") == "poor":
+        info.update(summary="机会较小", basis="risk")
+    return info
+
+
+def golden_probability(card, window, now, expiry, *, profile=_gold_path_available):
+    """Shared by the standalone CLI and the service. Only verified photos qualify as a probability."""
+    def unavailable(note):
+        return dict(kind="unavailable", pct=None, label="暂无可靠概率", note=note)
+
+    if not window or not isinstance(window, dict):
+        return unavailable("缺少这处机位和山峰的受光预报。")
+    if window.get("geometry") == "view_uncertain":
+        return unavailable("峰顶与前山挨得很近，实际站位会影响能否看见，暂时算不出可靠概率。")
+    if window.get("geometry") != "candidate":
+        return unavailable("没有可核实的受光窗口，先看山脊遮挡和受光方向。")
+    keys = (("site_id", "id"), ("peak_id", "peakId"), ("date", "day"), ("period", "kind"))
+    start, end, at = (_gold_time(window.get(k)) for k in ("start", "end", "at"))
+    if not (start and end and start < end and end >= now and (not expiry or end <= expiry)
+            and str(start.date()) == str(end.date()) == card.get("day")
+            and card.get("kind") in ("morning", "evening")
+            and all(window.get(k) and window[k] == card.get(v) for k, v in keys)):
+        return unavailable("时段已过或资料与本次查询不符。")
+    calibrated = window.get("calibrated_photo_probability")
+    if (expiry and isinstance(calibrated, dict) and calibrated.get("verified") is True
+            and _gold_number(calibrated.get("pct"))
+            and all(calibrated.get(k) == window[k] for k, _ in keys)):
+        pct = calibrated["pct"]
+        return dict(kind="calibrated", pct=pct, label=f"金山概率 {pct:g}%",
+                    note="使用同机位、同山峰、同一时段的已校准预报。")
+    e = window.get("evidence")
+    if not isinstance(e, dict):
+        e = {}
+    votes, pct = e.get("models"), e.get("height_support")
+    if (not at or not start <= at <= end or e.get("kind") != "height_path"
+            or e.get("status") not in ("ready", "partial") or e.get("conditional_on_view") is not False
+            or not _gold_number(pct) or not _gold_number(e.get("pct"))
+            or e["pct"] != pct or not isinstance(votes, list) or not votes):
+        if expiry and profile(window, expiry):
+            return unavailable("有分层云量估算，但缺少同一时刻、同一高度可核对的多组预报，算不出云况支持率。"
+                               "这场也没有可用的实拍校准结果，暂时算不出金山概率。")
+        return unavailable("缺少同一时段、同一高度的可核实云量，也没有可用的实拍校准结果。")
+    hour = (at + timedelta(minutes=30)).replace(minute=0, second=0, microsecond=0)
+    if _gold_time(e.get("valid_time")) != hour or _gold_time(window.get("path_time")) != hour:
+        return unavailable("云量和受光时段没有对齐。")
+    # Match the actual eye-height recount, not the headroom above the camera.
+    basis = e.get("basis") or "camera_column"
+    if basis == "eye_height":
+        eye, lens, vote = e.get("eye_vote"), e.get("lens"), votes[0]
+        if (not isinstance(eye, dict) or not isinstance(lens, dict)
+                or eye.get("basis") != basis or eye.get("kind") != "height_path"
+                or _gold_time(eye.get("time")) != hour or eye.get("status") != e.get("status")
+                or not _gold_number(eye.get("pct")) or eye["pct"] != pct
+                or eye.get("models") != votes or len(votes) != 1 or not isinstance(vote, dict)
+                or vote.get("archive") != "raw_members" or vote.get("name") != "ECMWF ENS"
+                or vote.get("configured_n") != 51 or type(lens.get("route_n")) is not int
+                or type(lens.get("route_pass_n")) is not int
+                or (vote.get("n"), vote.get("hits")) != (lens["route_n"], lens["route_pass_n"])
+                or not _gold_number(eye.get("height_m"), -500, 10000)
+                or eye["height_m"] != lens.get("height_m")
+                or (_gold_number(card.get("altitude"), -500, 10000)
+                    and round(card["altitude"] + 1.7) != eye["height_m"])):
+            return unavailable("眼高分层与六点投票资料不符。")
+        if type(e.get("gfs_eye_pass")) is not bool or e["gfs_eye_pass"] is not e.get("gfs_pass"):
+            return unavailable("同一整点的眼高或光路分层不完整，无法交叉核对。")
+    elif (basis != "camera_column" or e.get("eye_vote") is not None
+          or ("gfs_column_pass" in e and e["gfs_column_pass"] is not e.get("gfs_pass"))):
+        return unavailable("云量统计口径不一致，暂时无法核对。")
+    names, stamps, ratios = set(), [], []
+    for vote in votes:
+        if not isinstance(vote, dict):
+            return unavailable("缺少有效的集合资料。")
+        name, n, hits = vote.get("name"), vote.get("n"), vote.get("hits")
+        configured = vote.get("configured_n")
+        stamp = _gold_time(vote.get("fetched"))
+        if (not isinstance(name, str) or not name.strip() or name.strip() in names
+                or type(n) is not int or type(hits) is not int or type(configured) is not int
+                or not 10 <= n <= configured or not 0 <= hits <= n
+                or not stamp or stamp > now or stamp >= min(start, hour)):
+            return unavailable("缺少有效的集合资料。")
+        names.add(name.strip())
+        stamps.append(stamp)
+        ratios.append(hits / n)
+    paths = e.get("path_fetched")
+    fetched = [_gold_time(t) for t in paths] if isinstance(paths, list) else []
+    if not fetched or any(not t or t > now or t >= min(start, hour) for t in fetched):
+        return unavailable("光路预报更新时间待确认。")
+    oldest = min(stamps)
+    if max(now, max(fetched)) - oldest > timedelta(hours=3):
+        return unavailable(f"集合资料采集于 {oldest:%m-%d %H:%M}，已超过三小时，等待更新。")
+    if not expiry or hour > expiry:
+        return unavailable("无法核实该整点的预报有效期。")
+    if abs(100 * sum(ratios) / len(ratios) - pct) > .050001:
+        return unavailable("集合比例与样本数不符。")
+    if pct == 50 or type(e.get("gfs_pass")) is not bool or e["gfs_pass"] != (pct > 50):
+        return unavailable("不同来源对云况没有一致判断。")
+    if basis == "eye_height":
+        title = "眼高光路云况支持"
+        note = "按同一整点机位眼高、视线中点、峰顶和三个来光高度统计。"
+    else:
+        title = "云况支持"
+        note = "机位采用头顶总云量作参考，不能判断眼前是否有云。"
+    note += "支持率不能当作金山出现的概率。"
+    if e["status"] == "partial":
+        note += "部分样本缺失。"
+    result = dict(kind="cloud_support", basis=basis, pct=pct, label=f"{title} {pct:g}%", note=note)
+    if len(votes) == 1:
+        result.update(hits=votes[0]["hits"], total=votes[0]["n"])
+        result["label"] += f"（{result['hits']}/{result['total']}）"
+    else:
+        result["note"] += "不同预报来源等权计算。"
+    return result
+
+
+def peak_window(w, *, full_profile=False, now=None, expiry=None, altitude=None):
     result = compact(
         w,
         ("period", "peak", "start", "end", "geometry", "recommendation_grade", "recommendation_reason"),
@@ -670,27 +907,116 @@ def peak_window(w, *, full_profile=False):
     if isinstance(profile, dict) and profile:
         result["light_profile"] = (profile if full_profile else
                                    {k: v for k, v in profile.items() if k not in ("overhead_layers", "steps", "rays")})
-    evidence = w.get("evidence") or {}
-    if (
-        w.get("geometry") in ("candidate", "view_uncertain")
-        and w.get("start")
-        and w.get("end")
-        and evidence.get("kind") == "height_path"
-        and evidence.get("height_support") is not None
-    ):
+    card = dict(id=w.get("site_id"), peakId=w.get("peak_id"), day=w.get("date"),
+                kind=w.get("period"), altitude=altitude)
+    now = now or datetime.now(BEIJING)
+    report = golden_probability(card, w, now, expiry)
+    result["probability"] = report
+    assessment = golden_assessment(card, w, now, expiry)
+    if assessment:
+        result["assessment"] = assessment
+        if result.get("recommendation_grade") == "unknown":
+            result["recommendation_reason"] = assessment["summary"] + "。" + assessment["tip"]
+    if report["kind"] == "cloud_support":
         result["cloud_support"] = {
             "metric": "金山光路云况支持率",
-            "pct": evidence["height_support"],
+            "pct": report["pct"],
             "models": [
-                compact(model, ("name", "hits", "n", "fetched")) for model in evidence.get("models", [])
+                compact(model, ("name", "hits", "n", "fetched")) for model in w["evidence"]["models"]
             ],
         }
     return result
 
 
-def model_summary(weather, model, text):
-    data = weather.get("hourly_models", {}).get(model, {})
-    rows = data.get("samples") or []
+def _brief_gold(target, item, windows, site, day, period, now, expiry):
+    """Archived brief.pct may be stale even when the point forecast was just refreshed."""
+    for field in ("pct", "metric", "fetched"):
+        target.pop(field, None)
+    peak = item.get("peak_id")
+    matches = [w for w in windows if peak and w.get("site_id") == site["id"] and w.get("date") == day
+               and w.get("peak_id") == peak and w.get("period") == period]
+    card = dict(id=site["id"], peakId=peak, day=day, kind=period, altitude=site.get("z"))
+    window = matches[0] if len(matches) == 1 else None
+    now = now or datetime.now(BEIJING)
+    report = golden_probability(card, window, now, expiry)
+    target["probability"] = report
+    assessment = golden_assessment(card, window, now, expiry)
+    if assessment:
+        target["assessment"] = assessment
+        if item.get("grade") in (None, "unknown") or assessment["basis"] == "risk":
+            target["summary"] = assessment["summary"]
+    if report["kind"] == "cloud_support":
+        fetched = min(_gold_time(m["fetched"]) for m in window["evidence"]["models"])
+        target.update(metric="云况支持率", pct=report["pct"], fetched=fetched.isoformat())
+
+
+WEATHER_FIELDS = ("cloud_pct", "temp_c", "wind_m_s", "precip_mm")
+WEATHER_LIMITS = ((0, 100), (-100, 100), (0, 200), (0, 1000))
+
+
+def weather_time(value):
+    """Public point data sometimes use Beijing clock strings without an offset."""
+    if not isinstance(value, str) or not re.match(r"^\d{4}-\d\d-\d\dT\d\d:\d\d", value):
+        return None
+    try:
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return stamp.astimezone(BEIJING) if stamp.tzinfo else stamp.replace(tzinfo=BEIJING)
+    except (ValueError, OverflowError):
+        return None
+
+
+def model_hours(weather, model, day=None, *, now=None, expiry=None, hour=None):
+    """Use one provider only. Ambiguous hours and invalid fields stay missing."""
+    packets = weather.get("hourly_models")
+    legacy = packets is None and isinstance(weather.get("samples"), list)
+    packet = weather if legacy else packets.get(model) if isinstance(packets, dict) else None
+    if (not isinstance(packet, dict) or packet.get("model", model) != model
+            or packet.get("status") in ("outside", "expired")):
+        return None, expiry, {}
+    fetched = (weather.get("sources") or {}).get(model.upper()) if legacy else packet.get("fetched")
+    taken = weather_time(fetched)
+    if now and (fetched is not None or "fetched" in packet) and (not taken or taken > now):
+        return None, expiry, {}
+    if packet.get("valid_until") is not None:
+        until = weather_time(packet["valid_until"])
+        if not until or (now and until < now) or (taken and until < taken):
+            return None, expiry, {}
+        expiry = min(expiry, until) if expiry else until
+    if day and expiry:
+        last = (expiry - instant(day + "T00:00+08:00")).total_seconds() // 3600
+    else:
+        last = 23
+    rows = {}
+    seen = set()
+    samples = packet.get("samples")
+    if not isinstance(samples, (list, tuple)):
+        return fetched, expiry, rows
+    for row in samples:
+        if not isinstance(row, (list, tuple)) or not row:
+            continue
+        h = row[0]
+        if type(h) is not int or not 0 <= h <= min(23, last) or (hour is not None and h != hour):
+            continue
+        if h in seen:
+            rows.pop(h, None)
+            continue
+        seen.add(h)
+        if legacy:
+            # Mixed releases have per-provider clouds, GFS-only surface data and no wind.
+            if not 4 <= len(row) <= 6:
+                continue
+            row = [h, row[1 + MODELS.index(model)], row[4] if model == "gfs" and len(row) > 4 else None,
+                   None, row[5] if model == "gfs" and len(row) > 5 else None]
+        if 2 <= len(row) <= 5:
+            values = list(row[1:]) + [None] * (5 - len(row))
+            rows[h] = [v if type(v) in (int, float) and lo <= v <= hi else None
+                       for v, (lo, hi) in zip(values, WEATHER_LIMITS)]
+    return fetched, expiry, rows
+
+
+def model_summary(weather, model, text, *, day=None, now=None, expiry=None):
+    fetched, _, samples = model_hours(weather, model, day, now=now, expiry=expiry)
+    rows = [[h, *values] for h, values in sorted(samples.items())]
     at = re.search(r"(?<!\d)(\d{1,2})(?:点|时|[:：]\d\d)", text)
     if at:
         h = int(at[1])
@@ -705,12 +1031,50 @@ def model_summary(weather, model, text):
         rows = [row for row in rows if 12 <= row[0] < 18]
     if not rows:
         return {"model": model, "status": "所选模式或时段缺测"}
-    result = {"model": model, "fetched": data["fetched"], "hours_bjt": [rows[0][0], rows[-1][0]]}
-    for i, key in enumerate(("cloud_pct", "temp_c", "wind_m_s", "precip_mm"), 1):
-        values = [r[i] for r in rows if type(r[i]) in (float, int) and math.isfinite(r[i])]
+    if day and not fetched:
+        return {"model": model, "status": "所选模式缺少取数时间"}
+    result = {"model": model, "fetched": fetched, "hours_bjt": [rows[0][0], rows[-1][0]]}
+    if day:
+        taken = weather_time(fetched)
+        older = [r[0] for r in rows if taken and instant(f"{day}T{r[0]:02}:00+08:00") < taken]
+        if older:
+            result["retrospective_hours"] = older
+            result["warning"] = "这些时刻早于取数时间，仅供回看。"
+    for i, key in enumerate(WEATHER_FIELDS, 1):
+        values = [r[i] for r in rows if r[i] is not None]
         if values:
             result[key] = {"min": min(values), "max": max(values), "hours": len(values)}
+    if not any(key in result for key in WEATHER_FIELDS):
+        result["status"] = "所选模式或时段缺测"
     return result
+
+
+def daytime_weather(weather, model, day, now, expiry):
+    """Match the site's 08–18 window, clipping only at known issue and expiry times."""
+    fetched, expiry, samples = model_hours(weather, model, day, now=now, expiry=expiry)
+    taken = weather_time(fetched)
+    midnight = instant(day + "T00:00+08:00")
+    lo = max(8, math.ceil((taken - midnight).total_seconds() / 3600)) if taken else 24
+    hi = min(18, math.floor((expiry - midnight).total_seconds() / 3600)) if expiry else 18
+    rows = [samples.get(h, [None] * 4) for h in range(lo, hi + 1)]
+    if not any(v is not None for row in rows for v in row):
+        return {"model": model, "summary": model.upper() + " 暂无白天预报", "status": "missing"}
+    cloud, temp, wind, rain = [[v for v in col if v is not None] for col in zip(*rows)]
+    n = len(rows)
+    pct = math.floor(sum(cloud) / n + 0.5) if len(cloud) == n else None
+    total = round(sum(rain), 2) if len(rain) == n else None
+    condition = ("有降水" if any(v >= .1 for v in rain) else "微量降水" if any(rain)
+                 else "预报不全" if pct is None or total is None else "晴" if pct <= 20
+                 else "少云" if pct <= 35 else "多云" if pct < 80 else "阴")
+    temperature = "气温不全" if temp else "暂无气温"
+    if len(temp) == n:
+        temperature = (f"{temp[0]:g}" if n == 1 else
+                       f"{math.floor(min(temp)+.5)}～{math.floor(max(temp)+.5)}") + "°C"
+    summary = f"{lo}时预报" if n == 1 else (f"{lo}–{hi}时 " if n != 11 else "") + condition
+    return {"model": model, "fetched": fetched, "hours_bjt": [lo, hi],
+            "status": "complete" if all(len(c) == n for c in (cloud, temp, wind, rain)) else "partial",
+            "summary": summary + " · " + temperature,
+            "cloud_pct": pct, "rain_mm": total}
 
 
 def summarize(edition, text, model, now):
@@ -746,7 +1110,7 @@ def summarize(edition, text, model, now):
         return {**info, "error": "请指定预报范围内的一个日期。"}
     info["date"] = str(day)
     sites = [s for r in edition["regions"] for s in r["sites"]]
-    text = text.replace("斯丁错", "斯丁措").replace("冷嘎错", "冷嘎措")
+    text = re.sub("斯[丁汀][措错]", "斯丁措", text).replace("冷嘎错", "冷嘎措")
     aliases_by_name = {"四姑娘山猫鼻梁":"猫鼻梁", "塔公草原":"塔公", "折多山口":"折多山"}
     if "康定机场" not in text:
         aliases_by_name["康定 · 情歌广场"] = "康定"
@@ -798,18 +1162,19 @@ def summarize(edition, text, model, now):
         return {**info, "error": "请告诉我机位或雪山名称，如斯丁措或贡嘎主峰。"}
     info["matched_sites"] = len(chosen)
     info["sites"] = []
+    expiry = instant(edition["region_valid_until"])
     for site in chosen[:3]:
         row = next(d for d in site["days"] if d["date"] == str(day))
-        brief = row.get("brief", {})
-        weather = brief.get("weather", {})
+        brief = row.get("brief") or {}
+        weather = brief.get("weather") or {}
         result = {
             "site": site["name"],
-            "day_weather": compact(weather, ("summary", "cloud_pct", "rain_mm")),
+            "day_weather": daytime_weather(weather, model or "icon", str(day), now, expiry),
         }
         if isinstance(site.get("z"), (int, float)):
             result["altitude_m"] = site["z"]
         if model:
-            result["hourly_range"] = model_summary(weather, model, text)
+            result["hourly_range"] = model_summary(weather, model, text, day=str(day), now=now, expiry=expiry)
         for key in ("sunrise", "sunset"):
             if brief.get(key):
                 result[key] = compact(brief[key], ("at", "ridge_at", "blue_start", "blue_end"))
@@ -828,7 +1193,8 @@ def summarize(edition, text, model, now):
                     item["summary"] = view_summary(item["summary"])
                 result[key] = item
         if peak:
-            result["peak_windows"] = [peak_window(w) for w in windows if w["site_id"] == site["id"]]
+            result["peak_windows"] = [peak_window(w, now=now, expiry=expiry, altitude=site.get("z"))
+                                      for w in windows if w["site_id"] == site["id"]]
             if not result["peak_windows"]:
                 result["peak_status"] = "还没有这座山当天在该机位的光照预报。"
         elif re.search("金山|金色|雪山|日出|日落|傍晚", text):
@@ -839,6 +1205,8 @@ def summarize(edition, text, model, now):
                 )
                 if "summary" in result[key]:
                     result[key]["summary"] = view_summary(result[key]["summary"])
+                if result[key]:
+                    _brief_gold(result[key], brief[key], edition.get("windows", []), site, str(day), key, now, expiry)
         info["sites"].append(result)
     return info
 
@@ -890,7 +1258,7 @@ KIND_ALIASES = {
 }
 SITE_ALIASES = {
     "塔公": "塔公草原", "康定": "康定 · 情歌广场", "康定城区": "康定 · 情歌广场",
-    "康定机场": "康定机场观景台", "猫鼻梁": "四姑娘山猫鼻梁", "折多山": "折多山口",
+    "猫鼻梁": "四姑娘山猫鼻梁", "折多山": "折多山口",
     "斯丁错": "斯丁措", "冷嘎错": "冷嘎措", "五花海": "九寨沟-五花海",
 }
 # Keep the camera IDs independent of the edition. Older offline releases must
@@ -992,6 +1360,23 @@ def site_key(name):
     return re.sub(r"[\s·•.－_-]", "", name).casefold()
 
 
+@lru_cache(maxsize=1)
+def location_catalogue():
+    """Resolve explicit CLI arguments with the same identifiers as station_options."""
+    path = Path(__file__).resolve().parent.parent / "references/place-index.json"
+    try:
+        data = json.loads(path.read_bytes())
+        aliases = {}
+        for sid, place in data["places"].items():
+            for alias in [place["name"], *place["aliases"]]:
+                aliases.setdefault(site_key(alias), set()).add(sid)
+        corridors = {site_key(label): record for record in data.get("corridor_filters", [])
+                     for label in record["names"]}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}, {}
+    return aliases, corridors
+
+
 def site_match(place, term, include_area=False):
     keys = ("id", "name", "region", "location", "address") if include_area else ("id", "name")
     return any(term in site_key(place.get(field) or "") for field in keys)
@@ -1005,6 +1390,11 @@ def site_info(site, dates):
 
 
 def select_site(sites, value):
+    key = site_key(value)
+    aliases, roads = location_catalogue()
+    # A named area can collect several viewpoints without being a forecast point itself.
+    if key in roads:
+        raise StructuredError(roads[key]["note"] + "请用 --list-sites 查机位，再选一个 ID。")
     corridor = lixiao_filter(sites, value)
     if corridor is not None:
         if not corridor:
@@ -1012,42 +1402,66 @@ def select_site(sites, value):
         if len(lixiao_terms(value)) != 1:
             raise StructuredError("理小路有多个机位。请先用 --list-sites 理小路，再选一个名称或 ID。")
         return corridor[0]
-    key = site_key(value)
     name = site_key(SITE_ALIASES.get(value.strip(), value))
     exact = [s for s in sites if key == s["id"].casefold()]
     exact = exact or [s for s in sites if site_key(s["name"]) == name]
-    hits = exact or [s for s in sites if len(key) >= 2 and site_match(s, key)]
+    hits = exact or ([s for s in sites if s["id"] in aliases[key]] if key in aliases else
+                     [s for s in sites if len(key) >= 2 and site_match(s, key)])
     if len(hits) != 1:
         options = "、".join(f'{s["name"]}({s["id"]})' for s in hits[:8])
         raise StructuredError("请用 ID 区分机位。" + options if hits else "未匹配到机位，请用 --list-sites 先查登记名或 ID。")
     return hits[0]
 
 
-def selected_weather(weather, model, day):
-    packet = (weather.get("hourly_models") or {}).get(model) or {}
-    samples = {r[0]: r for r in packet.get("samples", []) if isinstance(r, list) and len(r) == 5
-               and type(r[0]) is int and 0 <= r[0] < 24}
-    fields = ("cloud_pct", "temp_c", "wind_m_s", "precip_mm")
-    limits = ((0, 100), (-100, 100), (0, 200), (0, 1000))
-    rows = []
-    for hour, row in sorted(samples.items()):
-        entry = {"time": f"{day}T{hour:02}:00+08:00"}
-        for key, value, (lo, hi) in zip(fields, row[1:], limits):
-            entry[key] = value if type(value) in (float, int) and lo <= value <= hi else None
-        rows.append(entry)
-    complete = len(rows) == 24 and all(r[field] is not None for r in rows for field in fields)
-    return {"model": model, "fetched": packet.get("fetched"), "hourly": rows,
-            "status": "complete" if complete else "partial" if rows else "missing"}
+def selected_weather(weather, model, day, *, now=None, expiry=None):
+    fetched, _, samples = model_hours(weather, model, day, now=now, expiry=expiry)
+    rows = [{"time": f"{day}T{h:02}:00+08:00", "cloud_pct": cloud, "temp_c": temp,
+             "wind_m_s": wind, "precip_mm": rain}
+            for h, (cloud, temp, wind, rain) in sorted(samples.items())]
+    taken = weather_time(fetched)
+    complete = taken and len(rows) == 24 and all(None not in values for values in samples.values())
+    has_data = any(v is not None for values in samples.values() for v in values)
+    result = {"model": model, "fetched": fetched, "hourly": rows,
+              "status": "complete" if complete else "partial" if has_data else "missing"}
+    if rows and not taken:
+        result["warning"] = "缺少取数时间，无法确认预报时效。"
+    elif taken:
+        earlier = [h for h in sorted(samples) if instant(f"{day}T{h:02}:00+08:00") < taken]
+        if earlier:
+            result.update(retrospective_hours=earlier, warning="这些时刻早于取数时间，仅供回看。")
+    return result
 
 
-def structured_day(site, row, windows, kinds, model):
+def solar_hour(item, day):
+    """Check the published sample against the nearest hour of the actual ridge crossing."""
+    event = weather_time(item.get("ridge_at") or item.get("at"))
+    hour = weather_time(item.get("sample_at"))
+    if not event or event.date().isoformat() != day or not hour:
+        return None
+    nearest = (event + timedelta(minutes=30)).replace(minute=0, second=0, microsecond=0)
+    return hour if hour == nearest else None
+
+
+def solar_status(item, hour, fetched, now, expiry):
+    event = weather_time(item.get("ridge_at") or item.get("at"))
+    taken = weather_time(fetched)
+    if not event or not hour:
+        return "missing"
+    if item.get("status") in ("expired", "outside") or (expiry and max(event, hour) > expiry):
+        return "outside"
+    if not taken or taken >= event or taken > hour or (now and taken > now):
+        return "missing"
+    return "forecast"
+
+
+def structured_day(site, row, windows, kinds, model, *, now=None, expiry=None, rows=None):
     day = row["date"]
     result = {"date": day}
     brief = row.get("brief") or {}
     for kind in kinds:
         item = brief.get(kind) or {}
         if kind == "weather":
-            result[kind] = selected_weather(item, model, day)
+            result[kind] = selected_weather(item, model, day, now=now, expiry=expiry)
         elif kind == "peak":
             peaks = (site.get("peaks") or []) + (site.get("other_peaks") or [])
             result[kind] = [compact(p, ("id", "name", "z", "distance_km", "bearing", "altitude_deg",
@@ -1056,10 +1470,27 @@ def structured_day(site, row, windows, kinds, model):
             sun = brief.get("sunrise" if kind == "blue_am" else "sunset") or {}
             result[kind] = {"start": sun.get("blue_start"), "end": sun.get("blue_end")}
         elif kind in ("sunrise", "sunset"):
-            result[kind] = compact(item, ("at", "ridge_at", "ridge_status", "az", "ridge_az",
-                                          "blue_start", "blue_end", "sample_at"))
-            result[kind]["cloud_pct"] = (item.get("cloud") or {}).get(model.upper())
-            result[kind]["model"] = model
+            solar = compact(item, ("at", "ridge_at", "ridge_status", "az", "ridge_az", "blue_start", "blue_end"))
+            hour = solar_hour(item, day)
+            fetched, cloud = None, None
+            cutoff = expiry
+            if hour:
+                sample_day = hour.date().isoformat()
+                source = row if sample_day == day else (rows or {}).get(sample_day, {})
+                weather = (source.get("brief") or {}).get("weather") or {}
+                fetched, cutoff, samples = model_hours(weather, model, sample_day, now=now, expiry=expiry,
+                                                        hour=hour.hour)
+                cloud = samples.get(hour.hour, [None])[0]
+            status = solar_status(item, hour, fetched, now, cutoff)
+            if status != "forecast":
+                cloud = None
+            elif cloud is None:
+                status = "missing"
+            event = weather_time(item.get("ridge_at") or item.get("at"))
+            if item.get("status") == "past" or (event and now and event < now):
+                status = "past"
+            result[kind] = {**solar, "model": model, "sample_at": hour.isoformat(timespec="minutes") if hour else None,
+                            "cloud_pct": cloud, "fetched": fetched if cloud is not None else None, "status": status}
         else:
             result[kind] = compact(item, ("summary", "detail", "grade", "peak", "peak_id", "start", "end",
                                                  "best", "sky_start", "sky_end", "metric", "pct", "fetched",
@@ -1068,8 +1499,10 @@ def structured_day(site, row, windows, kinds, model):
             if "summary" in result[kind]:
                 result[kind]["summary"] = view_summary(result[kind]["summary"])
             if kind in ("morning", "evening"):
+                _brief_gold(result[kind], item, windows, site, day, kind, now, expiry)
                 result[kind]["windows"] = [
-                    {**peak_window(w, full_profile=True), **compact(w, ("peak_id", "at", "face_lit_pct", "path_time", "path_model",
+                    {**peak_window(w, full_profile=True, now=now, expiry=expiry, altitude=site.get("z")),
+                     **compact(w, ("peak_id", "at", "face_lit_pct", "path_time", "path_model",
                                                       "cloud_path"))}
                     for w in windows if w["site_id"] == site["id"] and w["date"] == day and w["period"] == kind
                 ]
@@ -1134,9 +1567,15 @@ def structured(args):
         raise StructuredError("本期预报已过期，请先更新。")
     if listing:
         key = site_key(search)
+        aliases, corridors = location_catalogue()
         matches = lixiao_filter(sites, search)
+        if key in corridors:
+            record = corridors[key]
+            available_sites = {s["id"]:s for s in sites}
+            matches = [available_sites[sid] for sid in record["sites"] if sid in available_sites]
+            result["road_note"] = record["note"]
         if matches is None:
-            matches = [s for s in sites if not key or site_match(s, key, True)
+            matches = [s for s in sites if not key or s["id"] in aliases.get(key, ()) or site_match(s, key, True)
                        or site_key(s["name"]) == site_key(SITE_ALIASES.get(search, search))]
         result.update(sites=[site_info(s, available) for s in matches], count=len(matches))
         return {**report, "ok": True, "result": result}
@@ -1169,7 +1608,11 @@ def structured(args):
             packet = control(path, {"action": "outlook.get", "site": site["id"], "date": day})
             if not packet.get("ok") or packet.get("site") != site["id"] or packet.get("date") != day:
                 raise StructuredError("客户端未返回指定机位和日期，请核对预报页。")
-            if issued is not None and issued != packet.get("issued"):
+            # outlook.list can omit the issue timestamp. Do not assess a
+            # newer or older detail packet against the list's validity window.
+            packet_expiry = packet.get("region_valid_until")
+            if ((issued is not None and issued != packet.get("issued")) or
+                    (expiry and packet_expiry is not None and instant(expiry) != instant(packet_expiry))):
                 raise StructuredError("查询过程中预报已更新，请重试。")
             issued = packet.get("issued")
             windows = packet.get("windows", [])
@@ -1177,7 +1620,8 @@ def structured(args):
             site = {**site, "peaks": packet.get("peaks", [])}
         if day not in rows:
             raise StructuredError("该机位缺少所选日期的预报。")
-        result["daily"].append(structured_day(site, rows[day], windows, kinds, model))
+        result["daily"].append(structured_day(site, rows[day], windows, kinds, model, now=now,
+                                              expiry=instant(expiry) if expiry else None, rows=rows))
     result["generated"] = issued
     if path:
         result["shown"] = False
@@ -1379,6 +1823,94 @@ def _wiki_questions(path):
             yield {"file": "references/" + path.name, "section": section, "question": title}, body
 
 
+def _wiki_stations(keyword, labels):
+    """Resolve registered names only. A longer label owns its whole span."""
+    text = unicodedata.normalize("NFKC", keyword).casefold().strip().rstrip("?!。")
+    key = site_key(text)
+    if key in labels:
+        owners = labels[key]
+        return (list(owners) if len(owners) == 1 else []), ""
+
+    # Keep short names such as 康定 and 塔公 for whole-label searches. An
+    # airport, temple or grassland can have a different registered station.
+    candidates = [label for label in labels if len(label) >= 3 and label in key]
+    candidates.sort(key=len, reverse=True)
+    found = []
+    for label in candidates:
+        if label not in key:
+            continue
+        if label.isascii() and not re.search(r"(?<![a-z0-9])" + label + r"(?![a-z0-9])", text):
+            continue
+        if len(labels[label]) == 1:
+            found.append((key.index(label), next(iter(labels[label]))))
+        key = key.replace(label, " " * len(label))
+    return list(dict.fromkeys(sid for _, sid in sorted(found))), key
+
+
+def _wiki_station_items(keyword, faq):
+    """Optional local data. No script imports, network, or user-supplied paths."""
+    try:
+        places = json.loads(FIELD_GUIDE.with_name("place-index.json").read_bytes())["places"]
+        labels = {}
+        for sid, place in places.items():
+            for value in [sid, place["name"], *place["aliases"]]:
+                label = _wiki_key(value)
+                if label:
+                    labels.setdefault(label, set()).add(sid)
+        sites, rest = _wiki_stations(keyword, labels)
+        if not sites:
+            return [], False
+        rows = json.loads(FIELD_GUIDE.with_name("trip-wiki.json").read_bytes())
+        if not isinstance(rows, list):
+            return [], False
+        fields = {"id", "topic", "area", "title", "lesson", "use", "limit"}
+        notes = {}
+        for row in rows:
+            if not isinstance(row, dict) or set(row) != fields:
+                continue
+            if not all(isinstance(t, str) and t.strip() and not re.search(
+                    r"//|(?:https?|javascript|mailto):|www\.|\]\(|原文链接|原作者", t, re.I) for t in row.values()):
+                continue
+            code = row["id"]
+            if code in notes or not re.fullmatch(r"[A-Z][0-9]+", code):
+                return [], False
+            notes[code] = row
+
+        # A concrete request such as 新都桥杨树 or 冷嘎措骑马 can be more
+        # specific than the default stop note. Break ties in editorial order.
+        pairs = set(re.findall(r"(?=([\u3400-\u9fff]{2}))", rest))
+        items = []
+        seen = set()
+        for sid in sites:
+            place = places[sid]
+            names = [place["name"], *place["aliases"]]
+            choices = []
+            for code in place["wiki_ids"]:
+                row = notes.get(code)
+                if not row or not any(len(n) >= 3 and (n in row["title"] or n in row["lesson"]) for n in names):
+                    continue
+                body = row["lesson"] + row["use"] + row["limit"]
+                score = sum(pair in row["title"] or pair in body for pair in pairs)
+                choices.append((score, dict(file="references/trip-wiki.json", section=row["area"],
+                                            question=row["title"], body=body, wiki_id=code)))
+            if choices:
+                item = max(choices, key=lambda pair: pair[0])[1]
+                if item["wiki_id"] not in seen:
+                    items.append(item)
+                    seen.add(item["wiki_id"])
+        # A FAQ about a different viewpoint can match a shared mountain name.
+        # Keep the original answer first for matching questions and station IDs.
+        first = not rest and _wiki_key(keyword) not in places
+        if faq and not first:
+            other, _ = _wiki_stations(faq["question"], labels)
+            if other or len(sites) > 1:
+                first = set(sites).isdisjoint(other)
+        return items, first
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        # Older packages include only the FAQ files.
+        return [], False
+
+
 def field_guide(keyword):
     """Search offline, keeping the original document order on ties."""
     report = {"source": "wiki", "offline": True, "ok": False}
@@ -1396,6 +1928,7 @@ def field_guide(keyword):
         except (OSError, UnicodeError):
             continue  # Older and partially updated packages may lack optional guides.
     key = _wiki_key(keyword)
+    original = unicodedata.normalize("NFKC", keyword).casefold()
     duration = re.search(r"(?:[0-9]+|[一二三四五六七八九十]+)(?:天|周|日(?!出|落|历|照))", key)
     matches = []
     for row, body in questions:
@@ -1412,12 +1945,19 @@ def field_guide(keyword):
             score += 5
         remaining = key
         for word in sorted(aliases, key=lambda word: (-len(word), word)):
-            if word in remaining:
-                score += len(word)
-                remaining = remaining.replace(word, " ")
+            if word not in remaining:
+                continue
+            if word.isascii() and not re.search(r"(?<![a-z0-9])" + re.escape(word) + r"(?![a-z0-9])", original):
+                continue
+            score += len(word)
+            remaining = remaining.replace(word, " ")
         if score:
             matches.append((score, {**row, "body": body}))
     items = [row for _, row in sorted(matches, key=lambda item: -item[0])]
+    if key:
+        advice, first = _wiki_station_items(keyword, items[0] if items else None)
+        at = 0 if first else 1
+        items[at:at] = advice
     result = {"mode": "search" if key else "index", "count": len(items), "items": items,
               "note": "本地攻略不含实时天气、票务和路况。出发前请复核当日公告，过期安排不可沿用。"}
     if not items:
@@ -1556,7 +2096,7 @@ def main():
     parser.add_argument("query", nargs="?", help="中文问题，省略时读取 UTF-8 标准输入")
     parser.add_argument("--model", type=str.lower, choices=MODELS)
     parser.add_argument("--wiki", nargs="?", const="", metavar="关键词",
-                        help="单独使用，离线查川西攻略，省略关键词列出问题目录")
+                        help="单独使用，按地点或关键词离线查川西攻略，省略关键词列出问题目录")
     parser.add_argument("--list-sites", nargs="?", const="", metavar="筛选词", help="列出公开机位、位置与可查日期")
     parser.add_argument("--site", help="机位登记名称、简称或 ID")
     parser.add_argument("--date", help="北京时间起始日期，YYYY-MM-DD、今天、明天或后天")

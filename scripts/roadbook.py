@@ -93,7 +93,142 @@ _SHORT_LEGS = {
     ),
 }
 _SHORT_NAMES = {"p01":"康定情歌广场", "p05":"折多山口", "xinduqiao":"新都桥",
-                "p13":"塔公草原", "p21":"甲居藏寨三号观景台", "p22":"猫鼻梁"}
+                "p13":"塔公草原", "p21":"甲居藏寨三号观景台", "p22":"猫鼻梁",
+                "p02":"中谷村", "honghaizi":"红海子", "p06":"斯丁措", "p03":"康定机场观景台",
+                "p19":"磨西古镇", "p40":"毕棚沟游客中心", "p62":"毕棚沟游客中心",
+                "p63":"凉台沟口", "p68":"理小路红石滩段", "p69":"大二普", "p73":"结斯沟口理小路驿站"}
+
+
+# Explicit roadbooks, never matched against visitor text. A weather point
+# inside a park is distinct from the town, rail transfer or drive endpoint.
+def _day(stay, site, path, task, alt, sight="", *, transfer="", entrance=""):
+    row=dict(stay=stay,site=site,task=task,alt=alt)
+    if path:row["stops"]=path.split()
+    if sight:row["sight"]=sight
+    if transfer:row.update(car_free=True,road_note=transfer)
+    if entrance:row.update(access_only=True,road_anchor=entrance)
+    return row
+
+
+_SHORT_DAYS = {
+    "pass": _day("新都桥","p05","成都 p01 p05 xinduqiao",
+        "两天往返车程长，只有早出发才留拍摄时间。康定吃午饭，确认 G318 放行后翻折多山，住新都桥。",
+        "若山口起雾、排队或身体不适，取消上山，留在康定。",
+        "只在开放停车区看山脊，风大就去新都桥拍村落。"),
+    "lakes": _day("新都桥","honghaizi","成都 p01 p02 honghaizi p06 p03 xinduqiao",
+        "早出发，在康定吃午饭。走 S434 经中谷村，红海子留一到两小时，斯丁措和机场观景台择一短停。",
+        "先查康定北门至三道桥放行时间。耽搁就减掉后段，必要时改住康定。",
+        "先从高处看湖面，有倒影再决定是否付费下湖。机场周边遵守现场停车和拍摄要求。"),
+    "tagong": _day("新都桥","p13","xinduqiao p13 xinduqiao",
+        "从新都桥往返塔公，选允许进入的草地拍雅拉，下午留时间拍河谷光影。",
+        "山顶不露面就拍近处草甸和村落。鱼子西另算支线时间，不强凑日落。"),
+    "back_pass": _day("成都","p05","xinduqiao p05 康定 成都",
+        "趁早拍一组新都桥晨光，确认折多山路况后经康定回成都。",
+        "遇到临时管制就取消拍摄，先确认返程路线。"),
+    "back_lakes": _day("成都","honghaizi","xinduqiao p03 p06 honghaizi p02 康定 成都",
+        "早出发，经机场路回康定。斯丁措和红海子挑一处停留，给返程留足白天。",
+        "S434 管制或天气差，取消湖边停留，换路前先查放行情况。"),
+    "cat": _day("四姑娘山镇","p22","成都 p22 四姑娘山镇",
+        "经卧龙方向到四姑娘山镇。允许停车时在猫鼻梁短看幺妹峰，晚上核对双桥沟预约和首末班车。",
+        "云厚或找不到合法车位就直接入住。"),
+    "double": _day("四姑娘山镇","p23","",
+        "双桥沟留一整天，按观光车开放站点挑两段栈道，分站往回走。",
+        "红杉林未开放就缩到开放区，不临时改走长线。",
+        transfer="住宿到沟口、景区车和步行另计。"),
+    "double_home": _day("成都","p23","四姑娘山镇 成都",
+        "有早场票再进双桥沟，半天只挑一两站。按回成都的车程倒推离沟时间。",
+        "没有早场票或排队太久，就留在镇边看山，提早返程。",
+        "预报取双桥沟红杉林。车程只算镇上回成都，往返沟口和景区车另计。",entrance="四姑娘山镇"),
+    "home_cat": _day("成都","p22","四姑娘山镇 p22 成都",
+        "若山顶露出且允许停靠，在猫鼻梁看四姑娘山，再经卧龙回成都。",
+        "能见度差就不等山，直接返程。"),
+    "li": _day("理县","","成都 汶川 理县",
+        "沿汶川方向到理县，先安顿，再看河谷和县城街巷。",
+        "到得晚就休整，别把次日的进沟时间挤到傍晚。"),
+    "bipeng": _day("理县","p40","理县 p40 理县",
+        "在毕棚沟游客中心换景区车，给上海子和开放湖区留半天到一天，晚上回理县。",
+        "遇到封闭就只玩开放前段，提前核实下山末班车。",
+        "公路只到游客中心，天气取景区内的上海子。高处步行和电瓶车另排。",entrance="毕棚沟游客中心"),
+    "bipeng_home": _day("成都","p40","理县 p40 成都",
+        "早到毕棚沟游客中心，换景区车后挑一段湖边慢走，午后出沟回成都。",
+        "排队过久就缩短游览，别把返程押在末班车上。",
+        "公路只到游客中心，上海子是沟内天气点。",entrance="毕棚沟游客中心"),
+    "home_li": _day("成都","","理县 汶川 成都",
+        "从理县经汶川回成都，留出途中休息时间。",
+        "雨雪或拥堵就取消顺路停留。"),
+    "upper_valley": _day("成都","p63","理县 p62 p63 理县 汶川 成都",
+        "核实放行后从理县到毕棚沟口、凉台沟口，挑一处允许停车的河谷拍照，原路折返理县再回成都。",
+        "未确认开放就在理县附近活动，不尝试穿过隧道。",
+        "路过毕棚沟游客中心不含进景区。"),
+    "cross_valley": _day("四姑娘山镇","p69","理县 p62 p63 p68 p69 p73 四姑娘山镇",
+        "两端确认理小路全线放行才穿越。经凉台沟口、红石滩段、理小隧道、大二普和结斯，沿 G350 往四姑娘山镇。",
+        "未放行就留在理县，改玩毕棚沟，第三天按理县原路回成都，重新核算车程。",
+        "红石溪流和大二普草甸选一处短停，不进入未开放的沟谷。"),
+    "rail": _day("九寨沟沟口","","",
+        "从成都乘动车到黄龙九寨站，换乘接驳车到九寨沟沟口，住在便于次日进沟的地方。",
+        "先确认接驳车能衔接到站时间，衔接不上就换车次或改期。",
+        transfer="动车和接驳按当日班次核实，车站并非景区门口。"),
+    "jiuzhai": _day("九寨沟沟口","p36","",
+        "留一整天进九寨沟，按观光车调度去五花海。若时间充裕再换乘看另一条沟的长海。",
+        "长海未开放或转车太久，就留在开放的湖群栈道。",
+        transfer="五花海和长海分属不同山沟，景区观光车与步行另留时间。"),
+    "home_rail": _day("成都","","",
+        "从沟口接驳回黄龙九寨站，预留进站时间后乘动车回成都。",
+        "班次接不上就调整返程票，不临时增加黄龙。",transfer="先落实沟口回车站的班车和动车票。"),
+    "quick_rail": _day("成都","p36","",
+        "只有早入园、晚班动车和回站接驳都落实才排半日游。按接驳时间倒推离沟，优先看五花海所在的日则沟。",
+        "接驳时间不够就改三天，不把两条沟和黄龙塞进半天。",
+        transfer="景区车、沟口回站和动车分别核对，不保证能赶上。"),
+    "moxi": _day("磨西古镇","p19","成都 p19",
+        "先到磨西古镇入住，走石板老街、看教堂外观。镇上约 1,588 米，住宿和进海螺沟分开选。",
+        "到得晚就先吃饭休息，不追景区末班车。"),
+    "moxi_day": _day("磨西古镇","p19","",
+        "留一天在镇上慢游。若想看冰川，先核对海螺沟开放、门票和观光车，去四号营地还要查索道。",
+        "不想额外花钱或索道停运，就在镇上散步。古镇天气不能代替营地预报。",
+        transfer="海螺沟是可选付费项目，若进沟另查营地天气和往返接驳。"),
+    "home_moxi": _day("成都","p19","p19 成都",
+        "晨间逛老街，从磨西古镇回成都。住宿不含进海螺沟游览。",
+        "返程时间紧就省掉散步，不临时进沟。"),
+}
+
+# Each length has its own set of visits, rather than dropping the return
+# segment or silently substituting a different destination for a short stay.
+_ESCAPES = {
+    "kangding": ("康定与新都桥", "pass back_lakes", "lakes tagong back_pass",
+                 "折多山看山脊，S434 看湖面。","这一带车程长，适合能早出发、接受短停的人。出发前分别查 G318 和 S434 路况。"),
+    "siguniang": ("四姑娘山与双桥沟", "cat double_home", "cat double home_cat",
+                  "猫鼻梁远望雪山，双桥沟看林间水景。","景区门票、观光车和镇上往返沟口的交通分开核对。"),
+    "bipeng": ("理县与毕棚沟", "li bipeng_home", "li bipeng home_li",
+               "住理县，从毕棚沟口换车看高山湖泊。","游客中心和上海子海拔不同，出发前查沟内开放范围。"),
+    "lixiao": ("理小路", "li upper_valley", "li cross_valley home_cat",
+               "两天只游理县一侧，三天可在放行后连到四姑娘山镇。",
+               "出发前查理县、小金两端交警公告。地图能算路程，不能证明道路开放。"),
+    "jiuzhai": ("九寨沟动车与接驳", "rail quick_rail", "rail jiuzhai home_rail",
+                "动车到黄龙九寨站后还有一段公路，三天能留完整一天看湖群。","列车、接驳和入园名额都要核对。车票与接驳另计。"),
+    "moxi": ("磨西古镇慢游", "moxi home_moxi", "moxi moxi_day home_moxi",
+             "住海拔较低的磨西古镇，进海螺沟看冰川另选。","古镇和海螺沟四号营地是两个地点，住宿和景区花销分别算。"),
+}
+ROUTES.update({key:(name,three,2) for key,(name,_,three,*rest) in _ESCAPES.items()})
+
+
+def _escape(route, days, style, start):
+    if days not in (2,3):
+        raise ValueError("这份短途路书只提供 2 天或 3 天。")
+    name,two,three,highlights,note=_ESCAPES[route]
+    rows=[]
+    prev="成都"
+    for i,key in enumerate((two if days==2 else three).split()):
+        row=_SHORT_DAYS[key].copy()
+        if row.get("stops"):row["stops"]=row["stops"].copy()
+        stay=row["stay"]
+        row.update(n=i+1,day=(start+timedelta(days=i)).isoformat() if start else None,
+                   leg=stay if stay==prev else prev+" → "+stay)
+        rows.append(row)
+        prev=stay
+    plan=dict(title=f"{name} · {days} 天",style=style,route=route,note=note,rows=rows,
+              direction="forward",highlights=highlights)
+    if route=="jiuzhai":plan["transport"]="transit"
+    return plan
 
 
 def _short_leg(site, days, direction):
@@ -165,6 +300,8 @@ def build(route, days=None, style="travel", start=None, *, direction="forward", 
     name, chain, _ = ROUTES[route]
     stops=chain.split()
     n=len(stops) if days is None else days
+    if route in _ESCAPES:
+        return _escape(route,n,style,start)
     if n<2 or n>18:
         raise ValueError("请选 2 到 18 天，或先单独安排其中一段。")
     note=""

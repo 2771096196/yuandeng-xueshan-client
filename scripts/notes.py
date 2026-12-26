@@ -46,26 +46,68 @@ def _records():
     return rows
 
 
+def _label(text):
+    return " ".join(_norm(text).split())
+
+
+def _station_order(name):
+    """Use reviewed links only for a single, unambiguous station label.
+
+    Keep the index beside the selected wiki. Standalone/custom note libraries
+    without an index retain the original literal search.
+    """
+    try:
+        index = json.loads(WIKI.with_name("place-index.json").read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return {}
+    places = index.get("places") if isinstance(index, dict) else None
+    if not isinstance(places, dict):
+        return {}
+    selected = None
+    for place in places.values():
+        if not isinstance(place, dict) or not isinstance(place.get("aliases", []), list):
+            continue
+        candidates = [place.get("name"), *place.get("aliases", [])]
+        if any(isinstance(s, str) and _label(s) == name for s in candidates):
+            if selected is not None:
+                return {}
+            selected = place
+    ids = selected.get("wiki_ids") if selected else None
+    if not isinstance(ids, list) or not all(isinstance(key, str) for key in ids):
+        return {}
+    return {key: rank for rank, key in enumerate(dict.fromkeys(map(_norm, ids)))}
+
+
 def lookup(topic=None, terms=None, ids=None, limit=5) -> list[dict]:
-    """Filter by topic and exact IDs. Rank by distinct literal hits, then file order."""
+    """Prefer a named stop's notes, otherwise rank by distinct hits then file order."""
     if topic is not None and (not isinstance(topic, str) or topic not in TOPICS):
         raise ValueError("类别可选 cos、photo、travel 或 route。")
     if type(limit) is not int or limit < 1:
         raise ValueError("返回条数须为正整数。")
     words, wanted = _tokens(terms), _tokens(ids)
+    preferred = {}
+    if words and not wanted:
+        values = [terms] if isinstance(terms, str) else terms
+        phrases = {_label(t) for t in values if t.strip()}
+        if len(phrases) == 1:
+            preferred = _station_order(next(iter(phrases)))
+            if preferred:
+                # A middle dot inside a station label isn't another keyword.
+                words = phrases
     matches = []
     for row in _records():
         if topic and row["topic"] != topic:
             continue
-        if wanted and _norm(row["id"]) not in wanted:
+        key = _norm(row["id"])
+        if wanted and key not in wanted:
             continue
         text = _norm("\n".join(str(row.get(k) or "") for k in FIELDS))
         hits = sum(word in text for word in words)
-        if words and not hits:
+        if words and not hits and key not in preferred:
             continue
-        matches.append((hits, row))
-    matches.sort(key=lambda match: -match[0])
-    return [row for _, row in matches[:limit]]
+        matches.append((preferred.get(key, len(preferred)), -hits, row))
+    matches.sort(key=lambda match: match[:2])
+    return [row for _, _, row in matches[:limit]]
 
 
 def _plain(text):
@@ -92,7 +134,7 @@ def markdown(rows):
 
 def main():
     parser = argparse.ArgumentParser(description="按地点、拍摄目标或出行方式离线查川西攻略。")
-    parser.add_argument("terms", nargs="*", help="按字面查找，多个关键词用空格分隔")
+    parser.add_argument("terms", nargs="*", help="单个地名优先查本站笔记。多个关键词用空格分隔，含空格的完整地名加引号")
     parser.add_argument("--topic", choices=TOPICS, help="只看一个类别")
     parser.add_argument("--id", action="append", dest="ids", help="指定编号，可重复使用")
     parser.add_argument("--limit", type=int, default=5, help="最多返回几条，默认 5")

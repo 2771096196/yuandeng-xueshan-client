@@ -4,6 +4,7 @@ The bundled road graph defines the road endpoint of each stop. This module
 does not geocode arbitrary text, issue requests, or verify road access.
 """
 import argparse
+from datetime import date
 from functools import lru_cache, partial
 from heapq import heappop, heappush
 import json
@@ -20,6 +21,7 @@ _BASIS = ("按离线路网估算两个道路参考点之间的距离和车程，
           "时间范围按估计值的 90%–125% 向两端取整到 5 分钟。未计停车、拥堵、临时封路、换乘和步行。"
           "出发前另查导航和当日管制。")
 _INVALID = (OSError, ValueError, TypeError, OverflowError, IndexError, AttributeError, KeyError)
+_DETOUR_NOTE = "已收录的路线可能绕远，直达里程和车程待核。可指定途经点分段重算。"
 
 
 def _number(value, low, high):
@@ -101,7 +103,7 @@ def _read(path, mtime_ns, size):
         best, _ = _search(reverse if inbound else adjacency, origin)
         return {n: best[n] for n in anchors if n in best}
 
-    return shortest, stops, tuple(data["towns"]), meta, costs
+    return shortest, stops, tuple(data["towns"]), meta, costs, nodes
 
 
 def _graph():
@@ -122,16 +124,12 @@ def places():
         return []
 
 
-def _major_roads(previous, origin, target):
+def _major_roads(path):
     # Rank by signed highway and travelled length, then restore traversal order.
-    reverse = []
-    while target != origin:
-        target, metres, name = previous[target]
-        if name:
-            reverse.append((name, metres))
     lengths = {}
-    for name, metres in reversed(reverse):
-        lengths[name] = lengths.get(name, 0) + metres
+    for _, _, metres, name in path:
+        if name:
+            lengths[name] = lengths.get(name, 0) + metres
     def priority(name):
         numbered = re.search(r"[GS]\s*\d{1,4}|国道|省道|高速", name, re.I)
         return (not numbered, -lengths[name])
@@ -164,8 +162,64 @@ def _search(graph, origin, target=None):
 def _shortest(graph, origin, target):
     best, previous = _search(graph, origin, target)
     if target not in best:
-        return None, []
-    return best[target], _major_roads(previous, origin, target)
+        return None, [], ()
+    path = []
+    end = target
+    while end != origin:
+        start, metres, name = previous[end]
+        path.append((start, end, metres, name))
+        end = start
+    path.reverse()
+    return best[target], _major_roads(path), tuple(path)
+
+
+@lru_cache(maxsize=1)
+def _notice_index(path, mtime_ns, size):
+    """Bind notices to the actual directed road segment, not a road name or graph ID."""
+    index = {}
+    for row in json.loads(path.read_bytes()).get("road_notices", []):
+        left, right = row["edge"]
+        if not _coord(left) or not _coord(right):
+            continue
+        a, b = tuple(left), tuple(right)
+        road = row["road"]
+        start, end = date.fromisoformat(row["start"]), date.fromisoformat(row["end"])
+        label = f'{road}（{start} 至 {end}）{row["note"]}'
+        index.setdefault((a, b, road), []).append((start, end, label))
+        if row.get("both_directions") is True:
+            index.setdefault((b, a, road), []).append((start, end, label))
+    return index
+
+
+def notices(stops, day):
+    """Dated reference notices for the chosen route. An empty list never proves access."""
+    graph, error = _validate(stops)
+    if error:
+        return []
+    try:
+        travel_day = date.fromisoformat(day)
+        path = _SKILL / "references/place-index.json"
+        st = path.stat()
+        docs = _notice_index(path, st.st_mtime_ns, st.st_size)
+    except _INVALID:
+        return []
+    shortest, catalogue, _, _, _, nodes = graph
+    notes = {}
+    for left, right in zip(stops, stops[1:]):
+        a, origin = catalogue[left]
+        b, target = catalogue[right]
+        if origin is None or target is None:
+            continue
+        cost, _, path = shortest(origin, target)
+        if cost is None or _excessive_detour(a, b, cost[1]):
+            continue
+        for u, v, _, names in path:
+            for name in names.split(";"):
+                edge = (tuple(nodes[u]), tuple(nodes[v]), name.strip())
+                for start, end, note in docs.get(edge, ()):
+                    if start <= travel_day <= end:
+                        notes[note] = None
+    return list(notes)
 
 
 def _minutes_label(window):
@@ -234,20 +288,20 @@ def lookup(stops: list[str]):
 
 
 def _lookup(graph, stops):
-    shortest, catalogue, _, meta, _ = graph
+    shortest, catalogue, _, meta, _, _ = graph
     results = []
     for left, right in zip(stops, stops[1:]):
         a, origin = catalogue[left]
         b, target = catalogue[right]
         missing = origin is None or target is None
-        cost, names = (None, []) if missing else shortest(origin, target)
+        cost, names, _ = (None, [], ()) if missing else shortest(origin, target)
         detour = cost is not None and _excessive_detour(a, b, cost[1])
         if detour:
             cost, names = None, []
         leg = {"from": left, "to": right, "ok": cost is not None, **_measures(cost), "via": list(names),
                "access": list(dict.fromkeys(p["id"] for p in (a, b) if p["mode"] == "access"))}
         if detour:
-            leg.update(error="incomplete_graph", note="路网暂不完整，无法可靠估算这段的里程和车程。")
+            leg.update(error="incomplete_graph", note=_DETOUR_NOTE)
         elif cost is None:
             leg["error"] = "no_road_access" if missing else "disconnected"
         elif origin == target:
@@ -270,12 +324,15 @@ _ALONG_NOTE = ("每个景点单独插入原路线，按额外行车时间排序�
 def _insertion(station, node, legs):
     """Compare A→B with A→P→B on exactly the same directed time metric."""
     best = None
+    detour = False
     if node is not None:
         for i, leg, start, end, outbound, inbound in legs:
             before, after = outbound.get(node), inbound.get(node)
-            if (before is None or after is None
-                    or _excessive_detour(start, station, before[1])
+            if before is None or after is None:
+                continue
+            if (_excessive_detour(start, station, before[1])
                     or _excessive_detour(station, end, after[1])):
+                detour = True
                 continue
             seconds = before[0] + after[0] - leg["seconds"]
             # The fastest path can be longer than a slower alternative.
@@ -288,6 +345,7 @@ def _insertion(station, node, legs):
                anchor=station["name"], mode=station["mode"], gap_m=station["gap_m"])
     if best is None:
         note = ("这里没有可用的道路接入点。" if node is None else
+                _DETOUR_NOTE if detour else
                 "到这里或返回原路线的车程还不完整，请用导航核对。")
         return dict(row, via=[], leg_index=None, access="路线待确认", extra_km=None,
                     extra_minutes=None, extra_seconds=None, note=note)
@@ -324,7 +382,7 @@ def along_route(stops, candidates=None, limit=8):
     graph, error = _validate(stops)
     if error:
         return dict(error, items=[])
-    _, catalogue, towns, _, costs = graph
+    _, catalogue, towns, _, costs, _ = graph
     result = _lookup(graph, stops)
     legs = []
     for i, leg in enumerate(result["legs"]):
@@ -385,8 +443,11 @@ def main(argv=None):
     parser.add_argument("--along", nargs="*", help="查沿途景点。例 --along 康定 新都桥")
     parser.add_argument("--candidates", nargs="+", help="只比较这些机位 ID，包含较远地点和缺少车程的地点")
     parser.add_argument("--limit", type=int, help="自动推荐最多显示几处，默认 8")
+    parser.add_argument("--day", help="按出行日期核对原路线已收录的管制通告，YYYY-MM-DD")
     try:
         args = parser.parse_args(argv)
+        if args.day is not None and (args.places or str(date.fromisoformat(args.day)) != args.day):
+            parser.error("invalid date")
         if args.along is None:
             if args.candidates or args.limit is not None or not (args.places or args.stops):
                 parser.error("missing mode")
@@ -404,6 +465,8 @@ def main(argv=None):
                                      args.limit if args.limit is not None else 8)
             else:
                 result = {"ok": True, "places": list(_graph()[2])} if args.places else lookup(args.stops)
+            if args.day and result.get("legs"):
+                result["notices"] = notices(args.stops or args.along, args.day)
         except FileNotFoundError:
             result = _fail("road_graph_unavailable")
         except _INVALID:
