@@ -139,7 +139,12 @@ python -X utf8 scripts/query.py '明后两天塔公草原和鱼子西哪天适�
 ```sh
 python -X utf8 scripts/query.py "明天斯丁措下午云量" --model icon
 python -X utf8 scripts/query.py "鱼子西和斯丁措下午5点云量对比" --no-show
+python -X utf8 scripts/query.py --web --site p06 --date 今天 --days 15 --kind 天气 --refresh
 ```
+
+**问一周后或半个月内的天气**，先用 `--web --list-sites` 核实机位，再用上面的结构化查询指定日期。官网从本期首日起最多覆盖 15 天。日期越界时核对本期起点，别把明天起算的 15 天当作官网已提供的范围。遇到换期，加 `--refresh` 重查；若仍缺资料，明确指出缺少的日期。
+
+前六天可按指定模式查。查询范围跨入第 7–15 天时，只用 `--web --kind 天气`，不加 `--model`。前六天仍取默认 ICON，远期 `weather.model` 为 `trend`，取数时间看 `trend.fetched`。逐时 `cloud_source` 标出云量来自 ICON 与 IFS 平均或单一模式，气温、风速和降水取 GFS。只剩单模式时注明分歧无法核对。远期可用于初选日期，别据此保证雪深、山顶通透或日照金山。仅在有 `snow_window` 或 `clear_after_snow_window` 时引用相应的降雪或雪后晴时段；没有标记时不推断一定无雪。电脑本机协议和行程计算仍按原有日期范围查询。
 
 优先调用已打开的 Windows 客户端。通过 `ChuanxiControl.exe` 发 `outlook.query`，默认可进入预报页并打开结果侧栏。后台助手用 `--no-show`。本机查询成功就使用本机资料。客户端不支持时可回退官网，纯离线用 `--local-only`。通过 `--client`、环境变量 `YUANDENG_CLIENT` 或 `%LOCALAPPDATA%\ChuanxiWeatherDesktop\skill-client.json` 的 `client` 字段指定可信的客户端绝对路径。随包安装也能识别相对位置。
 

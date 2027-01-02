@@ -322,6 +322,10 @@ class NoRedirect(HTTPRedirectHandler):
 def download(name, limit):
     if name == "notices.txt":
         path, timeout = "downloads/notices.txt", 7
+    elif name == "release.json":
+        path, timeout = name, 12
+    elif re.fullmatch(r"feeds/gold/extended[.]json[?]v=[0-9a-f]{16}", name):
+        path, timeout = name, 40
     elif name == "version.json" or re.fullmatch("[a-f0-9]{64}[.]zip", name):
         path, timeout = "client-data/" + name, 12 if name == "version.json" else 40
     else:
@@ -1325,10 +1329,10 @@ class StructuredError(ValueError):
     """A user-facing message, never the untrusted command line."""
 
 
-def requested_days(value, count, today):
+def requested_days(value, count, today, *, limit=6):
     value = (value if value is not None else "今天").strip().lower()
-    if type(count) is not int or not 1 <= count <= 6:
-        raise StructuredError("--days 请选择 1 到 6 天。")
+    if type(count) is not int or not 1 <= count <= limit:
+        raise StructuredError(f"--days 请选择 1 到 {limit} 天。")
     try:
         if value in DAY_OFFSETS:
             start = today + timedelta(days=DAY_OFFSETS[value])
@@ -1430,6 +1434,82 @@ def selected_weather(weather, model, day, *, now=None, expiry=None):
         if earlier:
             result.update(retrospective_hours=earlier, warning="这些时刻早于取数时间，仅供回看。")
     return result
+
+
+def extended_station(edition, site, axis, now):
+    """Only accept the website's versioned extended board for this exact traveller edition."""
+    release = json.loads(download("release.json", 16384))
+    version = release.get("extended_version")
+    if not isinstance(version, str) or not re.fullmatch("[0-9a-f]{16}", version):
+        raise StructuredError("官网还没有本期十五日趋势，请先查六日预报。")
+    if (release.get("audience") != "traveller" or release["outlook_generated"] != edition["generated"]
+            or release["forecast_fetched"] != edition["source_time"]
+            or any(release[k] != edition[k] for k in ("dates", "region_source_fetched", "region_valid_until"))):
+        raise StructuredError("十五日趋势与六日预报期次不同，请加 --refresh 后重试。")
+    raw = download("feeds/gold/extended.json?v=" + version, 4_000_000)
+    if hashlib.sha256(raw).hexdigest()[:16] != version:
+        raise StructuredError("十五日趋势校验失败，请稍后重试。")
+    board = json.loads(raw)
+    ids = {s["id"] for r in edition["regions"] for s in r["sites"]}
+    station = board["table"][site["id"]]
+    if (board["issued"] != edition["generated"] or board["isoDates"] != axis
+            or set(board["table"]) != ids or release["sites"] != len(ids)
+            or not instant(board["issued"]) <= instant(board["fetched"]) <= now + timedelta(minutes=5)
+            or any(not _gold_number(station[k], site[k] - tolerance, site[k] + tolerance) for k, tolerance in
+                   (("lat", 1e-5), ("lon", 1e-5), ("z", 1)))
+            or [row["sky"]["date"] for row in station["days"]] != axis):
+        raise StructuredError("十五日趋势的日期、机位或取数时间不一致，请稍后重试。")
+    note = board["extension"]["note"]
+    if not isinstance(note, str) or len(note) > 240:
+        raise StructuredError("十五日趋势来源说明异常。")
+    phase = board.get("phaseForecast")
+    windows = {}
+    if (isinstance(phase, dict) and phase.get("fetched") == board["fetched"]
+            and isinstance(phase.get("days"), dict)):
+        windows = phase["days"].get(site["id"], {})
+    return station["days"], windows, {"issued": board["issued"], "fetched": board["fetched"], "version": version,
+                             "source_note": note, "surface_model": "gfs",
+                             "warning": "第七至十五天仅供参考，临近出发请复核。气温、风速及降水取 GFS，云量见逐时来源。"}
+
+
+def trend_weather(row, day, meta, windows):
+    """Display the published values. Never relabel a combined or single-source curve as ICON."""
+    cloud, wx, sources = row["cloud"], row["wx"], row.get("cloudSource")
+    if (not isinstance(cloud, list) or not isinstance(wx, list) or len(cloud) != 24 or len(wx) != 24
+            or (sources is not None and (not isinstance(sources, list) or len(sources) != 24))):
+        raise StructuredError("十五日趋势的逐时记录不完整。")
+    # Early days carry a board-wide cutover note instead of a per-hour source array.
+    cuts = re.findall(r"(\d{1,2})/(\d{1,2}) (\d{1,2})时起云量仅(IFS|GFS|ICON)", meta["source_note"])
+    start = instant(meta["issued"]).date()
+    transitions = []
+    for month, dom, hour, model in cuts:
+        year = start.year + (int(month) < start.month)
+        transitions.append((datetime(year, int(month), int(dom), int(hour), tzinfo=BEIJING), model))
+    hourly = []
+    for h, values in enumerate(wx):
+        if not isinstance(values, list) or len(values) != 4:
+            raise StructuredError("十五日趋势的天气字段不完整。")
+        when = f"{day}T{h:02}:00+08:00"
+        source = sources[h] if sources is not None else next(
+            (m for t, m in reversed(transitions) if instant(when) >= t), "ICON+IFS" if transitions else "未标明")
+        if source not in ("ICON+IFS", "ICON", "IFS", "GFS", "未标明", None):
+            raise StructuredError("十五日趋势的云量来源不明。")
+        c, temp, wind, rain = [v if type(v) in (int, float) and lo <= v <= hi else None
+                              for v, (lo, hi) in zip([cloud[h], *values[1:]], WEATHER_LIMITS)]
+        hourly.append(dict(time=when, cloud_pct=c, cloud_source=source if c is not None else None,
+                           temp_c=temp, wind_m_s=wind, precip_mm=rain))
+    count = sum(r[k] is not None for r in hourly for k in ("cloud_pct", "temp_c", "wind_m_s", "precip_mm"))
+    weather = {"model": "trend", "fetched": meta["fetched"], "hourly": hourly,
+               "status": "complete" if count == 96 else "partial" if count else "missing"}
+    phase = windows.get(day) if isinstance(windows, dict) else None
+    if count and isinstance(phase, dict):
+        for key, label in (("snow", "snow_window"), ("clear", "clear_after_snow_window")):
+            value = phase.get(key)
+            if (isinstance(value, str) and len(value) <= 120 and
+                    re.fullmatch(r"\d\d–\d\d 时(?:、\d\d–\d\d 时)*", value)
+                    and all(0 <= int(a) < int(b) <= 24 for a, b in re.findall(r"(\d\d)–(\d\d)", value))):
+                weather[label] = value
+    return {"date": day, "weather": weather}
 
 
 def solar_hour(item, day):
@@ -1551,7 +1631,8 @@ def structured(args):
         if not args.site:
             raise StructuredError("请用 --site 指定机位，或先用 --list-sites 查看可选地点。")
         search = question(args.site)
-        days = requested_days(args.date, args.days if args.days is not None else 1, now.date())
+        days = requested_days(args.date, args.days if args.days is not None else 1, now.date(),
+                              limit=15 if args.web else 6)
         kinds = requested_kinds(args.kind if args.kind is not None else "weather")
         if args.agent and len(days) * len(kinds) > 12:
             raise StructuredError("在线助手一次最多查 12 项。需要完整逐日资料请改用 --web。")
@@ -1579,10 +1660,26 @@ def structured(args):
                        or site_key(s["name"]) == site_key(SITE_ALIASES.get(search, search))]
         result.update(sites=[site_info(s, available) for s in matches], count=len(matches))
         return {**report, "ok": True, "result": result}
-    if any(d not in available for d in days):
+    extended = args.web and days[-1] > available[-1]
+    axis = requested_days(edition["dates"][0], 15, now.date(), limit=15) if extended else available
+    if days[0] < available[0] or any(d not in axis for d in days):
         return {**report, "ok": False, "error": "请求超出预报覆盖范围，请按可用日期重新选择。", "result": result}
     site = select_site(sites, search)
+    if extended:
+        if kinds != ["weather"] or args.model:
+            raise StructuredError("第七至十五天仅支持官网天气趋势，请使用 --web --kind 天气 且不指定 --model。")
+        try:
+            trend_rows, phase_windows, result["trend"] = extended_station(edition, site, axis, now)
+        except StructuredError:
+            raise
+        except INVALID:
+            raise StructuredError("本期十五日趋势暂不可用或校验失败，请稍后重试。") from None
+        result["forecast_dates"] = available
+        result["trend"]["dates"] = axis[6:]
+        available = [d for d in axis if d >= str(now.date())]
     result.update(site=site_info(site, available), dates=days, kinds=kinds, model=model)
+    if extended:
+        result["model"] = "mixed" if days[0] in edition["dates"] else "trend"
     labels = "，".join(KINDS[k] for k in kinds)
     schedule = "，".join(d + " " + labels for d in days)
     if args.agent:
@@ -1603,6 +1700,9 @@ def structured(args):
     result["daily"] = []
     issued = edition.get("generated")
     for day in days:
+        if extended and day not in edition["dates"]:
+            result["daily"].append(trend_weather(trend_rows[axis.index(day)], day, result["trend"], phase_windows))
+            continue
         windows = edition.get("windows", [])
         if path:
             packet = control(path, {"action": "outlook.get", "site": site["id"], "date": day})
@@ -1625,7 +1725,9 @@ def structured(args):
     result["generated"] = issued
     if path:
         result["shown"] = False
-    if len(text.encode("utf-16-le")) <= 360:
+    if extended:
+        report["url"] = BASE + "?daily=1#windows"
+    elif len(text.encode("utf-16-le")) <= 360:
         report["url"] = link(text)
         if path and not args.no_show:
             shown = desktop(path, text, model, True)
@@ -2100,7 +2202,7 @@ def main():
     parser.add_argument("--list-sites", nargs="?", const="", metavar="筛选词", help="列出公开机位、位置与可查日期")
     parser.add_argument("--site", help="机位登记名称、简称或 ID")
     parser.add_argument("--date", help="北京时间起始日期，YYYY-MM-DD、今天、明天或后天")
-    parser.add_argument("--days", type=int, help="从起始日期起连续 1 到 6 天")
+    parser.add_argument("--days", type=int, help="连续 1 到 6 天；--web 查询天气可到本期第 15 天，远期为趋势")
     parser.add_argument("--kind", help="天气、日落、银河等，多个项目用逗号分隔，all 查全部")
     parser.add_argument("--client", help="客户端文件夹或 ChuanxiControl.exe 路径")
     parser.add_argument("--show-result", type=int, choices=range(1, 13), metavar="编号",

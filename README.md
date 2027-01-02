@@ -85,8 +85,11 @@ python -X utf8 scripts/query.py --wiki "双人 COS 换装和试拍"
 ```sh
 python -X utf8 scripts/query.py --install-guide
 python -X utf8 scripts/query.py "明天鱼子西几点日落" --web
+python -X utf8 scripts/query.py --web --site 斯丁措 --date 今天 --days 15 --kind 天气 --refresh
 python -X utf8 scripts/route.py --web --day 鱼子西,斯丁措 --day 新都桥 --prefer 银河 --model icon
 ```
+
+上面的 15 日查询按官网本期首日计算，含当天。前 6 天提供常规预报，第 7–15 天用于比较天气趋势。跨到远期时，仅查询天气，省略 `--model`。远期云量来源见每小时的 `cloud_source`，可能只有一个模式，气温、风速和降水来自 GFS。临近出行请再次核对。只查某地的一天也可以把日期改成 `YYYY-MM-DD`，并将 `--days` 设为 `1`。
 
 要在桌面端侧栏看结果，打开客户端的拍摄预报页，给查询命令加上 `--client "客户端解压后的绝对目录"`，去掉 `--web`。只使用本机数据时加 `--local-only`。普通查询按需检查官网公开预报，`--check-updates` 查看版本与公告，`--refresh` 复核天气缓存。联网查询和排路线时，每 6 小时自动检查一次 GitHub 正式版。Skill 和 Windows 客户端分别显示更新状态。用 `--check-updates` 可立即复查。离线模式不联网，检查不会安装软件。
 
